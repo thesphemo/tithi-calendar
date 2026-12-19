@@ -3,9 +3,14 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark light"><meta name="theme-color" content="#0b1422" id="themeColor">
-<title>Лунный календарь</title>
+<title>Лунный календарь · Титхи, накшатры и аспекты</title>
 <script>try{if(localStorage.getItem('tithi.theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
-<!-- Embedded Inter font, Cyrillic and Latin subset.
+<!-- Embedded Noto subsets for the aspect list under the SIL Open Font License, Version 1.1, copied below.
+NotoSansSymbols-Regular — Copyright 2016 Google LLC. All Rights Reserved.
+NotoSansSymbols2-Regular — Copyright 2017 Google Inc. All Rights Reserved.
+NotoSansMath-Regular — Copyright 2018 Google LLC. All Rights Reserved.
+NotoSans-Bold — Copyright 2015 Google LLC. All Rights Reserved.
+Embedded Inter font, Cyrillic and Latin subset.
 Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -150,7 +155,6 @@ h1{font-size:clamp(19px,2.1vw,25px);letter-spacing:-.04em;gap:11px;margin-right:
 .period-row:last-child{padding-bottom:4px}.p-time{font-size:12px;line-height:1.7;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}.p-time span{color:var(--muted)}
 .p-title{font-weight:700;font-size:15px;line-height:1.35;letter-spacing:-.015em}.p-trad{margin-top:4px;font-size:12px}.combined{display:flex;align-items:center;gap:8px;text-align:right;justify-content:flex-end}.combined>small{color:var(--muted);font-size:12px}.warning{padding:12px 18px;background:var(--warnbg);font-size:14px;color:var(--sub);line-height:1.6;margin:0 24px 16px;border-radius:10px;border-left:3px solid var(--warn)}
 .warning strong{color:var(--warn);margin-right:8px}.warning .ic{margin-right:7px;vertical-align:-3px;width:17px;height:17px;color:var(--warn)}
-.extra{border-top:1px solid var(--rule)}.extra summary{display:flex;align-items:center;padding:14px 25px;gap:9px;font-size:14px;font-weight:700;color:var(--accent)}.extra summary:hover{background:var(--faint)}.extra .chev-ic{margin-left:auto}.extra[open] .chev-ic{transform:rotate(180deg)}
 .more{display:grid;grid-template-columns:1fr 1fr;padding:7px 26px 24px;gap:40px;font-size:14px;line-height:1.65;color:var(--sub)}.more h3{font-size:17px;color:var(--ink);margin-bottom:6px}.more p{margin:5px 0}.more h4{color:var(--ink);font-size:15px;margin-bottom:4px}.more .topic+.topic{padding-top:12px;margin-top:12px;border-top:1px solid var(--rule)}.topic p b{color:var(--muted);font-weight:400;font-size:.94em}.more .small{color:var(--muted);font-size:13px}.more .phrase{font-size:16px;color:var(--ink);margin-top:14px}.more .phrase i{font-style:normal}
 footer{padding-bottom:40px;justify-content:space-between;gap:16px}footer button{text-align:left}
 .settings-box,dialog{border:1px solid var(--border);border-radius:18px;color:var(--ink);background:var(--paper);box-shadow:0 15px 70px #0004;padding:0;overscroll-behavior:contain}
@@ -172,20 +176,20 @@ dialog{width:min(690px,100% - 28px);max-height:88vh;max-height:88dvh}dialog::bac
  .nav{display:grid;grid-template-columns:1fr auto;gap:9px 5px;padding:11px 0 9px}.tools{grid-area:1/2}.tools>button,#settings summary{width:37px;height:37px;min-height:37px}
  .dates-nav{grid-area:2/1}.nav h1{font-size:21px;margin-right:0}#tint{justify-self:end;grid-area:2/2}.tint-state{display:inline}.settings-box{top:53px;max-height:calc(100dvh - 75px)}
  .main{grid-template-columns:1fr}.overview{grid-template-columns:180px minmax(0,1fr);gap:24px;padding:19px 22px}.periods{border:0;border-top:1px solid var(--rule);padding:19px 22px}.period-row{grid-template-columns:93px minmax(0,1fr) auto;gap:12px}.p-time{display:block;grid-column:1;grid-row:1;line-height:1.65}.p-time div+div:before{content:none}.p-info{grid-area:1/2}.combined{grid-column:3;grid-row:1;flex-direction:row;gap:7px}
- .scoreline .value{font-size:20px}.scoreline{font-size:15px;gap:10px}.moonpanel figcaption small{font-size:12px}.more{grid-template-columns:1fr;gap:17px}.p-title{font-size:15px}.meta{font-size:13px}.extra summary{padding:14px 20px}.overview-copy h3{font-size:20px}.period-head h3{font-size:18px}.identity h2{font-size:24px}.card-top{gap:12px}.dates{gap:7px}.date{min-width:120px}.date time span{display:none}.warning{margin:0 18px 15px}
+ .scoreline .value{font-size:20px}.scoreline{font-size:15px;gap:10px}.moonpanel figcaption small{font-size:12px}.more{grid-template-columns:1fr;gap:17px}.p-title{font-size:15px}.meta{font-size:13px}.overview-copy h3{font-size:20px}.period-head h3{font-size:18px}.identity h2{font-size:24px}.card-top{gap:12px}.dates{gap:7px}.date{min-width:120px}.date time span{display:none}.warning{margin:0 18px 15px}
 }
 @media(max-width:620px){
  .wrap{padding-inline:12px}.entry{border-radius:16px;margin-bottom:15px;scroll-margin-top:12px}.nav h1{font-size:18px}.nav .mark{width:24px;height:24px}.tools>button,#settings summary{min-height:34px;width:34px;height:34px;border-radius:9px}
  .card-top{flex-direction:column;align-items:stretch;gap:13px;padding:16px}.dates{gap:9px;width:100%}.date{flex:1;padding:7px 10px;min-width:0}.date time span{display:inline}.date b{font-size:21px}.date small{font-size:11px}.date time{font-size:12px}.dates .ic{width:17px}.identity .trad{margin-top:3px}.identity h2{font-size:26px}
  .overview{grid-template-columns:145px minmax(0,1fr);gap:14px;padding:16px}.periods{padding:16px}.meta{font-size:12px}.period-row{grid-template-columns:minmax(0,1fr) auto;gap:6px}.p-time{display:flex;gap:5px;grid-column:1;grid-row:2;line-height:1.4}.p-time div+div:before{content:'– '}.p-info{grid-area:1/1}.combined{grid-column:2;grid-row:1/3;flex-direction:column;gap:3px}
- .moonpanel figcaption small{font-size:11px}.moonpanel figcaption{font-size:13px}.scoreline{font-size:14px;gap:6px}.scoreline .value{font-size:17px}.overview-copy h3{font-size:18px}.livebar button{font-size:12px;min-height:34px}.edge{gap:10px}.livebar #up span,#zoneBtn .ic,.tint-state{display:none}.livebar #up{min-width:25px}#zoneBtn{max-width:92px}#now .long{display:none}.dates-nav #today{font-size:13px;padding-inline:11px;min-height:36px}.picker{height:36px;width:146px;padding-left:6px}.picker input{font-size:13px}.picker .ic{width:17px}.nav #tint{font-size:12px;gap:7px;min-height:36px}.summary{font-size:14px}.more{padding:4px 16px 17px}.extra summary{font-size:13px;padding:13px 16px}.warning{margin:0 15px 15px;padding:10px 12px}.settings-box{right:12px}.overview-top h2{font-size:18px}footer{align-items:flex-start}footer button{font-size:12px}
+ .moonpanel figcaption small{font-size:11px}.moonpanel figcaption{font-size:13px}.scoreline{font-size:14px;gap:6px}.scoreline .value{font-size:17px}.overview-copy h3{font-size:18px}.livebar button{font-size:12px;min-height:34px}.edge{gap:10px}.livebar #up span,#zoneBtn .ic,.tint-state{display:none}.livebar #up{min-width:25px}#zoneBtn{max-width:92px}#now .long{display:none}.dates-nav #today{font-size:13px;padding-inline:11px;min-height:36px}.picker{height:36px;width:146px;padding-left:6px}.picker input{font-size:13px}.picker .ic{width:17px}.nav #tint{font-size:12px;gap:7px;min-height:36px}.summary{font-size:14px}.more{padding:4px 16px 17px}.warning{margin:0 15px 15px;padding:10px 12px}.settings-box{right:12px}.overview-top h2{font-size:18px}footer{align-items:flex-start}footer button{font-size:12px}
 }
 @media(max-width:495px){
  .overview{grid-template-columns:1fr;padding:17px 16px;gap:16px}.overview .moonpanel{margin:auto;width:180px}.moonpanel figcaption{font-size:15px}.moonpanel figcaption small{font-size:12px}.overview-copy{border-top:1px solid var(--rule);padding-top:15px}.scoreline{gap:10px;font-size:15px}.scoreline .value{font-size:18px}.overview-copy h3{font-size:19px}.overview-copy .meta{margin-top:12px}.period-head h3{font-size:17px}.periods{padding-top:16px}.status{font-size:10px}.nav .dates-nav{grid-column:1/-1;justify-self:start}.nav{grid-template-columns:minmax(0,1fr) auto}.picker{width:138px}.switch{width:30px;height:18px}.switch:after{width:12px;height:12px}#tint[aria-pressed=true] .switch:after{transform:translateX(12px)}
  #now .present{display:none}#zoneBtn{max-width:77px}.settings-box{padding:15px}.formgrid :is(input,select){font-size:16px}.panel-head h2{font-size:18px}.rowbuttons button{padding:8px 10px}.date time span{display:none}.formgrid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}footer #returnToday{display:none}
 }
 @media(max-width:386px){
- .wrap{padding-inline:9px}.nav h1{font-size:16px;gap:5px}.nav .mark{width:21px;height:21px}.tools{gap:4px}.nav .dates-nav{gap:5px}.picker{width:119px;padding-left:1px}.picker .ic{width:14px;margin-left:3px}.picker input{font-size:12px;padding-inline:4px}.dates-nav #today{padding-inline:8px;font-size:12px}.nav #tint{font-size:11px;gap:4px}.livebar #liveLink{gap:7px}.livebar button{font-size:11px}.edge{gap:3px}#zoneBtn{max-width:62px}.tools>button,#settings summary{min-height:32px;width:32px;height:32px}.tools .ic{width:17px;height:17px}.dates{gap:6px}.card-top,.overview,.periods{padding:14px}.date{padding:7px 8px}.date time{font-size:11px}.period-head h3{font-size:16px}.p-title{font-size:14px}.p-time{font-size:11px}.value{padding:5px 8px}.settings-box{padding:13px}.formgrid{grid-template-columns:1fr}.extra summary{font-size:12px}.rowbuttons{gap:5px}.rowbuttons button{font-size:12px}
+ .wrap{padding-inline:9px}.nav h1{font-size:16px;gap:5px}.nav .mark{width:21px;height:21px}.tools{gap:4px}.nav .dates-nav{gap:5px}.picker{width:119px;padding-left:1px}.picker .ic{width:14px;margin-left:3px}.picker input{font-size:12px;padding-inline:4px}.dates-nav #today{padding-inline:8px;font-size:12px}.nav #tint{font-size:11px;gap:4px}.livebar #liveLink{gap:7px}.livebar button{font-size:11px}.edge{gap:3px}#zoneBtn{max-width:62px}.tools>button,#settings summary{min-height:32px;width:32px;height:32px}.tools .ic{width:17px;height:17px}.dates{gap:6px}.card-top,.overview,.periods{padding:14px}.date{padding:7px 8px}.date time{font-size:11px}.period-head h3{font-size:16px}.p-title{font-size:14px}.p-time{font-size:11px}.value{padding:5px 8px}.settings-box{padding:13px}.formgrid{grid-template-columns:1fr}.rowbuttons{gap:5px}.rowbuttons button{font-size:12px}
 }
 @media(max-width:340px){.nav .mark{display:none}.tools{gap:3px}.nav .dates-nav #today{padding-inline:6px}.picker{width:107px}.picker .ic{display:none}.date{padding-inline:6px}.nav h1{font-size:15px}.identity h2{font-size:23px}.livebar button{font-size:10.5px}#zoneBtn{max-width:48px}}
 @media(max-height:510px){
@@ -214,9 +218,491 @@ dialog{width:min(690px,100% - 28px);max-height:88vh;max-height:88dvh}dialog::bac
 @media(max-width:386px){#jumpFace{left:27px;font-size:12px}}
 @media(max-width:340px){#jumpFace{left:14px}}
 @supports not selector(:has(input)){.dateface,.anchor-wrap .ic{display:none}}
+@font-face{font-family:AspectMark;font-weight:400;src:url(data:font/woff;base64,d09GRgABAAAAAAUoAAwAAAAABkgAAgBCAAAAAAAAAAAAAAAAAAAAAAAAAABHU1VCAAAE/AAAACkAAAAquPq49E9TLzIAAAGMAAAAVAAAAGDRhIdVY21hcAAAAfwAAAA8AAAARCeHTIVnYXNwAAAE9AAAAAgAAAAIAAAAEGdseWYAAAJIAAABhgAAAgpFRQcIaGVhZAAAARwAAAA2AAAANh5e8PRoaGVhAAABVAAAACAAAAAkCM0BDmhtdHgAAAHgAAAAHAAAABwRoAGabG9jYQAAAjgAAAAQAAAAEAHNAmJtYXhwAAABdAAAABgAAAAgAAsAQ25hbWUAAAPQAAABDQAAAdAfaTv8cG9zdAAABOAAAAATAAAAIP+fADIAAQAAAAIAQlTyMCVfDzz1AAcD6AAAAADU9dTlAAAAAOdJ2Q8AM/8bAtACwAAAAAYAAgAAAAAAAHicY2BkYGA98fcYAwMzL4MxgzHTBQagCApgBwBnOgPieJxjYGRgYGBncGJgZgABRgY0AAAHxABPeJxjYGERZpzAwMrAwNTFFMHAwOANoRnjGIwYnYCi3KxMLKwsTEwsDGDgwAAD7v7+7owOajxqe1hP/D3GwMB6gskKKMwIkmOSYDoFpBQYmADn6wspAlgAXgJSADMDDQA9AjwAMwI8ADMC9AAzAn0AM3icY2BgYGJgYGAGYhEgyQimWRgMgDQbkGZkYFLjVdvz/z8DgxqP2s7//29+BcqAVLFAVTAzsAIA2oAIegAAAAAAOACYAK8AxQDmAQV4nF1RwU7CQBCdXSIEb6QWghSxrLYmbgFZ2nrQgAfThBovHkyM3EUPiFf8BvgCPPoHjRovwg/oRU8QTIyfQXXaejBkX2bey77Zl+wABQEWLdB7kIABbBY1zaxZlqhm7EwinZZX4nG9allmTdNYMR6XV9Jpkqtf1hGV2sXu1cZ2vd0wmhzBXc6bFl402vXMQ+F5/ayG4pA3jeAyrAAx2Me8N/oCKuzAAYD9L/GPRLGsqCdCQhbzF/RXyTUMtyS2W6vYImHyc8VwSVYp5wNUlHzZf0eWLyu5Cmorcq61NGEcGREK51uBILdoRxNakfjjcFiJHgIg+F9Ak+QRlgGExExVZhKLxYTnkQ/POx4OSddx/AFxfW/RbYqYkCQssgidx57nkK7voXfgAG7iJ0dHtA9JSAEsmWoKj6zKBAdlkVLJqT+hfX9K2Pxp6kx8+P6m/fnNnUN4r0chSjuhTboXzNu6zUyh28EehcwyCf2Vd2azDu9c8+vPTywn2bEYZ0ejsI1/AUdZdT8AAHicXZDNTsJAFIUPAhI3Llk3rHBRQhENiSsCSTf+JJAY48IEoQKxUn6KkS1P5FP4XH5z2xA0k7lzzpnTc+9UUkXPKqpQOpP0ws5wQVVYhk90rjTHRfW1z3HpyFPWt35yfGp6T4mW2mmtuaaakeCppaYCXYNCbhP0WBHsltVTA9RFiTkHh682xiLOiKxP6gRnF74Ej3HcacTNO9nON9WWBKe08DWt4w39Hlgh6J6+KXuIZ0HKkBk/9IoSw/x/GY/WdcM0CW7vT6ZHTqo3fFtLnOFa2DvrzBng7LAvdYHi26s6htbUKzIcDvO/krEvaqC24T7VzZBaX58+HshNERkfUVdMtjL2RK2p9guyYj+CAAAAeJxjYGYAg/9zGIwYsAAAKoMB0QAAAQAB//8AD3icY2BkYGDgYlBj0GBgcnHzCWHgy0ksyWOQYGABijP8/88ABwBtlwVdAAAA) format("woff");font-display:swap;unicode-range:U+260C,U+26BA,U+26B9,U+26BC,U+26BB,U+260D}
+@font-face{font-family:AspectMark;font-weight:400;src:url(data:font/woff;base64,d09GRgABAAAAAAOYAAwAAAAAA+gAAgDFAAAAAAAAAAAAAAAAAAAAAAAAAABHUE9TAAADWAAAACAAAAAgRHZMdUdTVUIAAAN4AAAAIAAAACBEdkx1T1MvMgAAAYwAAABTAAAAYLChg6BjbWFwAAAB7AAAADMAAAA8Jdcl7GdseWYAAAIoAAAAUgAAAFLbK9E+aGVhZAAAARwAAAA2AAAANh7dXhZoaGVhAAABVAAAAB8AAAAkB7oBTGhtdHgAAAHgAAAADAAAAAwJJQDFbG9jYQAAAiAAAAAIAAAACAAVACltYXhwAAABdAAAABgAAAAgAAYACW5hbWUAAAJ8AAAAxgAAATwWNjEscG9zdAAAA0QAAAATAAAAIP+fADIAAQAAAAIAxRZ3ocBfDzz1AAMD6AAAAADU8ECLAAAAAOdJ2Q8AM//8A1gC2AAAAAYAAgAAAAAAAHicY2BkYGDR/dvFwMDczWDMYMwcwQAUQQHMAFD/Aw0AeJxjYGRgYGBm4GBgYgABRgY0AAABlwAQeJxjYGG2Y5zAwMrAwNTFFMHAwOANoRnjGIwYnYCi3KxMLKwsTEwsDGCgwAAD7v7+7owOqgtVN7Po/u1iYGDRZSoDCjOC5JgkmDeCFTMBAOKjCm0AAlgAXwNCADMDiwAzeJxjYGBgYmBgYAZiESDJCKZZGDSANBuQZmRgUl2ouvn/fwYGCH0r4ZY/WBUQAACxjAoHAAAAAAAAFQApAAIAM//8Aw8C2AADAAcAABcRIRElIREhMwLc/UkCkv1uBALc/SQlApIAAAIAMwAAA1gCuQACAAUAADMBASUhATMBkwGS/SACm/6zArn9RygCQgAAeJxdjr1qAkEYRY+uP6SxTGHlCyi6KVJYSUBJoYKCRYqAmmUTXF3xJ2Dr0+WxclyXRGSYnXPv3L3fAFXeCCiUHoB395ULPKquXKTGIeeAPuecSzeZMnV+cq5k/gspW07s+CLm04YGIW06PEsDb1P9hEj1yoYlLamnk3hO/v7aZyryjOz69vthsqfeyksTQ+berGy+5GKONlyc0Fzb9UTXeWPXQBo59+CemtnYMvWNaxY6iSqkedcyy+bufU9qvvHf+gsN+Ct/AAB4nGNgZgCD/3MYjBiwAAAqgwHRAAABAAAACgAcAB4AAURGTFQACAAEAAAAAP//AAAAAAAAAAEAAAAKABwAHgABREZMVAAIAAQAAAAA//8AAAAAAAA=) format("woff");font-display:swap;unicode-range:U+25A1,U+25B3}
+@font-face{font-family:AspectMark;font-weight:400;src:url(data:font/woff;base64,d09GRgABAAAAAAPoAA0AAAAABIQAAgBCAAAAAAAAAAAAAAAAAAAAAAAAAABHUE9TAAADqAAAACAAAAAgRHZMdUdTVUIAAAPIAAAAIAAAACBEdkx1T1MvMgAAAaAAAABUAAAAYIuqh6djbWFwAAACAAAAADMAAAA8MTga+mdhc3AAAAOgAAAACAAAAAgAAAAQZ2x5ZgAAAjwAAABDAAAASDeiKdJoZWFkAAABMAAAADYAAAA2HLozAWhoZWEAAAFoAAAAHwAAACQGuwEbaG10eAAAAfQAAAAKAAAACgUXAJJsb2NhAAACNAAAAAgAAAAIABIAJG1heHAAAAGIAAAAFwAAACAABQAIbmFtZQAAAoAAAAEJAAAByh/1Oglwb3N0AAADjAAAABMAAAAg/58AMgABAAAAAgBCJD7I/F8PPPUABwPoAAAAANPJFsoAAAAA50nZDwAzAAACWQIDAAAABgACAAAAAAAAeJxjYGRgYNH9F8nAwNTDYMxgzBTJABRBAUwAS40C3AB4nGNgZGBgYGZgZwDRDFASCQAAAWcADgB4nGNgYWpnnMDAysDA1MUUwcDA4A2hGeMYjBidgKLcrEwsrCxMTCwMEOAApRnc/f3dGR2UFDQXs+j+i2RgYNFlXA4UZgTJMUkwnQJSCgyMAPC5ClwCWABfAowAMwAzAAB4nGNgYGBiYGBgBmIRIMkIplkYNIA0G5BmZGBSUtBc/P8/AwOEvvvwWjxYFRAAAKA1CXcAAAAAAAASACR4nGNgZDBmYGCKZGJmYGNgMDZlFGdUFDVmnGX0bznjZiPGi8b/yt0Z0NQoMpozAtVs/rfciHGWO2On8T99IwCzJw7LAHicXZBBS8NAEIVfbWvpxaPn0JMeKk1VCAiFEiEXq2ChiIdC0KQVQ9I2qdhrf5E/wZ/ml0kQLcvOvjf75s3sSuroWU01Wl1Jc3aFGzqFVfhIJypq3NRI+xq3/mja+tJ3jY8t7yvTSjtt9KaFljg4GmogVx4o4DYjnyiC3bF8XYDGZBLOx9+q3FjEGeH1QXxFOYavwC8oJgq5ece91C20xaHMDNENrOMN/R5YAeievgV7iibFpawu6NQ/qJ5Zv5w5MnTOPzeHikIxuq15LVGl9sIzJnRReuxLnZPp23s8QxviNR4lDur/qNgn0dWV4VtiYlOlxmNialNExkPimsnWxp6IPfV+AMTDPhsAAAB4nGNgZgCD/3MYjBiwAAAqgwHRAAABAAH//wAPAAEAAAAKABwAHgABREZMVAAIAAQAAAAA//8AAAAAAAAAAQAAAAoAHAAeAAFERkxUAAgABAAAAAD//wAAAAAAAA==) format("woff");font-display:swap;unicode-range:U+2220}
+@font-face{font-family:AspectText;font-weight:700;src:url(data:font/woff;base64,d09GRgABAAAAAAVYAA0AAAAABngAAgEGAAAAAAAAAAAAAAAAAAAAAAAAAABHUE9TAAAFAAAAACAAAAAgRHZMdUdTVUIAAAUgAAAANQAAADaTFYIWT1MvMgAAAaAAAABWAAAAYGrJAq1jbWFwAAACEAAAADgAAABEIEkig2dhc3AAAAT4AAAACAAAAAgAAAAQZ2x5ZgAAAlgAAAGLAAACGhGJ58BoZWFkAAABMAAAADYAAAA2Jcjt92hoZWEAAAFoAAAAIAAAACQHjAJSaG10eAAAAfgAAAAYAAAAGA+zAQFsb2NhAAACSAAAAA4AAAAOAdoBJ21heHAAAAGIAAAAGAAAACAADABFbmFtZQAAA+QAAAD+AAABth26OAhwb3N0AAAE5AAAABMAAAAg/58AMgABAAAAAgEGDrJZfl8PPPUABwPoAAAAANwF0D8AAAAA50nZDwAW//YDRgLKAAEABgACAAAAAAAAeJxjYGRgYNH9d5uBgbmCQez/D2Y3BqAICmADAHqUBOR4nGNgZGBgYGNwYWBlAAFGBjQAAAgJAFJ4nGNgYUpj2sPAysDA1MUUwcDA4A2hGeMYjBg9gKLcHEwsrCxMTCwNQA5QXoABCtz9/d0ZFRj2KEaz6P67zcDAosuoChRmBMkxKTGdAlIKDCwADoIK2gAAAlgAXgM+ABYDagAWAS8ALgIMAC4DeAAbeJxjYGBgYmBgYAZiESDJCKZZGAyANAcQguT2KhgrRv//D2TtUTACsf673r94bxVYLRgAAP6ODAcAAAAAAD4AggCPAKUBDQAAeJxtjz9Lw0AYh9+72KRWLMYmubYmak3b0Ki17fUugv8QUSEOShFxUFBX0UUFN3FzcBBc/QIFwQ+gm4t0Lzi7uziIi6dJqeCQ4f1xx++O532gBwwAieEWSKCCCXkAiiiS6px7sqwojkdVGzGbpahKdVt3KKuHxR26PhOnFwgjmcSL7Hb3FH08Pp3MzbX3pVi6F7e+Ofrqdx0lTpTh+ROxKd78NZQV7w3/bsOt9NeSAbbDXumyS9Fkj3NWL9pjisM5rRm6FlRUj8CfH03miOZUZ0fX2eJ6bYbeRy3ROJyYyg5q475pL8xM+qx8AICgjF6Q19kDUlSyH66ae7glBOCwwVqnUYKHQZkLBvVdXjXFcxDBPyxEOBCDoZ9Paalr4wKHpUijsSKrc68Y5p+QEabUFZV1zSC18Ow4cni56bge/3PFscZWeSSbd5fdhe2SlWM7a6m0TnQjo1rWiCmTrBnh/ro6XaoOpKqFfDXjeYUpdbBSmvYRSaT1JCFJLd02Dc1K4IRlGCb8Aq7/cO8AeJxVj8tqwmAQhY+Xqn2BroMrXUSMVhC6sgrZiIKKlC4E0bQWgvGSFgt9JBc+Yr9Mgig/M3POXM7ML6msdxWUKz5KWmApzukJluK8KoozXFBTfxku3vQ86KJzhkuW7yvSTr866Euf2qDgqMW0pw7IpxqRDxXAhry+GqAemZA4uU4djQXEAK0f/JrOHnwHXtExI56Ibb2iGVJv0dHkPeuFTWOeDxpRjbGpltoy717756Z9ZGdExbmbd5iJ9cHMt01v6Nrab2pc49HZxdqqk3Ht9q6hA76DRoL97O8pO+E9tBM8wIdox7bXZY8DSq4IjC/xey7bG3vDV1X9B9Q3Od8AAHicY2BmAIP/cxiMGLAAACqDAdEAAAEAAf//AA8AAQAAAAoAHAAeAAFERkxUAAgABAAAAAD//wAAAAAAAHicY2BkYGDgYjBiMGFgcXHzCWGQSq4symFQSS9KzWZQyUksyWNQYWABqmH4/58BDgD6hQk6AAAA) format("woff");font-display:swap;unicode-range:U+00BC,U+00BD,U+2032,U+2033}
+/* Both disclosures share spacing and icon geometry in both themes. */
+.entry{--fold-x:26px;--fold-gap:9px;--fold-size:15px;--fold-ic:20px;--fold-min:54px}
+.entry>:is(.ap-section,.extra){border-top:1px solid var(--rule);scroll-margin-top:15px}
+.day-heading{display:flex;align-items:center;min-height:var(--fold-min);padding:11px var(--fold-x);gap:var(--fold-gap);font-size:var(--fold-size);line-height:1.35;font-weight:700;letter-spacing:-.017em;color:var(--accent);list-style:none;-webkit-tap-highlight-color:transparent}
+.day-heading::-webkit-details-marker{display:none}
+.day-heading:hover,.day-heading:focus-visible,.ap-item>summary:hover{background:var(--faint)}
+.day-heading:focus-visible{outline-offset:-3px}
+.day-label{min-width:0;text-wrap:balance}
+.day-icon,.day-chevron{width:var(--fold-ic);height:var(--fold-ic);flex:none;display:block}
+.day-end{display:flex;align-items:center;margin-left:auto;gap:12px;flex:none}
+.day-chevron{transition:transform .18s ease}
+details[open]>.day-heading>.day-end>.day-chevron{transform:rotate(180deg)}
+details[open]>.day-heading{background:var(--faint)}
+.ap-counter,.ap-zone{font-size:12px;font-weight:400;line-height:1.4;letter-spacing:normal;color:var(--muted)}
+.ap-counter{min-width:22px;line-height:22px;flex:none;text-align:center;padding:0 4px;box-sizing:border-box;font-variant-numeric:tabular-nums;color:var(--accent);background:var(--soft);border-radius:7px;margin-left:-2px}
+.entry .more{padding:16px var(--fold-x) 22px}
+@media(max-width:960px){.entry{--fold-x:20px;--fold-ic:19px;--fold-size:14px}}
+@media(max-width:620px){
+ .entry{--fold-x:16px;--fold-min:52px;--fold-gap:8px}
+ .ap-zone{display:none}
+ .entry .more{padding-block:14px 18px}
+}
+@media(max-width:386px){
+ .entry{--fold-x:14px;--fold-ic:18px;--fold-size:13px;--fold-gap:6px}
+ .ap-counter{min-width:20px;line-height:20px;font-size:11px;margin-left:0}
+}
+@media(max-width:350px){
+ .entry{--fold-x:11px;--fold-ic:16px;--fold-size:12.25px;--fold-gap:5px;--fold-min:50px}
+ .ap-counter{min-width:18px;line-height:18px}
+}
+@media print{.entry .day-heading{min-height:36px;padding-block:7px}}
+.ap-quality{color:var(--ap-color);font-size:13px}
+
+.ap-glyph,.ap-gap{display:inline-grid;place-items:center;width:25px;height:25px;flex-shrink:0;justify-self:center}
+.ap-glyph{font-family:AspectMark;font-size:23px;font-style:normal;font-weight:400;font-synthesis:none;line-height:1;color:var(--ap-color,var(--accent));-webkit-text-stroke:.22px currentColor}
+.ap-glyph[data-symbol="45"],.ap-glyph[data-symbol="90"],.ap-glyph[data-symbol="120"]{font-size:21px}
+.ap-quality{display:inline-flex;align-items:center;gap:8px}
+.ap-quality:before{content:"";display:inline-block;width:7px;height:7px;background:currentColor;border-radius:50%;flex:none}
+[data-qual=b] .ap-quality:before{border-radius:1px;transform:rotate(45deg)}
+[data-qual=m] .ap-quality:before{background:linear-gradient(90deg,currentColor 50%,transparent 50%);border:1px solid currentColor}
+[data-qual=n] .ap-quality:before{background:none;border:1px solid currentColor}
+#aspectKey{display:grid;grid-template-columns:1fr 1fr;gap:9px 13px;padding:15px 0;margin:15px 0;border-block:1px solid var(--rule)}
+#aspectKey div{display:flex;gap:9px;align-items:center;font-size:13px}
+#apView{min-height:32px;padding:5px 11px;border-radius:9px;border:1px solid var(--border);color:var(--sub);font-size:13px;gap:7px;white-space:nowrap}
+#apView:hover{border-color:var(--active);color:var(--accent)}
+#apView[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.ap-short{display:none}
+.ap-toggle-mark{width:14px;height:12px;display:inline-flex;position:relative;align-items:center;flex:none}
+.ap-toggle-mark:before{display:block;content:"";width:14px;height:1.5px;background:currentColor;border-radius:4px;box-shadow:0 -4.5px 0 currentColor,0 4.5px 0 currentColor}
+.ap-toggle-mark:after{content:"";display:block;position:absolute;left:2.5px;width:2px;top:0;bottom:0;background:var(--nav)}
+#apView[aria-pressed=true] .ap-toggle-mark:after{background:var(--accent)}
+
+.livebar .edge{flex:none;gap:15px}
+#zoneBtn{max-width:125px}
+@media(max-width:1120px){
+ .livebar .edge{gap:10px}.livebar #zoneBtn{max-width:96px}#apView{font-size:12px;padding:5px 8px}
+}
+@media(max-width:960px){
+ #now .long{display:none}
+}
+@media(max-width:740px){
+ .ap-quality{grid-area:2/2/3/3;align-self:start;margin-left:32px}
+
+ .ap-long{display:none}.ap-short{display:inline}#apView{min-height:28px}
+}
+@media(max-width:600px){
+
+ .livebar .edge{gap:8px}
+ #aspectKey{grid-template-columns:1fr}
+ .livebar #zoneBtn{max-width:64px}
+}
+
+@media(max-width:475px){
+ .livebar{gap:5px}.livebar #liveLink{min-width:0;line-height:1.28;padding-block:5px}
+ .livebar #liveLink b{display:inline}.livebar .edge{gap:7px}
+ #apView{gap:4px;min-height:28px;padding:4px 7px;font-size:11px}.ap-toggle-mark{display:none}
+}
+@media(max-width:386px){
+ .livebar #zoneBtn{max-width:48px}.livebar .edge{gap:4px}
+ 
+}
+
+/* Equal-width disclosure tracks and symmetric gutters. Both rows support multi-line text. */
+.entry>.extra>.day-heading,.entry>.ap-section>.day-heading{
+ display:grid;grid-template-columns:var(--fold-ic) minmax(0,1fr) var(--fold-ic);
+ width:100%;min-height:var(--fold-min);align-items:center;
+ gap:var(--fold-gap);padding:10px var(--fold-x);color:var(--accent);
+ font-size:var(--fold-size);font-weight:700;line-height:1.38;letter-spacing:-.014em
+}
+.day-main{display:flex;align-items:center;gap:8px;min-width:0}
+.day-main .day-label{overflow-wrap:break-word;min-width:0}
+.day-end{margin:0}
+.ap-glyph{color:var(--ap-color,var(--accent))}
+.ap-section{--fold-x:26px}
+/* The agenda has its own event rows so browsing the list cannot alter the open cards. */
+#agendaHead{display:none}
+.aspects-only #agendaHead{display:flex;align-items:center;gap:9px;margin-bottom:4px;font-size:23px;font-weight:700;letter-spacing:-.025em;line-height:1.28}
+#agendaHead .ap-counter{font-size:14px;line-height:25px;padding-inline:8px}
+.aspects-only .overview-top h2{font-size:14px;font-weight:400;color:var(--muted);letter-spacing:0;line-height:1.5;overflow-wrap:anywhere}
+.agenda-group,.ap-empty{border:1px solid var(--border);border-radius:15px;box-shadow:var(--shadow);background:var(--paper);overflow:clip;margin-bottom:13px;scroll-margin-top:15px}
+.agenda-title{padding:13px var(--fold-x);display:flex;align-items:baseline;gap:12px;background:var(--faint);border-bottom:1px solid var(--rule)}
+.agenda-title h3{font-size:17px;color:var(--ink)}
+.ap-empty{padding:22px;color:var(--sub)}
+.agenda-group .ap-stack{padding-bottom:0}
+#apAgenda,.agenda-group,#calendar{overflow-anchor:none}
+#aspectKey{display:grid;grid-template-columns:1fr;gap:0;padding:3px 0}
+#aspectKey>div{display:grid;grid-template-columns:26px minmax(0,1fr) minmax(68px,auto) 140px;gap:9px;padding:8px 0;font-size:14px;align-items:center}
+#aspectKey>div+div{border-top:1px solid var(--rule)}
+#aspectKey .ap-quality{font-size:13px}
+#aspectKey b{text-align:right;margin-right:9px;font-family:Atlas,AspectText,sans-serif}
+#aspectKey .ak-name{font-family:Atlas,AspectText,sans-serif}
+#aspectKey>[data-qual=g]{--ap-color:var(--val4)}
+#aspectKey>[data-qual=b]{--ap-color:var(--val1)}
+#aspectKey>[data-qual=m]{--ap-color:var(--val3)}
+#aspectKey>[data-qual=n]{--ap-color:var(--ink)}
+#aspectKey .ap-quality{margin:0}
+
+@media(max-width:960px){
+ .ap-section{--fold-x:20px}
+}
+@media(max-width:760px){
+ .ap-long{display:none}.ap-short{display:inline}
+}
+@media(max-width:620px){
+ .ap-section{--fold-x:16px}
+ .agenda-title{align-items:flex-start;flex-direction:column;gap:2px}
+ .agenda-title h3{font-size:16px}
+ .agenda-title .trad{font-size:12px}
+ .aspects-only #agendaHead{font-size:20px}
+}
+@media(max-width:555px){
+ #aspectKey>div{grid-template-columns:24px minmax(0,1fr) auto;gap:3px 7px;line-height:1.35;font-size:13px}
+ #aspectKey>div .ap-quality{grid-column:2/-1;font-size:12px}
+ #aspectKey>div b{margin-right:0}
+ .day-main{gap:6px}
+}
+@media(max-width:386px){
+ .ap-section{--fold-x:14px}
+}
+@media(max-width:350px){
+ .ap-section{--fold-x:11px}
+ .day-main{gap:4px}
+ .entry{--fold-min:58px;--fold-size:12.5px}
+}
+@media(prefers-reduced-motion:reduce){.day-chevron,.ap-chevron{transition:none}}
+.aspects-only #legend{display:none}
+.left-time{white-space:nowrap}
+@media(max-width:410px){
+ .livebar #liveLink .time-dot{display:none}
+ .livebar #liveLink .left-time{display:block}
+}
+
+/* Lunar cycle player and reading columns */
+.overview-top{padding:18px 0 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.overview-top #period{font-size:16px;font-weight:600;letter-spacing:-.015em;margin:0;line-height:1.45}
+.overview-top #legend{display:none}
+#agendaHead{width:100%}
+.overview{grid-template-columns:minmax(170px,42%) minmax(0,1fr);padding:20px 25px;gap:clamp(18px,2vw,32px)}
+.overview-copy{min-width:0}
+.moonpanel{width:100%;max-width:220px;margin:auto}
+.moonpanel figcaption{margin-top:5px;color:var(--sub);font-weight:500}
+.moonpanel .moon,.previous-disc,#bigview .primary-disc{transition:box-shadow .833333s}
+.primary-disc[data-painted=color][data-score="5"]{box-shadow:0 0 26px #9dceff59,0 0 7px #c2deff52}
+.primary-disc[data-painted=color][data-score="4"]{box-shadow:0 0 23px #65b5ff46}
+.primary-disc[data-painted=color][data-score="2"]{box-shadow:0 0 23px #ffab6340}
+.primary-disc[data-painted=color][data-score="1"]{box-shadow:0 0 24px #fd53663d}
+.previous-disc{opacity:0;pointer-events:none;position:absolute;width:88%;height:88%;left:6%;top:6%;border-radius:50%}
+.combined{align-items:center}
+.scoreline{font-size:17px;line-height:1.3;max-width:260px;margin-bottom:10px;gap:12px}
+.assessment{font-size:13px}
+.scoreline .value{font-size:23px;padding:6px 11px}
+.meta{margin:11px 0 0;display:flex;align-items:stretch;flex-direction:column;font-size:13px;line-height:1.4}
+.meta .event{font-size:12px}
+.main .overview .overview-copy{border-top:none;padding-top:0}
+.p-title{color:var(--color);display:flex;gap:8px;align-items:baseline;font-size:14px}
+.p-title .score-dot{width:7px;height:7px;border-radius:100%;align-self:center}
+.p-info .p-trad{padding-left:15px}
+.combined small{font-weight:400}
+.period-head h3{font-size:18px}
+.frame-point{left:0%;height:18px;top:-3px;position:absolute;display:block;width:5px;border-radius:3px;background:var(--paper);transform:translateX(-50%);box-shadow:0 0 0 1.75px var(--ink),0 0 0 3px var(--paper);z-index:2;pointer-events:none}
+.frame-current .score-dot{box-shadow:0 0 0 3px color-mix(in srgb,var(--fill) 23%,transparent)}
+.period-row .score-dot{transition:box-shadow .75s}
+.player{display:flex;align-items:center;gap:5px;padding:0;color:var(--accent);margin-top:17px;max-width:264px}
+.overview .player{border-top:1px solid var(--rule);padding-top:15px}
+.player button{min-height:34px;width:32px;border-radius:50%;padding:0;flex:none;display:grid;place-items:center;background:none;line-height:1}
+.player button.playpause{background:var(--soft);height:36px;width:36px;border-color:transparent}
+.player button:hover{border-color:var(--accent)}
+.player .step-one{border-color:transparent;width:26px;height:32px}
+.player button svg{width:18px;height:18px}
+.player .step-one svg{width:15px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.25}
+.player .play-icon,.player .paused .pause-icon{display:none}
+.player .paused .play-icon{display:inline}
+.play-info{display:grid;gap:1px;flex:1;font-variant-numeric:tabular-nums;text-align:left;margin-left:4px}
+.anim-when{font-size:14px;font-weight:bold;white-space:nowrap;color:var(--ink)}
+.anim-lit{font-size:12px;color:var(--muted);white-space:nowrap}
+#bigview .disc-stack{position:relative;width:min(325px,100%,40vh);margin:0 auto 15px}
+#bigview .disc-stack canvas{margin:0;width:100%;height:auto}
+#bigview .disc-stack .previous-disc{top:0;left:0;box-shadow:none}
+#bigview .moonheading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#bigview .moonheading h3{margin:0;font-size:16px}
+.frame-meta{font-size:13px;color:var(--color);font-variant-numeric:tabular-nums}
+#bigview .player{max-width:none;margin:9px auto 3px;gap:10px}
+#bigview .step-one{width:36px;height:36px;border-color:var(--border)}
+#bigview .anim-when{font-size:16px}
+#bigview input[type=range]{width:100%;padding:0;border:none;min-height:24px;accent-color:var(--accent);margin:0}
+#bigview .axis{margin-top:5px}
+#bigview .moon-part{color:var(--muted);padding:6px 8px;font-size:13px;border-radius:8px;margin-top:2px}
+#bigview .moon-part.frame-current{background:var(--soft);color:var(--ink)}
+.ap-empty-card{font-size:14px;color:var(--muted);padding:4px 0 12px}
+.extra .principles{display:grid;grid-template-columns:1fr 1fr;gap:12px 38px;padding:15px var(--fold-x);font-size:14px;line-height:1.55;background:var(--faint);color:var(--sub)}
+.principles b{color:var(--ink)}
+.entry .more{gap:24px 40px;padding-top:21px;line-height:1.6}
+.more h3{font-size:18px;margin-bottom:10px}
+.more .topic h4{margin:4px 0;font-size:16px}
+.more .topic p.small{font-size:12px}
+.more .timing{display:flex;gap:7px;align-items:center;font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}
+.more .topic+.topic{margin-top:20px;padding-top:20px}
+.more .perception{margin:10px 0}
+.perception>div{display:grid;grid-template-columns:100px minmax(0,1fr);gap:10px;margin:6px 0}
+.perception dt{color:var(--muted)}.perception dd{margin:0}
+.reading{border-left:2px solid var(--active);padding:1px 0 2px 15px;margin-top:16px}
+.reading .credit{font-size:12px;letter-spacing:.003em;color:var(--accent);line-height:1.4;margin-bottom:6px}
+.more .reading h4{font-size:16px;margin:4px 0 6px;font-weight:700}
+.reading p{margin:0}
+.entry .more .warning{padding:12px 14px;margin:18px 0 0}
+.warning strong{display:block;margin:0 0 5px}
+@media(max-width:1120px){
+ .overview{grid-template-columns:40% minmax(0,1fr);padding:18px;gap:17px}
+ .scoreline{font-size:15px;gap:10px}.scoreline .value{font-size:19px}
+ .player{gap:2px}.player .step-one{width:23px}.play-info{margin-left:3px}
+ .anim-when{font-size:13px}.anim-lit{font-size:11px}
+}
+@media(max-width:960px){
+ .overview{padding:15px;gap:12px}.scoreline{gap:6px;font-size:14px}
+ .overview .player .step-one{display:none}.player{gap:6px}
+ .p-title{font-size:14px}
+ .overview-top{gap:10px}
+}
+@media(max-width:830px){
+ .overview{grid-template-columns:minmax(153px,37%) minmax(0,1fr);padding:17px 22px;gap:25px}
+ .overview .player .step-one{display:grid}.scoreline{font-size:16px;gap:10px}
+ .extra .principles{grid-template-columns:1fr;gap:6px}
+ .more>section+section{padding-top:18px;border-top:1px solid var(--rule)}
+}
+@media(max-width:620px){
+ .overview{padding:15px 16px;gap:16px;grid-template-columns:minmax(0,40%) minmax(0,1fr)}
+ .overview-top{padding:13px 0;gap:10px}
+ .overview-top #period{font-size:14px}
+ .scoreline{font-size:15px;gap:8px}.scoreline .value{font-size:17px}
+ .meta{margin-top:7px;font-size:12px}.overview .player{padding-top:10px;margin-top:12px;gap:3px}
+ .overview .player .step-one{width:21px}
+ .overview .moonpanel{width:100%;max-width:185px}
+ .moonpanel figcaption{font-size:13px}
+ .assessment{font-size:12px}
+ .period-head h3{font-size:17px}
+ .more .perception>div{display:block;margin:7px 0}.more .perception dt{font-size:12px}
+ .entry .more{padding-top:16px}
+}
+
+@media(max-width:450px){
+ .overview .player .step-one{display:none}.overview .player{gap:7px}
+ .overview{grid-template-columns:41% minmax(0,1fr);gap:14px}
+ .overview .scoreline{margin-bottom:7px;gap:5px;font-size:14px}
+ .overview .player .playpause{width:32px;height:32px;min-height:32px}
+ .overview-top #period{font-size:13px}
+ .moonpanel figcaption{font-size:12px;white-space:nowrap;margin-top:8px}
+ .card-top{gap:12px}
+ #bigview{padding:16px}
+}
+@media(max-width:385px){
+ .overview{padding:14px 12px;gap:12px}
+ 
+ .player .anim-when{font-size:12px}.player .anim-lit{font-size:10.5px}
+ .overview .scoreline{font-size:13px}.overview .player{gap:3px}
+ .overview .assessment{font-size:11px}.moonpanel figcaption{font-size:11.5px}.p-title{font-size:13px}
+ .period-head h3{font-size:15px}
+ #bigview .moonheading h3{font-size:14px}.frame-meta{font-size:11px}
+}
+
+
+.anim-score{font-size:12px;color:var(--color);line-height:1.4;white-space:nowrap;font-weight:600;transition:color .833333s ease}
+.big-player .anim-score{display:none}
+.moonpanel figcaption{margin-inline:0}
+@media(max-width:1120px){.anim-score{font-size:11px}}
+@media(max-width:520px){.overview .player .step-one{display:none}}
+@media(max-width:385px){.anim-score{font-size:10.5px}}
+@media(max-width:346px){.overview .player{gap:1px}.overview .player .playpause{width:26px;height:26px;min-height:26px}.play-info{margin-left:1px}.overview{grid-template-columns:39% minmax(0,1fr)}}
+
+
+/* Aspect times, dates, angles and circle fractions share one tabular number style. */
+.ap-section{--ap-text:16px;--ap-number:calc(var(--ap-text) + 2px)}
+.ap-stack{padding:0 var(--fold-x) 8px}
+.ap-item{--ap-color:var(--sub);scroll-margin-top:12px}
+.ap-item+.ap-item{border-top:1px solid var(--rule)}
+.ap-item[data-qual=g]{--ap-color:var(--val4)}
+.ap-item[data-qual=b]{--ap-color:var(--val1)}
+.ap-item[data-qual=m]{--ap-color:var(--val3)}
+.ap-item>summary{
+ display:grid;align-items:center;min-height:70px;line-height:1.35;
+ grid-template-columns:1.08fr 1.22fr 1.78fr .78fr 18px;
+ gap:clamp(12px,1.48vw,20px);padding:13px 0;
+ grid-template-areas:"when name angles quality arrow";list-style:none
+}
+.ap-item>summary::-webkit-details-marker{display:none}
+.ap-item>summary:focus-visible{outline-offset:-2px;background:var(--faint)}
+.ap-item[open]>summary{background:var(--faint);border-radius:8px 8px 0 0}
+.ap-date,.ap-date b,.ap-date span,.ap-value,.ap-share b{
+ font-family:Atlas,AspectText,"Segoe UI",sans-serif;font-size:var(--ap-number);
+ font-variant-numeric:tabular-nums;letter-spacing:-.015em;white-space:nowrap;line-height:1.3
+}
+.ap-date{grid-area:when;display:flex;align-items:baseline;gap:12px}
+.ap-date span,.ap-value{font-weight:400;color:var(--sub)}
+.ap-date b,.ap-share b{font-weight:700;color:var(--ink)}
+.ap-name{grid-area:name;min-width:0}
+.ap-heading{display:flex;align-items:center;gap:9px;line-height:1.35}
+.ap-name b{font-size:var(--ap-text);font-weight:700;font-family:AspectText,Atlas,"Segoe UI",sans-serif;letter-spacing:-.014em}
+.ap-name small{display:block;margin:3px 0 0 34px;color:var(--muted);font-size:12px;line-height:1.4}
+.ap-readings{grid-area:angles;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:12px;padding-inline-start:7px}
+.ap-bearing{display:flex;flex-direction:column;align-items:flex-start;gap:4px;white-space:nowrap}
+.ap-bearing small{font-size:12px;color:var(--muted);line-height:1.3}
+.ap-bearing.primary-angle small{color:var(--accent)}
+.ap-value{padding:3px 7px;margin-inline-start:-7px;border-radius:6px}
+b.ap-value{color:var(--accent);background:var(--glint);font-weight:700}
+.ap-item .ap-quality{grid-area:quality;font-size:13px;white-space:nowrap}
+.ap-quality{color:var(--ap-color)}
+.ap-chevron{grid-area:arrow;height:8px;width:8px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;display:block;transform:rotate(45deg);color:var(--muted);justify-self:end;transition:transform .2s ease;margin:0 4px 3px 0}
+.ap-item[open]>summary>.ap-chevron{transform:rotate(225deg);margin-top:6px}
+.ap-share{display:inline-flex;align-items:baseline;gap:9px;margin:3px 0 5px;font-size:13px;font-weight:400;color:var(--muted);line-height:1.45}
+.ap-body{padding:3px 15px 15px;background:var(--faint);border-radius:0 0 8px 8px;color:var(--sub);font-size:14px;line-height:1.55;margin-bottom:8px}
+@media(max-width:1110px){
+ .ap-item>summary{grid-template-columns:196px minmax(197px,1fr) minmax(243px,1.42fr) 132px 16px;gap:12px}
+ .ap-date{gap:9px}
+}
+@media(max-width:960px){
+ .ap-section{--ap-text:15px}
+ .ap-item>summary{grid-template-columns:109px minmax(175px,1fr) minmax(220px,1.28fr) 115px 13px;gap:10px}
+ .ap-date{display:grid;justify-items:start;gap:3px}
+ .ap-item .ap-quality{font-size:12px;gap:6px}
+ .ap-heading{gap:6px}
+ .ap-name small{margin-left:31px;font-size:11.5px}
+ .ap-bearing small{font-size:11.5px}
+}
+@media(max-width:755px){
+ .ap-item>summary{
+  grid-template-columns:112px minmax(0,1fr) 15px;gap:4px 10px;
+  align-items:start;grid-template-areas:"when name arrow" "when quality arrow" "angles angles angles"
+ }
+ .ap-item .ap-chevron{margin-top:5px}
+ .ap-item[open]>summary>.ap-chevron{margin-top:9px}
+ .ap-readings{margin-top:8px}
+ .ap-bearing small{font-size:12px}
+ .ap-item .ap-gap{display:none}
+ .ap-item .ap-quality,.ap-name small{margin-left:0}
+ .ap-body{font-size:13px;padding:5px 11px 12px}
+}
+@media(max-width:555px){
+ .ap-section{--ap-text:14px}
+ .ap-item>summary{grid-template-columns:100px minmax(0,1fr) 12px;column-gap:8px}
+ .ap-item .ap-glyph{width:20px;height:21px;font-size:20px}
+ .ap-heading{gap:5px}
+}
+@media(max-width:355px){
+ .ap-section{--ap-text:13px}
+ .ap-item>summary{grid-template-columns:92px minmax(0,1fr) 12px;column-gap:6px}
+ .ap-heading{gap:4px}
+ .ap-item .ap-quality,.ap-name small,.ap-bearing small{font-size:11.5px}
+ .ap-item .ap-glyph{width:18px;font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){.ap-chevron{transition:none}}
+
+/* Calendar readings. Headers line up with the text columns below. */
+.entry .extra .principles,.entry .extra .more{
+ grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;
+ padding-inline:var(--fold-x);overflow-wrap:anywhere
+}
+.entry .extra .principles{padding-block:18px}
+.entry .extra .principles>p,.entry .extra .more>section{min-width:0}
+.entry .extra .principles>p,.guide-copy .meaning{line-height:1.6}
+.entry .extra .principles>p::after,.guide-copy .meaning::after{content:"."}
+.guide-copy .meaning b{color:var(--ink)}
+.p-info{--nak-size:14px;min-width:0}
+.p-info .p-title,.more .topic>h4,.nak-name{
+ color:var(--ink);font-size:var(--nak-size);font-weight:700;line-height:1.35;
+ letter-spacing:-.015em;overflow-wrap:anywhere
+}
+.p-info .p-title{display:block}
+.p-info .p-trad,.topic .p-trad{padding:0;line-height:1.35;margin-top:3px;font-size:var(--nak-size)}
+.nak-score{color:var(--muted);white-space:nowrap;font-weight:400;font-size:13px;font-variant-numeric:tabular-nums}
+.topic{--nak-size:16px}
+.p-quality{display:flex;align-items:center;gap:6px;color:var(--color);font-size:12px;font-weight:400;line-height:1.4;margin-top:4px}
+.p-quality .score-dot{width:7px;height:7px;border-radius:50%}
+.more .topic .p-quality{font-size:13px}
+.more .timing{flex-wrap:wrap;gap:4px}
+.more .timing time{white-space:nowrap}
+@media(max-width:830px){
+ .entry .extra .principles,.entry .extra .more{grid-template-columns:minmax(0,1fr)}
+ .entry .extra .principles{gap:10px;padding-block:14px}
+}
+@media(max-width:385px){
+ .p-info{--nak-size:13px}
+ .p-info .nak-score{font-size:12px}
+ .p-info .p-quality{font-size:11.5px}
+}
+
+/* Static starting terminator, always above both frame canvases. */
+.initial-shadow{position:absolute;inset:6%;width:88%;height:88%;overflow:visible;pointer-events:none;display:block;z-index:1}
+.initial-shadow path{stroke-linecap:round;stroke-dasharray:3.4 3.2}
+#bigview .initial-shadow{inset:0;width:100%;height:100%}
+#bigview .initial-shadow path{stroke-dasharray:4.5 3.7}
+#bigview .shadow-tip{border-top:1px solid var(--rule);margin:13px 0 0;padding-top:12px;line-height:1.52;text-align:left;color:var(--sub)}
+#bigview .big-player .anim-score{display:block}
+#bigview .frame-meta{color:var(--muted)}
+#bigview .moon-part{line-height:1.4}
+#bigview .moon-part .score-dot{flex-shrink:0}
+#bigview .big-player .anim-when{font-size:15px}
+#bigview .big-player{gap:7px;margin:12px 0 5px}
+#bigview .big-player .step-one{color:var(--accent)}
+#bigview .disc-stack{width:min(332px,100%,39vh)}
+.overview-top{display:block}
+.overview-top #period{display:block;font-size:17px;color:var(--sub);font-weight:600;overflow-wrap:anywhere}
+.overview-top #legend{display:flex;margin-top:10px}
+.aspects-only .overview-top #legend{display:none}
+.aspects-only .overview-top #period{font-weight:400;font-size:14px}
+#bigview .step-one:hover,.overview .player .step-one:hover{border-color:var(--active);background:var(--soft)}
+.overview .player{gap:4px;max-width:none}
+.overview .player .step-one{display:grid;width:32px;height:32px;min-height:32px;border-color:var(--border)}
+.overview .play-info{min-width:0}
+.overview .player .playpause{color:var(--accent)}
+.disc-btn .zoom-ic{z-index:2}
+.frame-point{transition:none}
+.overview .scoreline{flex-wrap:wrap}
+.overview .meta>span{min-width:0}
+.overview .meta>span>span{min-width:0}
+.overview .meta .ic{flex:none}
+.overview .moonpanel figcaption{line-height:1.35;color:var(--ink);font-weight:600}
+.overview .moonpanel{grid-area:1/1}
+@media(max-width:1120px){
+ .overview .player .step-one{width:29px;min-height:29px;height:29px}
+ .overview .player{gap:3px}
+}
+@media (max-width:540px),(min-width:831px) and (max-width:1020px){
+ .overview{grid-template-columns:42% minmax(0,1fr);grid-template-rows:auto auto auto auto;column-gap:14px;row-gap:0;align-content:center}
+ .overview .overview-copy{display:contents}
+ .overview .moonpanel{grid-area:1/1/4/2;align-self:center;max-width:160px}
+ .overview .assessment{grid-area:1/2;align-self:end;line-height:1.35}
+ .overview .scoreline{grid-area:2/2;align-self:center;gap:5px 9px;font-size:14px;margin:5px 0 7px;line-height:1.22}
+ .overview .scoreline .value{font-size:18px;padding:4px 9px}
+ .overview .meta{grid-area:3/2;align-self:start;margin:0;gap:5px;line-height:1.4}
+ .overview .meta .event{font-size:11.5px}
+ .overview .player{grid-area:4/1/5/-1;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;margin-top:14px;padding-top:12px;gap:9px}
+ .overview .player .step-one,.overview .player .playpause{width:36px;height:36px;min-height:36px}
+ .overview .player .play-info{gap:0 8px}
+ .player .anim-when{font-size:14px}
+ .player .anim-lit,.player .anim-score{font-size:12px}
+}
+@media(max-width:620px){
+ .overview-top #period{font-size:14px}
+ .overview-top #legend{gap:5px 13px}
+ .overview-top .leg{font-size:12px}
+}
+@media(max-width:375px){
+ #bigview{padding:15px 12px}
+ #bigview .big-player{gap:5px}
+ #bigview .big-player .anim-when{font-size:13px}
+ #bigview .big-player .play-info{margin-left:0}
+ #bigview .big-player button{width:32px;height:32px;min-height:32px}
+ #bigview .big-player .anim-score,#bigview .big-player .anim-lit{font-size:11px}
+ .overview .player .step-one,.overview .player .playpause{width:33px;height:33px;min-height:33px}
+ .overview .player{gap:7px}
+ .overview .scoreline{font-size:13px}
+ .overview .moonpanel figcaption{font-size:11.5px}
+ .overview{column-gap:11px}
+}
+@media(prefers-reduced-motion:reduce){
+ .moon,.primary-disc,.player .anim-score,.period-row .score-dot,.frame-point,.switch:after{transition:none!important}
+}
+@media print{.overview .player button,#bigview .player button,.frame-point,.previous-disc{display:none!important}}
+
 </style>
 </head>
-<body>
+<body data-version="5">
 <noscript>Для работы календаря откройте файл в браузере с поддержкой JavaScript.</noscript>
 <header id="mast">
  <div class="wrap">
@@ -246,41 +732,61 @@ dialog{width:min(690px,100% - 28px);max-height:88vh;max-height:88dvh}dialog::bac
  <button id="theme" aria-label="Дневной режим"><svg viewBox="0 0 24 24" aria-hidden="true" class="ic sun-ic" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="ic moon-ic" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13A9 9 0 0 1 11 3 9 9 0 1 0 21 13Z"/><path d="M17 3v5m-2.5-2.5h5"/></svg></button>
  </div>
  </nav>
- <div class="livebar"><button id="liveLink"><span class="livedot"></span><span id="now"></span></button><div class="edge"><button id="zoneBtn"><svg viewBox="0 0 24 24" aria-hidden="true" class="ic globe-ic" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span id="zoneLabel"></span></button><button id="up" aria-label="В начало страницы"><svg viewBox="0 0 24 24" aria-hidden="true" class="ic up-ic" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-6 6 6-6 6 6"/></svg><span>Вверх</span></button></div></div>
+ <div class="livebar"><button id="liveLink"><span class="livedot"></span><span id="now"></span></button><div class="edge"><button id="apView" aria-controls="calendar apAgenda" aria-pressed="false" aria-label="Только аспекты" title="Показывать только точные аспекты"><span class="ap-toggle-mark" aria-hidden="true"></span><span class="ap-long">Только аспекты</span><span class="ap-short">Аспекты</span></button><button id="zoneBtn"><svg viewBox="0 0 24 24" aria-hidden="true" class="ic globe-ic" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span id="zoneLabel"></span></button><button id="up" aria-label="В начало страницы"><svg viewBox="0 0 24 24" aria-hidden="true" class="ic up-ic" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-6 6 6-6 6 6"/></svg><span>Вверх</span></button></div></div>
  </div>
 </header>
 <div class="wrap">
  <div id="error" role="alert" hidden></div>
  <section class="overview-top" aria-label="Расчётный период">
+ <div id="agendaHead">Точные аспекты Луны и Солнца <span id="agendaCount" class="ap-counter"></span></div>
  <h2 id="period"></h2>
  <div id="legend"></div>
  </section>
- <main id="calendar"></main>
+ <main id="calendar" aria-label="Карточки лунных суток"></main>
+ <main id="apAgenda" aria-label="Точные аспекты за выбранный период" hidden></main>
  <footer><button id="method">Как читать календарь и откуда взяты трактовки <svg viewBox="0 0 24 24" aria-hidden="true" class="ic info-ic" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5m0-3.4v-.15" stroke-width="2.3"/></svg></button><button id="returnToday">Сегодня <svg viewBox="0 0 24 24" aria-hidden="true" class="ic up-ic" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></button></footer>
 </div>
 <dialog id="guide" aria-labelledby="helpTitle">
  <div class="panel-head"><h2 id="helpTitle">Как читать календарь</h2><button aria-label="Закрыть" data-close><svg viewBox="0 0 24 24" aria-hidden="true" class="ic close-ic" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg></button></div>
  <div class="guide-copy">
  <p>Лунные сутки начинаются, когда Луна проходит очередные 12° относительно Солнца. Они могут захватывать части двух или даже трёх календарных дней. В традиции такие сутки называют <span class="trad">титхи</span>.</p>
+ <h3>Точные аспекты Луны и Солнца</h3>
+ <p>Внизу карточки два независимых раздела. Их можно открыть нажатием на заголовок или клавишами Enter и пробел. Чтобы увидеть события за весь период, выберите «Только аспекты» на верхней панели. На телефоне эта кнопка называется «Аспекты». Время округлено до минуты в выбранном часовом поясе. Нажмите на строку аспекта, чтобы увидеть его долю круга и прочитать трактовку.</p>
+ <p><b>С 1-х по 15-е сутки</b> слева указан угол от новолуния, справа — оставшийся угол до полнолуния. В начале цикла выделено соединение 0°, в конце растущей фазы — оппозиция 180°.</p>
+ <p><b>С 16-х по 30-е сутки</b> слева указан угол от полнолуния, справа — угол до новолуния. Для оппозиции и соединения на границах этой половины цикла выделен угол в правом столбце.</p>
+ <p>Угол, по которому назван аспект, выделен <b>жирным шрифтом</b> на контрастной подложке. Например, на 16-е сутки четверть полусекстиля наступает через <b>7°30′</b> после полнолуния. До новолуния в этот момент остаётся 172°30′.</p>
+ <p><b>Доля круга</b> показывает, какую часть полного круга в 360° составляет выделенный угол. Например, 7°30′ — это 1/48 круга, а 120° — 1/3. Для соединения принято обозначение 0/1, для оппозиции — 1/2.</p>
+ <p>В момент полнолуния Луна и Солнце образуют оппозицию <b>180°</b>. В момент новолуния наступает соединение <b>0°</b>.</p>
+ <div id="aspectKey" aria-label="Условные обозначения аспектов"></div>
+ <p>Условные знаки указаны рядом с названиями тех аспектов, для которых они приняты. Цвет и подпись передают характер аспекта по таблице «30 титхи и аспекты западной астрологии». Оценки дробных аспектов предположительны. Отдельные гипотезы отмечены в трактовках. Характер аспекта не меняет оценку суток или накшатры.</p>
+ <p>Аспект на границе лунных суток виден в обеих соседних карточках. В общем списке он появляется один раз. Новолуние открывает 1-е сутки, полнолуние — 16-е. В списке учитываются только события внутри выбранных календарных дат. Их порядок определяется до округления времени.</p>
+ <p>Повторное нажатие «Только аспекты» возвращает к прежнему месту в карточках. Состояние двух разделов и раскрытых трактовок сохраняется. В списке кнопка «Сегодня» переходит к ближайшему предстоящему событию, а выбор даты — к первому событию с начала выбранного дня. Если более поздних событий нет, показана последняя запись.</p>
+ <h3>Как читать трактовки</h3>
+ <p class="meaning"><b>Титхи</b> показывает состояние психики человека и его отношение к делу, за которое он берётся. Одно и то же занятие может вызывать воодушевление и приносить удовлетворение или восприниматься как тягостная обязанность</p>
+ <p class="meaning"><b>Накшатра</b> показывает характер опыта, который переживает человек, и указывает, какой деятельности благоприятствует это время</p>
+ <p>В разделе «Подробная трактовка и накшатры» оба фактора рассматриваются отдельно. День недели в трактовках и оценках не учитывается.</p>
  <h3>Что означают оценки</h3>
  <p>Оценка суток описывает их общий характер. Внутри суток Луна проходит один или несколько участков звёздного зодиака <span class="trad">(накшатр)</span>. У каждого своя оценка.</p>
  <p><b>Итог периода</b> равен меньшей из двух оценок. Например, при 2/5 у суток и 4/5 у накшатры итог равен 2/5. Время под шкалой показывает границы участков, даже если итог не изменился.</p>
  <div id="scaleHelp"></div>
- <p>Шкала относится к созидательным начинаниям. Период с низкой оценкой может подходить для завершения дел и освобождения от лишнего. Заголовки на русском передают смысл трактовок и не являются буквальным переводом. Трактовки отражают астрологическую традицию и не имеют научного подтверждения как прогнозы.</p>
+ <p>Шкала относится к созидательным начинаниям. Период с низкой оценкой может подходить для завершения дел и освобождения от лишнего. Русские заголовки накшатр передают смысл трактовок. Их формулировки могут отличаться от буквального перевода. Трактовки отражают астрологическую традицию и не имеют научного подтверждения как прогнозы.</p>
  <h3>Изображение Луны</h3>
- <p>На карточке показана фаза к концу лунных суток. Нажмите на диск, чтобы увеличить его. На растущей Луне свет падает справа, на убывающей — слева. Затемнённая сторона оставлена слабо видимой. Поворот диска относительно горизонта, либрация, затмения и местные условия не моделируются.</p>
- <p>Если включён цвет Луны, диск читается слева направо от начала до конца суток. Оттенок показывает итог периода, ширина цветовой полосы пропорциональна его длительности. Время отмечено на шкале под заголовком «Как меняется характер суток».</p>
+ <p>За 15 секунд Луна проходит девять шагов от начала до конца лунных суток. После короткой остановки показ повторяется. Каждая смена накшатры входит в последовательность, даже если на неё приходится короткий период. В момент первой и последней четверти освещено ровно 50% диска. Для каждой четверти предусмотрен отдельный кадр. Время кадра указано рядом с кнопкой воспроизведения. Отметка на шкале следует за показанным моментом.</p>
+ <p>Пунктир отмечает границу тени в начале суток. Выделенная полоса показывает, какая часть Луны с тех пор вышла из тени или погрузилась в неё.</p>
+ <p>При включённом цвете весь диск окрашен по итоговой оценке текущего кадра. В конце суток используется последний период этих суток. Цвет плавно меняется при смене оценки. В серебристом режиме меняется только фаза.</p>
+ <p>Нажмите на Луну, чтобы увеличить текущий кадр. Кнопка паузы останавливает показ, а стрелки позволяют выбирать шаги вручную. В увеличенном виде можно передвигать ползунок. При системном ограничении движения анимация запускается кнопкой. На растущей Луне свет падает справа, на убывающей — слева. Поворот диска относительно горизонта, либрация и затмения не моделируются.</p>
  <h3>Даты и время</h3>
  <p>По умолчанию показаны трое суток назад и один календарный месяц вперёд. Вверху можно выбрать дату. Календарь перейдёт к лунным суткам, действующим в полночь выбранного дня. «Сегодня» вернёт вас к текущему моменту. В настройках можно изменить часовой пояс и границы периода.</p>
- <p>Границы округлены до ближайшей минуты в выбранном часовом поясе. Расчёт ведётся по точному времени. Крайние сутки показаны целиком. Диапазон дат — 1901–2049. Браузер сохраняет оформление и параметры расчёта, если доступно локальное хранилище.</p>
+ <p>Границы округлены до ближайшей минуты в выбранном часовом поясе. Расчёт ведётся по точному времени. Крайние сутки показаны целиком. Доступны даты с 1901 по 2049 год. У края диапазона период ограничивается доступными датами. Браузер сохраняет оформление и параметры расчёта, если доступно локальное хранилище.</p>
  <h3>Как устроен расчёт</h3>
  <p>Используется направленная разность геоцентрических эклиптических долгот Луны и Солнца. Лунные сутки пронумерованы от 1 до 30. Звёздный зодиак разделён на 27 равных участков по 13°20′ с аянамшей Лахири. Отдельные соединения со звёздами не рассчитываются.</p>
  <p>Модель Жана Меёса, <i>Astronomical Algorithms</i>, 2-е издание, главы 25, 32 и 47. Применены сокращённые ряды VSOP87 и Луны, приближённые значения ΔT и аянамши. Прогноз ΔT для далёкого будущего может уточняться.</p>
- <section class="sources"><h3>Источники и методика</h3><p class="source">Источник трактовок: итоговый документ «30 титхи и аспекты западной астрологии» от 24.11.2026, колонка «Природа титхи и настроение исполнителя». Предупреждения перенесены в исходной редакции; трактовка 15-х лунных суток Глобы помещена в 14-ю титхи по ранее принятому правилу.</p><p class="source">Пояснения пяти групп титхи: <a href="https://jatakaveda.com/library/study/time-and-the-panchanga/">Time and the Panchanga</a>. Русские интерпретационные пояснения — краткое обобщение традиционной символики.</p><p class="source">Оценки накшатр и описания — синтетическая редакция исходного календаря на основе традиционных божеств и символики; не дословные цитаты Имширагича и Брэди.</p><p class="source">Астрономический алгоритм: Meeus, VSOP87; контрольные расчёты — <a href="https://www.astro.com/swisseph/">Swiss Ephemeris</a> (Moshier). Ссылки предназначены для справки; для расчёта подключение к сети не требуется.</p></section>
+ <section class="sources"><h3>Источники и методика</h3><p class="source">Описание внутреннего отношения к делу опирается на книгу Эрнста Вильгельма <i>Classical Muhurta</i>, глава 4, раздел <i>What the Tithi Does</i>, с. 24. Индивидуальные описания состояния психики для каждых лунных суток подготовлены по <a href="https://shrifreedom.org/vedic-astrology/tithi/">Freedom Vidya</a> и <a href="https://scienceoflight.net/SOL/2027/VedicPlanner2027_London.pdf#page=7">Vedic Planner</a> Фридома Коула. Занятия для каждой накшатры подобраны по книге Эрнста Вильгельма <a href="https://storage.yandexcloud.net/j108/library/o28vzqko/Ernst_Wilhelm_-_Classical_Muhurta.pdf#page=61">Classical Muhurta</a>. Русские тексты и современные примеры — авторская адаптация.</p><p class="source">Исходные трактовки взяты из итогового документа «30 титхи и аспекты западной астрологии» от 24.11.2026, из колонки «Природа титхи и настроение исполнителя». Предупреждения сохранены в исходной редакции. По принятому в календаре правилу трактовка Глобы для 15-х лунных суток приведена в карточке 14-х суток.</p><p class="source">Краткие трактовки аспектов взяты из той же таблицы с сохранением авторских оговорок. В расчёте используется геоцентрическое положение обоих светил с учётом изменения их скорости.</p><p class="source">Пояснения пяти групп титхи — <a href="https://jatakaveda.com/library/study/time-and-the-panchanga/">Time and the Panchanga</a>. Русские интерпретационные пояснения — краткое обобщение традиционной символики.</p><p class="source">Исходные оценки и описания накшатр сохранены из предыдущей версии календаря. В их основе лежит традиционная символика.</p><p class="source">Астрономический алгоритм основан на работах Меёса и модели VSOP87. Для контрольных расчётов использовалась <a href="https://www.astro.com/swisseph/">Swiss Ephemeris</a> (Moshier). Календарь работает без подключения к сети.</p></section>
  <p>Фотография Луны из приложенного макета — Tomruen, ретушь Ninomy, <a href="https://commons.wikimedia.org/wiki/File:Full_Moon.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>. Освещение и тонировка рассчитываются в браузере.</p>
  </div>
 </dialog>
 <dialog id="enlarged" aria-labelledby="moonTitle"><div class="panel-head"><h2 id="moonTitle"></h2><button data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true" class="ic close-ic" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg></button></div><div id="bigview"></div></dialog>
+<script type="application/json" id="calendar-data">{"schema_version":"1.0","locale":"ru-RU","title":"Лунный календарь · Титхи и накшатры","principles":{"tithi":"Титхи показывает состояние психики человека и его отношение к делу, за которое он берётся. Одно и то же занятие может вызывать воодушевление и приносить удовлетворение или восприниматься как тягостная обязанность","nakshatra_calendar":"Накшатра показывает характер опыта, который переживает человек, и указывает, какой деятельности благоприятствует это время"},"method":{"calendar":{"tithi":"freedom_vidya","nakshatra":"wilhelm"},"interpretations":"Титхи и накшатра описываются отдельно. День недели в трактовках не учитывается. Нумерация титхи сквозная от 1 до 30, накшатр от 1 до 27.","attribution":"Пояснение о том, как титхи соотносятся с отношением человека к делу, дано по Эрнсту Вильгельму. Индивидуальные трактовки титхи подготовлены по Freedom Vidya. Русские тексты и современные примеры представляют собой авторскую адаптацию. Трактовки отражают астрологическую традицию.","scores":{"applies_to":"calendar","rule":"min(tithi.score, nakshatra.score)","scope":"Пригодность периода для созидательных начинаний по методике календаря.","labels":{"1":"Очень напряжённый","2":"Напряжённый","3":"Нейтральный","4":"Благоприятный","5":"Очень благоприятный"}}},"sources":{"freedom_vidya":{"author":"Freedom Cole","title":"Freedom Vidya · Tithis","url":"https://shrifreedom.org/vedic-astrology/tithi/","supplement":{"title":"Vedic Planner 2027 · Tithi Deity, Frequencies of the Tithi","url":"https://scienceoflight.net/SOL/2027/VedicPlanner2027_London.pdf#page=7","pages":[4,7,36,37]}},"wilhelm":{"author":"Ernst Wilhelm","title":"Classical Muhurta","sections":"Nakshatra, с. 53–61. Specific Muhurta Guidelines, в том числе с. 185–190.","url":"https://storage.yandexcloud.net/j108/library/o28vzqko/Ernst_Wilhelm_-_Classical_Muhurta.pdf#page=61","tithi_principle":"Глава 4, раздел What the Tithi Does, с. 24."},"legacy":{"title":"Лунный календарь, версия 4","file":"lunar_calendar_v4.html","description":"Принятые оценки, группы, исходные описания и предупреждения. Эти материалы сохранены отдельно от новых авторских трактовок."}},"tithi":[{"id":1,"name":"Пратипада","half":"waxing","number_in_half":1,"score":2,"group":{"name":"Нанда","label":"Радость","description":"Удовлетворение, оживление и восстановление."},"legacy":{"theme":"Новое ещё не обрело силу.","perception":"Неуверенность, эмоциональная уязвимость, пробуждение интереса.","behavior":"Осторожное сближение, потребность в поддержке.","events":"Первые шаги, нестабильные начинания.","warning":null},"calendar":{"source":"freedom_vidya","title":"Первый замысел","text":"Возникает желание придумать что-то своё, выразить в словах или в образах то, что пока существует лишь в воображении. Пока замысел едва наметился, его легко спугнуть чужой оценкой."}},{"id":2,"name":"Двития","half":"waxing","number_in_half":2,"score":4,"group":{"name":"Бхадра","label":"Благо","description":"Устойчивость, сотрудничество и созидание."},"legacy":{"theme":"Первый росток находит опору.","perception":"Умеренный оптимизм, чувство перспективы.","behavior":"Готовность договариваться и помогать.","events":"Закладка основ, формирование связей.","warning":null},"calendar":{"source":"freedom_vidya","title":"От замысла к плану","text":"Становится легче представить, как осуществить задуманное. Спокойнее на душе, когда понятен ближайший шаг и есть с кем обсудить детали."}},{"id":3,"name":"Трития","half":"waxing","number_in_half":3,"score":4,"group":{"name":"Джая","label":"Победа","description":"Усилие, преодоление препятствий и достижение цели."},"legacy":{"theme":"Победа начинается с первого усилия.","perception":"Энтузиазм, уверенность в своих силах.","behavior":"Инициативность, стремление проявить себя.","events":"Развитие инициатив, первые достижения.","warning":null},"calendar":{"source":"freedom_vidya","title":"Увлечение общим делом","text":"Появляется азарт, когда кто-то подхватывает идею и предлагает сделать вместе больше, чем удалось бы в одиночку. За общее дело хочется вступиться, если ему что-то угрожает."}},{"id":4,"name":"Чатуртхи","half":"waxing","number_in_half":4,"score":2,"group":{"name":"Рикта","label":"Освобождение","description":"Освобождение, устранение лишнего; не для накопления."},"legacy":{"theme":"Препятствие заставляет изменить путь.","perception":"Раздражение, неудовлетворённость.","behavior":"Нетерпимость, склонность к резким решениям.","events":"Задержки, конфликты, устранение помех.","warning":null},"calendar":{"source":"freedom_vidya","title":"Готовность всё переделать","text":"Особенно заметны изъяны в том, что ещё недавно казалось удачным. Возникает порыв разобрать всё по частям и найти другое решение."}},{"id":5,"name":"Панчами","half":"waxing","number_in_half":5,"score":4,"group":{"name":"Пурна","label":"Полнота","description":"Созревание, завершение и проявление результатов."},"legacy":{"theme":"Малое начинает приносить плоды.","perception":"Удовлетворение первыми результатами.","behavior":"Доброжелательность, желание делиться.","events":"Восстановление, накопление, укрепление.","warning":null},"calendar":{"source":"freedom_vidya","title":"Жажда знаний","text":"Любопытство усиливается по мере того, как открываются новые подробности. Приятно и самому чему-то научиться, и помочь другому сделать первые успехи."}},{"id":6,"name":"Шашти","half":"waxing","number_in_half":6,"score":3,"group":{"name":"Нанда","label":"Радость","description":"Удовлетворение, оживление и восстановление."},"legacy":{"theme":"Радость требует участия.","perception":"Подъём энергии, переменчивый энтузиазм.","behavior":"Объединение вокруг общей цели, возможная поспешность.","events":"Мобилизация ресурсов, развитие начинаний.","warning":null},"calendar":{"source":"freedom_vidya","title":"Желание прояснить отношения","text":"За приятной беседой вдруг становится трудно обходить спорный вопрос. Хочется и сохранить добрые отношения, и наконец услышать прямой ответ."}},{"id":7,"name":"Саптами","half":"waxing","number_in_half":7,"score":5,"group":{"name":"Бхадра","label":"Благо","description":"Устойчивость, сотрудничество и созидание."},"legacy":{"theme":"Усилия обретают созидательную форму.","perception":"Вдохновение, конструктивный настрой.","behavior":"Сотрудничество, взаимная помощь, находчивость.","events":"Развитие проектов, продуктивные решения.","warning":null},"calendar":{"source":"freedom_vidya","title":"Готовность взять дело в свои руки","text":"Хочется самому задать направление и отвечать за результат. Когда остальные медлят, бывает трудно удержаться от желания решить за всех."}},{"id":8,"name":"Аштами","half":"waxing","number_in_half":8,"score":2,"group":{"name":"Джая","label":"Победа","description":"Усилие, преодоление препятствий и достижение цели."},"legacy":{"theme":"Право на победу приходится отстаивать.","perception":"Возбуждение, решимость, раздражительность.","behavior":"Соперничество, конфронтация, защита интересов.","events":"Испытания, борьба за позиции, прорывы.","warning":null},"calendar":{"source":"freedom_vidya","title":"Желание заявить о себе","text":"Появляется желание показать, на что вы способны. Ожидание отклика бывает таким сильным, что в сдержанных словах легко услышать и похвалу, и насмешку."}},{"id":9,"name":"Навами","half":"waxing","number_in_half":9,"score":2,"group":{"name":"Рикта","label":"Освобождение","description":"Освобождение, устранение лишнего; не для накопления."},"legacy":{"theme":"Сопротивление требует собранности.","perception":"Внутреннее напряжение, неудовлетворённость.","behavior":"Сдержанность либо агрессивное отстаивание своего.","events":"Кризисы, устранение препятствий, тяжёлый труд.","warning":"Обольщения, заблуждения и обман; опасность принять иллюзию за действительность. Необходима осторожность в оценке происходящего. [Глоба]"},"calendar":{"source":"freedom_vidya","title":"Самоуверенность","text":"Первая догадка кажется настолько удачной, что искать другое объяснение уже не хочется. Легко переоценить и собственную осведомлённость, и готовность других с вами согласиться."}},{"id":10,"name":"Дашами","half":"waxing","number_in_half":10,"score":5,"group":{"name":"Пурна","label":"Полнота","description":"Созревание, завершение и проявление результатов."},"legacy":{"theme":"Труд складывается в устойчивый результат.","perception":"Уверенность, удовлетворение, чувство порядка.","behavior":"Ответственность, справедливость, конструктивность.","events":"Укрепление положения, успешное развитие.","warning":null},"calendar":{"source":"freedom_vidya","title":"Радость близкого общения","text":"Хочется побыть среди своих, поделиться открытием, вместе помечтать о будущем. Особенно приятно обнаружить, что близкому человеку интересно то же, что и вам."}},{"id":11,"name":"Экадаши","half":"waxing","number_in_half":11,"score":4,"group":{"name":"Нанда","label":"Радость","description":"Удовлетворение, оживление и восстановление."},"legacy":{"theme":"Радость освобождается от излишеств.","perception":"Воодушевление, ясность, возвышенные устремления.","behavior":"Самоограничение, великодушие, поддержка.","events":"Очищение, духовные и созидательные достижения.","warning":null},"calendar":{"source":"freedom_vidya","title":"Готовность к борьбе","text":"Препятствие может раззадорить и придать решимости. Хочется взять инициативу на себя, но в пылу спора легко обрушить гнев даже на союзника."}},{"id":12,"name":"Двадаши","half":"waxing","number_in_half":12,"score":3,"group":{"name":"Бхадра","label":"Благо","description":"Устойчивость, сотрудничество и созидание."},"legacy":{"theme":"Достигнутое необходимо усовершенствовать.","perception":"Требовательность, чувство долга.","behavior":"Предметное сотрудничество, критика недостатков.","events":"Исправление ошибок, доведение дела до результата.","warning":null},"calendar":{"source":"freedom_vidya","title":"Пробуждение интереса","text":"Знакомый вопрос вдруг предстаёт в новом свете. Возникает приятное оживление, словно после долгого раздумья наконец удалось ухватить главное."}},{"id":13,"name":"Трайодаши","half":"waxing","number_in_half":13,"score":5,"group":{"name":"Джая","label":"Победа","description":"Усилие, преодоление препятствий и достижение цели."},"legacy":{"theme":"Победа открывает дверь в новую жизнь.","perception":"Оживление, предвкушение перемен, влечение к новому.","behavior":"Примирение, сближение, решительное изменение отношений.","events":"Освобождение от ограничений, переход на новый этап.","warning":null},"calendar":{"source":"freedom_vidya","title":"Взаимное влечение","text":"Хочется нравиться, чувствовать ответное влечение, делить с другим человеком удовольствие от близости. Особенно трогают знаки внимания, в которых угадывается личное отношение."}},{"id":14,"name":"Чатурдаши","half":"waxing","number_in_half":14,"score":1,"group":{"name":"Рикта","label":"Освобождение","description":"Освобождение, устранение лишнего; не для накопления."},"legacy":{"theme":"То, что больше невозможно терпеть, должно уйти.","perception":"Острое напряжение, непримиримость, чувство предела.","behavior":"Резкие решения, конфликты, решительность.","events":"Разрывы, потрясения, устранение препятствий.","warning":"Искушения, усиление чувственных желаний и подверженность соблазнам; испытание самоконтроля. (Трактовка 15-х лунных суток перенесена сюда по принятому правилу.) [Глоба]"},"calendar":{"source":"freedom_vidya","title":"Накал желаний","text":"Сильное влечение может на время заслонить всё остальное. Возникает соблазн переступить черту, которую ещё вчера вы сами считали важной."}},{"id":15,"name":"Пурнима","half":"waxing","number_in_half":15,"score":3,"group":{"name":"Пурна","label":"Полнота","description":"Созревание, завершение и проявление результатов."},"legacy":{"theme":"Всё достигшее полноты становится явным.","perception":"Эмоциональная насыщенность, чувство кульминации.","behavior":"Щедрость, открытость, возможная поляризация.","events":"Раскрытие результатов, завершение, кульминация.","warning":null},"calendar":{"source":"freedom_vidya","title":"Открытость и чувство достоинства","text":"Чувства переполняют, ими хочется делиться. Среди людей, чьим уважением вы дорожите, особенно важно говорить искренне и поступать по совести."}},{"id":16,"name":"Пратипада","half":"waning","number_in_half":1,"score":4,"group":{"name":"Нанда","label":"Радость","description":"Удовлетворение, оживление и восстановление."},"legacy":{"theme":"Полнота пережитого становится внутренним достоянием.","perception":"Удовлетворение, осмысление результатов.","behavior":"Благодарность, желание поделиться приобретённым.","events":"Использование достигнутого, переориентация.","warning":null},"calendar":{"source":"freedom_vidya","title":"Потребность в тишине после волнения","text":"После сильных впечатлений хочется остаться наедине со своими мыслями. Пережитое просится на бумагу, в рисунок или в слова, которые пока хочется оставить при себе."}},{"id":17,"name":"Двития","half":"waning","number_in_half":2,"score":5,"group":{"name":"Бхадра","label":"Благо","description":"Устойчивость, сотрудничество и созидание."},"legacy":{"theme":"Благо сохраняется через разумное распределение.","perception":"Спокойная уверенность, ощущение достаточности.","behavior":"Взаимность, поддержка, обмен опытом.","events":"Закрепление результатов, укрепление связей.","warning":null},"calendar":{"source":"freedom_vidya","title":"Желание упорядочить жизнь","text":"Хочется спокойно разобраться в накопившихся делах и понять, на что хватит сил. Облегчение приносит простой план, в котором есть место и для отдыха."}},{"id":18,"name":"Трития","half":"waning","number_in_half":3,"score":4,"group":{"name":"Джая","label":"Победа","description":"Усилие, преодоление препятствий и достижение цели."},"legacy":{"theme":"Победу необходимо закрепить.","perception":"Уверенность, готовность защищать достигнутое.","behavior":"Деловая активность, отстаивание интересов.","events":"Устранение остаточных препятствий.","warning":null},"calendar":{"source":"freedom_vidya","title":"Желание поддержать своих","text":"Особенно остро чувствуется, когда кому-то из близких или товарищей нужна помощь. Хочется объединить усилия и защитить то, что удалось создать вместе."}},{"id":19,"name":"Чатуртхи","half":"waning","number_in_half":4,"score":2,"group":{"name":"Рикта","label":"Освобождение","description":"Освобождение, устранение лишнего; не для накопления."},"legacy":{"theme":"Всё лишнее становится обременительным.","perception":"Недовольство, ощущение ненужного груза.","behavior":"Критичность, стремление прекратить тягостное взаимодействие.","events":"Исправление последствий, расчистка пространства.","warning":"Опасность обольщения новыми идеями и вовлечения в запутанные связи; необходимы разборчивость и освобождение от нежелательных влияний. [Глоба]"},"calendar":{"source":"freedom_vidya","title":"Потребность поставить точку","text":"Утомляет необходимость снова возвращаться к давно решённому вопросу. Хочется разобраться, что ещё удерживает вас в этой истории, и расстаться с тем, что исчерпало себя."}},{"id":20,"name":"Панчами","half":"waning","number_in_half":5,"score":5,"group":{"name":"Пурна","label":"Полнота","description":"Созревание, завершение и проявление результатов."},"legacy":{"theme":"Плоды созревания можно разделить.","perception":"Удовлетворённость, чувство щедрости.","behavior":"Забота, помощь, обмен ресурсами.","events":"Распределение благ, восстановление, консолидация.","warning":null},"calendar":{"source":"freedom_vidya","title":"Стремление к развитию","text":"Хочется глубже разобраться в том, что давно увлекает. Особую радость приносит возможность увидеть, как растёт и крепнет то, во что вы вложили силы."}},{"id":21,"name":"Шашти","half":"waning","number_in_half":6,"score":3,"group":{"name":"Нанда","label":"Радость","description":"Удовлетворение, оживление и восстановление."},"legacy":{"theme":"Радость становится спокойнее.","perception":"Умеренный оптимизм, потребность в отдыхе.","behavior":"Сближение с единомышленниками, поиск поддержки.","events":"Сохранение ресурсов, восстановление сил.","warning":null},"calendar":{"source":"freedom_vidya","title":"Противоречивые желания","text":"Хочется сохранить близость и привычный покой. Вместе с тем всё труднее мириться с недосказанностью, даже если прояснить отношения можно только в болезненном разговоре."}},{"id":22,"name":"Саптами","half":"waning","number_in_half":7,"score":4,"group":{"name":"Бхадра","label":"Благо","description":"Устойчивость, сотрудничество и созидание."},"legacy":{"theme":"Опыт превращается в мастерство.","perception":"Ясность, удовлетворение полезной деятельностью.","behavior":"Практическая помощь, конструктивный обмен.","events":"Оптимизация процессов, творческие решения.","warning":null},"calendar":{"source":"freedom_vidya","title":"Стремление управлять обстоятельствами","text":"Спокойнее, когда решение зависит от вас. Даже при полном доверии к другому человеку бывает трудно передать ему право распоряжаться тем, что для вас важно."}},{"id":23,"name":"Аштами","half":"waning","number_in_half":8,"score":2,"group":{"name":"Джая","label":"Победа","description":"Усилие, преодоление препятствий и достижение цели."},"legacy":{"theme":"Сохранение завоёванного требует мужества.","perception":"Напряжённость, ощущение угрозы.","behavior":"Жёсткость, конкуренция, защита границ.","events":"Проверка устойчивости, борьба, пересмотр позиций.","warning":"Обольщение, агрессивность и захватнические импульсы; опасность утраты самообладания и разрушительных конфликтов. [Глоба]"},"calendar":{"source":"freedom_vidya","title":"Потребность в признании","text":"Особенно важно, чтобы окружающие заметили ваш вклад в общее дело. Чем пристальнее вы следите за их реакцией, тем труднее бывает понять, как они в действительности к вам относятся."}},{"id":24,"name":"Навами","half":"waning","number_in_half":9,"score":2,"group":{"name":"Рикта","label":"Освобождение","description":"Освобождение, устранение лишнего; не для накопления."},"legacy":{"theme":"Ношу необходимо либо выдержать, либо сбросить.","perception":"Усталость, неудовлетворённость, сосредоточенность.","behavior":"Замкнутость, требовательность, возможная враждебность.","events":"Трудные обязательства, расчистка накопленных проблем.","warning":null},"calendar":{"source":"freedom_vidya","title":"Обманчивая уверенность","text":"Собственное объяснение событий кажется настолько убедительным, что догадку легко принять за факт. Особенно трудно заметить самообман, когда эта версия отвечает вашим желаниям."}},{"id":25,"name":"Дашами","half":"waning","number_in_half":10,"score":4,"group":{"name":"Пурна","label":"Полнота","description":"Созревание, завершение и проявление результатов."},"legacy":{"theme":"Зрелость проявляется в способности распоряжаться достигнутым.","perception":"Спокойная уверенность, чувство ответственности.","behavior":"Справедливость, поддержка, разумное распределение.","events":"Упорядочивание, завершение работ.","warning":null},"calendar":{"source":"freedom_vidya","title":"Тяга к семейному теплу","text":"Хочется услышать знакомый голос, расспросить близких о том, чем они живут. Разговор о семейном прошлом может неожиданно многое объяснить в собственных чувствах."}},{"id":26,"name":"Экадаши","half":"waning","number_in_half":11,"score":3,"group":{"name":"Нанда","label":"Радость","description":"Удовлетворение, оживление и восстановление."},"legacy":{"theme":"Подлинная радость остаётся после отказа от лишнего.","perception":"Отрешённость, поиск внутреннего равновесия.","behavior":"Самоограничение, сострадание, дистанцирование.","events":"Очищение, сокращение потребностей, духовная работа.","warning":"Суета, пустые разговоры, ссоры и напрасная трата сил; предпочтительны сдержанность и экономное расходование энергии. [Глоба]"},"calendar":{"source":"freedom_vidya","title":"Накопившийся гнев","text":"Терпение может внезапно иссякнуть из-за мелочи, которую вы уже много раз пропускали мимо ушей. Возникает решимость остановить то, что давно вызывало протест."}},{"id":27,"name":"Двадаши","half":"waning","number_in_half":12,"score":3,"group":{"name":"Бхадра","label":"Благо","description":"Устойчивость, сотрудничество и созидание."},"legacy":{"theme":"Последние несовершенства требуют исправления.","perception":"Серьёзность, требовательность, ограниченный энтузиазм.","behavior":"Исполнение обязательств, предметная критика.","events":"Завершение исправлений, устранение недоработок.","warning":null},"calendar":{"source":"freedom_vidya","title":"Прояснение смысла","text":"Из отдельных воспоминаний вдруг складывается понятная картина. Бывает достаточно одной точно найденной фразы, чтобы осознать, что именно так долго вас беспокоило."}},{"id":28,"name":"Трайодаши","half":"waning","number_in_half":13,"score":4,"group":{"name":"Джая","label":"Победа","description":"Усилие, преодоление препятствий и достижение цели."},"legacy":{"theme":"Иногда победа заключается в освобождении.","perception":"Готовность отпустить прошлое, облегчение либо тревога.","behavior":"Примирение, отказ от непродуктивной борьбы.","events":"Прекращение ограничений, смена обстоятельств.","warning":null},"calendar":{"source":"freedom_vidya","title":"Жажда ответной нежности","text":"Особенно остро ощущается, есть ли в привычной близости живой отклик. Хочется простых проявлений нежности, в которых узнаётся взаимное желание быть рядом."}},{"id":29,"name":"Чатурдаши","half":"waning","number_in_half":14,"score":1,"group":{"name":"Рикта","label":"Освобождение","description":"Освобождение, устранение лишнего; не для накопления."},"legacy":{"theme":"Последние связи с прошлым могут быть разорваны.","perception":"Истощение, непримиримость, крайняя сосредоточенность.","behavior":"Отчуждение, резкие решения, конфликтность.","events":"Демонтаж прежних структур, болезненное освобождение.","warning":"Сильные иллюзии, искушения и обман; необходимость сохранять ясность суждений и избегать вовлечения в сомнительные дела. [Глоба]"},"calendar":{"source":"freedom_vidya","title":"Возвращение прежних желаний","text":"Стоит вспомнить о прежней любви, как снова может нахлынуть страстное желание увидеться. В такую минуту особенно легко забыть, почему когда-то пришлось расстаться или отказаться от желаемого."}},{"id":30,"name":"Амавасья","half":"waning","number_in_half":15,"score":1,"group":{"name":"Пурна","label":"Полнота","description":"Созревание, завершение и проявление результатов."},"legacy":{"theme":"Исчерпанный цикл растворяется в тишине.","perception":"Утомление, отрешённость, потребность в уединении.","behavior":"Сдержанность, дистанцирование, обращение к памяти.","events":"Завершение, прекращение, подготовка нового цикла.","warning":null},"calendar":{"source":"freedom_vidya","title":"Потребность в уединении","text":"Хочется ненадолго остаться в тишине, вдали от чужих мнений и ожиданий. Внутри могут звучать настолько знакомые с детства слова, что их легко принять за собственное убеждение."}}],"nakshatra":[{"id":1,"name":"Ашвини","score":4,"legacy":{"title":"Инициатива и восстановление","text":"Ашвины, небесные целители. Быстрое пробуждение инициативы, желание действовать и восстановить утраченное. Благоприятствует первым шагам, помощи и поиску решения; поспешность может привести к ошибкам."},"calendar":{"source":"wilhelm","title":"Быстрый результат","text":"Подходят короткие дела, требующие быстроты реакции и сноровки. Можно разобрать срочную переписку, отправиться в поездку, сделать нужную покупку или освоить новый приём на тренировке."}},{"id":2,"name":"Бхарани","score":2,"legacy":{"title":"Ответственность и терпение","text":"Яма, хранитель закона смерти. Время вынашивания и тяжёлой ответственности. Ограничения требуют терпения; попытка избежать последствий усиливает давление. Возможны завершения и болезненные, но необходимые решения."},"calendar":{"source":"wilhelm","title":"Освобождение от лишнего","text":"Время для решительных действий, когда пора окончательно расстаться с чем-то отслужившим. Можно разобрать старую мебель, выставить на продажу ненужные вещи, освободить помещение перед ремонтом."}},{"id":3,"name":"Криттика","score":2,"legacy":{"title":"Отказ от лишнего","text":"Агни, огонь. Различение истинного и ложного, очищение через отсечение лишнего. Возрастает критичность и резкость; полезны исправление недостатков и решительная защита принципов."},"calendar":{"source":"wilhelm","title":"Очистка и обработка","text":"Уместна работа, в которой нужно убрать лишнее, сохранив основу. Можно сократить перегруженный текст, устранить мелкие недочёты в готовом проекте или снять старое покрытие перед отделкой."}},{"id":4,"name":"Рохини","score":5,"legacy":{"title":"Рост и созидание","text":"Праджапати, творение. Рост, плодородие, притяжение к красоте и материальному благополучию. Поддерживает созидание, укрепление отношений и накопление; теневая сторона — ревность и привязанность."},"calendar":{"source":"wilhelm","title":"Начало долгого дела","text":"Стоит заняться тем, что будет расти и развиваться годами. Можно посадить плодовые деревья, заложить сад, открыть собственную мастерскую или начать работу над большой серией произведений."}},{"id":5,"name":"Мригашира","score":4,"legacy":{"title":"Любознательность и поиск","text":"Сома, поиск. Любопытство и стремление найти недостающее. Благоприятствует исследованиям, переговорам, путешествиям и поиску альтернатив; беспокойство мешает остановиться на достигнутом."},"calendar":{"source":"wilhelm","title":"Знакомства и увлечения","text":"Подходят знакомства и занятия, которые помогают людям освоиться в обществе друг друга. Можно пригласить человека на прогулку, поехать вместе за город, устроить встречу по интересам."}},{"id":6,"name":"Ардра","score":1,"legacy":{"title":"Потрясения и обновление","text":"Рудра, буря. Сильное эмоциональное напряжение, разрушение иллюзий, столкновение с последствиями накопленных противоречий. Возможны конфликты и потрясения; после бури открывается возможность обновления."},"calendar":{"source":"wilhelm","title":"Преодоление трудностей","text":"Время для трудной работы, требующей настойчивости и готовности идти на непопулярные меры. Подойдут разбор серьёзного сбоя, пересмотр неудачного решения или прекращение работ, которые усугубляют проблему."}},{"id":7,"name":"Пунарвасу","score":5,"legacy":{"title":"Надежда и вторая попытка","text":"Адити, возвращение света. Возвращение надежды после испытаний, восстановление связей и ресурсов. Поддерживает повторные попытки, примирение и возвращение к плодотворному пути."},"calendar":{"source":"wilhelm","title":"Возвращение к начатому","text":"Подходит для возвращения к прерванному делу. Можно возобновить занятия, снова связаться с прежним партнёром, изменить план поездки или дать вторую жизнь старой вещи."}},{"id":8,"name":"Пушья","score":5,"legacy":{"title":"Забота и наставничество","text":"Брихаспати, питание и наставничество. Укрепление опоры, получение помощи и знаний, забота о других. Благоприятствует обучению, организации и развитию устойчивых структур; не обещает успеха без усилий."},"calendar":{"source":"wilhelm","title":"Обучение у наставника","text":"Подходят занятия с преподавателем, который может показать приём и сразу проверить, как вы его освоили. Можно начать курс, провести практический семинар или познакомиться с людьми, у которых хочется учиться."}},{"id":9,"name":"Ашлеша","score":2,"legacy":{"title":"Скрытые мотивы","text":"Наги, змеи. Скрытые мотивы, психологическая напряжённость и переплетение интересов. Полезно распознавать зависимости и распутывать сложные ситуации; возможны манипуляции и интриги."},"calendar":{"source":"wilhelm","title":"Защита от скрытого вреда","text":"Подходят дела, в которых важно обнаружить скрытый источник вреда и остановить его распространение. Можно проверить, где теряются данные при передаче между отделами, выявить причину утечки воды или отделить повреждённые растения от здоровых."}},{"id":10,"name":"Магха","score":3,"legacy":{"title":"Наследие и авторитет","text":"Питары, предки. Тема наследия, власти, статуса и принадлежности к традиции. Возникает необходимость уважать прошлое и принимать ответственность; гордыня может обострять отношения."},"calendar":{"source":"wilhelm","title":"Дела семьи и память о предках","text":"Можно взять на себя семейное дело, за которое давно никто не решался взяться. Например, разобрать вещи, оставшиеся от старших родственников, установить имена людей на старых снимках и привести в порядок семейный архив."}},{"id":11,"name":"Пурва Пхалгуни","score":4,"legacy":{"title":"Отдых и сближение","text":"Бхага, доля благ. Отдых, наслаждение, творчество и сближение. Благоприятствует дружеским и личным отношениям, но избыточная расслабленность может мешать обязательствам."},"calendar":{"source":"wilhelm","title":"Творческая смелость","text":"Время для выразительных выступлений, где важны страсть и готовность привлечь к себе внимание. Можно отрепетировать сложную сцену, выступить с танцевальным номером или предложить новому знакомому совместный творческий проект."}},{"id":12,"name":"Уттара Пхалгуни","score":5,"legacy":{"title":"Прочные договорённости","text":"Арьяман, союз. Устойчивые договорённости, взаимные обязательства и покровительство. Поддерживает сотрудничество, закрепление результатов и формирование долговременных связей."},"calendar":{"source":"wilhelm","title":"Долговременное сотрудничество","text":"Подойдут начинания, в которых благополучие каждого зависит от прочности союза. Стоит договориться о том, что каждый участник вкладывает в общее дело, как распределяются обязанности и как партнёры будут пользоваться результатами работы."}},{"id":13,"name":"Хаста","score":4,"legacy":{"title":"Находчивость и мастерство","text":"Савитар, созидающая рука. Практическая находчивость, умение овладеть обстоятельствами и воплотить замысел. Благоприятствует ремеслу, организации и исправлению ошибок; опасность — чрезмерный контроль."},"calendar":{"source":"wilhelm","title":"Точная работа руками","text":"Подходят задачи, требующие точности движений и внимания к деталям. Можно собрать действующую модель, починить механизм или сделать эскиз, по которому мастер сможет изготовить вещь."}},{"id":14,"name":"Читра","score":4,"legacy":{"title":"Воплощение замысла","text":"Тваштар, небесный мастер. Стремление придать идее выразительную и совершенную форму. Поддерживает проектирование, творчество и преобразование среды; тщеславие и погоня за внешним эффектом могут исказить цель."},"calendar":{"source":"wilhelm","title":"Мастерство и признание","text":"Подходит для работы, по которой другие будут судить о вашем мастерстве. Можно закончить отделку изделия, оформить выставку, отобрать лучшие проекты для портфолио или представить заказчику готовую работу."}},{"id":15,"name":"Свати","score":4,"legacy":{"title":"Свобода и гибкость","text":"Ваю, ветер. Свобода движения, самостоятельность и гибкость. Поддерживает обмен, торговлю и адаптацию; непостоянство и рассеянность могут препятствовать закреплению результата."},"calendar":{"source":"wilhelm","title":"Проба разных вариантов","text":"Уместны небольшие эксперименты, в которых легко сменить направление. Можно подготовить несколько вариантов проекта, попробовать новый формат работы или изготовить пробный образец."}},{"id":16,"name":"Вишакха","score":3,"legacy":{"title":"Упорство и соперничество","text":"Индра и Агни, достижение цели. Концентрация на результате, борьба за признание, настойчивое движение к цели. Возможен прорыв, но соперничество и одержимость успехом создают напряжение."},"calendar":{"source":"wilhelm","title":"Несколько полезных результатов","text":"Уместны небольшие разнородные дела, которые удобно выполнить за один приём. Например, во время рабочей встречи можно сверить результаты, собрать замечания и распределить следующие задачи. В саду уместна пересадка растений."}},{"id":17,"name":"Анурадха","score":5,"legacy":{"title":"Дружба и взаимовыручка","text":"Митра, дружба. Создание прочных связей, верность и совместное преодоление трудностей. Поддерживает кооперацию и доверие, в том числе после конфликтов; требует взаимности."},"calendar":{"source":"wilhelm","title":"Дружба и взаимная поддержка","text":"Подходит для укрепления дружеских связей. Можно самому предложить встречу, навестить давнего друга, выполнить данное ему обещание или вместе устроить праздник в честь человека, которому вы многим обязаны."}},{"id":18,"name":"Джйештха","score":2,"legacy":{"title":"Борьба за положение","text":"Индра, старшинство. Испытание власти, ответственности и способности защитить достигнутое. Возможно обострение борьбы за положение, ревности и подозрительности; зрелость требует сдержанности."},"calendar":{"source":"wilhelm","title":"Защита своих интересов","text":"Время для дел, в которых приходится проявлять смелость и выдерживать прямое противодействие. Можно оспорить несправедливое решение, выступить в защиту коллеги или взять на себя трудные переговоры от имени группы."}},{"id":19,"name":"Мула","score":1,"legacy":{"title":"Поиск корня проблемы","text":"Ниррити, распад. Движение к корню проблемы, разрушение прежних оснований, освобождение от того, что утратило жизнеспособность. Возможны резкие перемены и утраты; полезны диагностика и очищение."},"calendar":{"source":"wilhelm","title":"Устранение причины проблемы","text":"Время для решительных и порой болезненных мер, устраняющих сам источник проблемы. Можно отменить правило, из-за которого повторяются ошибки, или отказаться от давно убыточного направления работы. В саду уместны корчевание пней и удаление сорняков с корнями."}},{"id":20,"name":"Пурва Ашадха","score":3,"legacy":{"title":"Напор и убеждённость","text":"Апас, воды. Напор, убеждённость и стремление отстоять правоту. Поддерживает обновление и мобилизацию, но непримиримость может привести к конфликту и переоценке собственных возможностей."},"calendar":{"source":"wilhelm","title":"Расчистка и обновление","text":"Подойдёт энергичная работа по расчистке и обновлению. Можно разобрать завалы, освободить мастерскую от ненужного оборудования или взяться за восстановление водоснабжения."}},{"id":21,"name":"Уттара Ашадха","score":5,"legacy":{"title":"Общий успех","text":"Вишведевы, все боги. Победа, достигаемая согласованностью усилий и верностью принципам. Поддерживает долговременные решения, признание заслуг и закрепление результатов."},"calendar":{"source":"wilhelm","title":"Закрепление достигнутого","text":"Стоит заняться делами, результаты которых важно сохранить надолго. Можно письменно закрепить итоги переговоров, утвердить проверенный способ работы или официально ввести в должность нового руководителя."}},{"id":22,"name":"Шравана","score":4,"legacy":{"title":"Умение слушать и учиться","text":"Вишну, три шага. Восприятие знаний, умение слышать и учиться. Благоприятствует обучению, коммуникации, восстановлению порядка и связей; важно различать достоверную информацию и слухи."},"calendar":{"source":"wilhelm","title":"Обмен знаниями и опытом","text":"Подходят встречи, на которых нужно внимательно выслушать нескольких человек и установить связь между их предложениями. Можно провести рабочее совещание, взять интервью или отправиться к мастеру, чтобы перенять его опыт."}},{"id":23,"name":"Дхаништха","score":4,"legacy":{"title":"Совместный труд и достаток","text":"Васу, богатства. Ритм совместной деятельности, мобилизация ресурсов, достижение материальных результатов. Поддерживает коллективную работу; конкуренция и неравномерное распределение могут нарушать согласие."},"calendar":{"source":"wilhelm","title":"Организация общего дела","text":"Хорошее время, чтобы собрать людей с разными умениями и дать каждому возможность проявить себя. Подойдут репетиция ансамбля, организация совместной поездки или подготовка открытого выступления всей команды."}},{"id":24,"name":"Шатабхиша","score":3,"legacy":{"title":"Уединение и поиск причин","text":"Варуна, небесный порядок. Уединение, исследование скрытых причин, восстановление границ и лечение. Возможны отчуждение и разоблачение; полезны независимый анализ и исправление системных нарушений."},"calendar":{"source":"wilhelm","title":"Восстановление и помощь","text":"Подходят дела, связанные с поиском причин неполадок и восстановлением привычного порядка. Можно проверить, как работает система после ремонта, или организовать помощь человеку, который возвращается домой после болезни."}},{"id":25,"name":"Пурва Бхадрапада","score":1,"legacy":{"title":"Напряжение и перемены","text":"Аджа Экапада, одноногий козёл. Радикализация настроений, столкновение идеала с реальностью, напряжённый переход. Возможны кризисы и разрывы с привычным укладом; важны самообладание и ясность цели."},"calendar":{"source":"wilhelm","title":"Решительное противодействие","text":"Время для твёрдого ответа на уже возникшую проблему. Можно потребовать прекратить нарушение или настоять на устранении опасного препятствия. Из повседневных дел подходят земляные работы, пересадка растений и продажа ненужных вещей."}},{"id":26,"name":"Уттара Бхадрапада","score":4,"legacy":{"title":"Выдержка и стабилизация","text":"Ахир Будхнья, змей глубин. Углубление понимания, выдержка и стабилизация после потрясений. Поддерживает завершение внутренних преобразований, принятие ответственности и обретение устойчивости."},"calendar":{"source":"wilhelm","title":"Создание прочных оснований","text":"Благоприятно начинать то, что должно служить долгие годы. Можно заняться строительством, обустроить дом, посадить деревья или наладить постоянный уход за садом. В совместной работе стоит закрепить договорённости, которые уже прошли проверку временем."}},{"id":27,"name":"Ревати","score":5,"legacy":{"title":"Завершение и поддержка","text":"Пушан, проводник. Безопасное завершение пути, забота, сопровождение и переход к новому циклу. Поддерживает примирение, помощь, завершение дел и подготовку к следующему этапу."},"calendar":{"source":"wilhelm","title":"Завершение дел и забота о близких","text":"Для завершения общего дела подойдёт спокойная встреча, где можно уладить последние разногласия и поблагодарить участников. Уместны дружеские визиты и поездки. Можно проводить близкого человека в дорогу и позаботиться о том, что понадобится ему в пути."}}]}</script>
 <script>
 'use strict';
 /* Analytical longitude series: Jean Meeus, Astronomical Algorithms, 2nd ed., ch. 25, 47; truncated VSOP87 Earth longitude (ch. 32). Original JS implementation. */
@@ -308,7 +814,9 @@ function crossings(lo,hi,channel,step){const result=[];let a=lo, p=positions(a)[
 function intervals(lo,hi,channel,step){const x=crossings(lo-3*DAY,hi+3*DAY,channel,step),r=[];for(let i=0;i<x.length-1;i++)if(x[i].time<hi&&x[i+1].time>lo)r.push({start:x[i].time,end:x[i+1].time,n:x[i].index+1});if(!r.length||r[0].start>lo||r.at(-1).end<hi)throw Error('Не удалось построить полные границы');return r;}
 
 // Methodology data, independent of the numerical core.
-const TITHI={"17": {"name": "17. Двития", "group": "Бхадра — «Благо»", "groupdesc": "Устойчивость, сотрудничество и созидание.", "score": 5, "interpretation": "<p><b><i>Благо сохраняется через разумное распределение.</i></b></p><p><b>Восприятие:</b> Спокойная уверенность, ощущение достаточности.</p><p><b>Поведение:</b> Взаимность, поддержка, обмен опытом.</p><p><b>События:</b> Закрепление результатов, укрепление связей.</p>"}, "18": {"name": "18. Трития", "group": "Джая — «Победа»", "groupdesc": "Усилие, преодоление препятствий и достижение цели.", "score": 4, "interpretation": "<p><b><i>Победу необходимо закрепить.</i></b></p><p><b>Восприятие:</b> Уверенность, готовность защищать достигнутое.</p><p><b>Поведение:</b> Деловая активность, отстаивание интересов.</p><p><b>События:</b> Устранение остаточных препятствий.</p>"}, "19": {"name": "19. Чатуртхи", "group": "Рикта — «Пустая»", "groupdesc": "Освобождение, устранение лишнего; не для накопления.", "score": 2, "interpretation": "<p><b><i>Всё лишнее становится обременительным.</i></b></p><p><b>Восприятие:</b> Недовольство, ощущение ненужного груза.</p><p><b>Поведение:</b> Критичность, стремление прекратить тягостное взаимодействие.</p><p><b>События:</b> Исправление последствий, расчистка пространства.</p><div class=\"warning\"><strong>Предупреждение</strong>Опасность обольщения новыми идеями и вовлечения в запутанные связи; необходимы разборчивость и освобождение от нежелательных влияний. [Глоба]</div>"}, "20": {"name": "20. Панчами", "group": "Пурна — «Полнота»", "groupdesc": "Созревание, завершение и проявление результатов.", "score": 5, "interpretation": "<p><b><i>Плоды созревания можно разделить.</i></b></p><p><b>Восприятие:</b> Удовлетворённость, чувство щедрости.</p><p><b>Поведение:</b> Забота, помощь, обмен ресурсами.</p><p><b>События:</b> Распределение благ, восстановление, консолидация.</p>"}, "21": {"name": "21. Шашти", "group": "Нанда — «Радость»", "groupdesc": "Удовлетворение, оживление и восстановление.", "score": 3, "interpretation": "<p><b><i>Радость становится спокойнее.</i></b></p><p><b>Восприятие:</b> Умеренный оптимизм, потребность в отдыхе.</p><p><b>Поведение:</b> Сближение с единомышленниками, поиск поддержки.</p><p><b>События:</b> Сохранение ресурсов, восстановление сил.</p>"}, "22": {"name": "22. Саптами", "group": "Бхадра — «Благо»", "groupdesc": "Устойчивость, сотрудничество и созидание.", "score": 4, "interpretation": "<p><b><i>Опыт превращается в мастерство.</i></b></p><p><b>Восприятие:</b> Ясность, удовлетворение полезной деятельностью.</p><p><b>Поведение:</b> Практическая помощь, конструктивный обмен.</p><p><b>События:</b> Оптимизация процессов, творческие решения.</p>"}, "23": {"name": "23. Аштами", "group": "Джая — «Победа»", "groupdesc": "Усилие, преодоление препятствий и достижение цели.", "score": 2, "interpretation": "<p><b><i>Сохранение завоёванного требует мужества.</i></b></p><p><b>Восприятие:</b> Напряжённость, ощущение угрозы.</p><p><b>Поведение:</b> Жёсткость, конкуренция, защита границ.</p><p><b>События:</b> Проверка устойчивости, борьба, пересмотр позиций.</p><div class=\"warning\"><strong>Предупреждение</strong>Обольщение, агрессивность и захватнические импульсы; опасность утраты самообладания и разрушительных конфликтов. [Глоба]</div>"}, "24": {"name": "24. Навами", "group": "Рикта — «Пустая»", "groupdesc": "Освобождение, устранение лишнего; не для накопления.", "score": 2, "interpretation": "<p><b><i>Ношу необходимо либо выдержать, либо сбросить.</i></b></p><p><b>Восприятие:</b> Усталость, неудовлетворённость, сосредоточенность.</p><p><b>Поведение:</b> Замкнутость, требовательность, возможная враждебность.</p><p><b>События:</b> Трудные обязательства, расчистка накопленных проблем.</p>"}, "25": {"name": "25. Дашами", "group": "Пурна — «Полнота»", "groupdesc": "Созревание, завершение и проявление результатов.", "score": 4, "interpretation": "<p><b><i>Зрелость проявляется в способности распоряжаться достигнутым.</i></b></p><p><b>Восприятие:</b> Спокойная уверенность, чувство ответственности.</p><p><b>Поведение:</b> Справедливость, поддержка, разумное распределение.</p><p><b>События:</b> Упорядочивание, завершение работ.</p>"}, "26": {"name": "26. Экадаши", "group": "Нанда — «Радость»", "groupdesc": "Удовлетворение, оживление и восстановление.", "score": 3, "interpretation": "<p><b><i>Подлинная радость остаётся после отказа от лишнего.</i></b></p><p><b>Восприятие:</b> Отрешённость, поиск внутреннего равновесия.</p><p><b>Поведение:</b> Самоограничение, сострадание, дистанцирование.</p><p><b>События:</b> Очищение, сокращение потребностей, духовная работа.</p><div class=\"warning\"><strong>Предупреждение</strong>Суета, пустые разговоры, ссоры и напрасная трата сил; предпочтительны сдержанность и экономное расходование энергии. [Глоба]</div>"}, "27": {"name": "27. Двадаши", "group": "Бхадра — «Благо»", "groupdesc": "Устойчивость, сотрудничество и созидание.", "score": 3, "interpretation": "<p><b><i>Последние несовершенства требуют исправления.</i></b></p><p><b>Восприятие:</b> Серьёзность, требовательность, ограниченный энтузиазм.</p><p><b>Поведение:</b> Исполнение обязательств, предметная критика.</p><p><b>События:</b> Завершение исправлений, устранение недоработок.</p>"}, "28": {"name": "28. Трайодаши", "group": "Джая — «Победа»", "groupdesc": "Усилие, преодоление препятствий и достижение цели.", "score": 4, "interpretation": "<p><b><i>Иногда победа заключается в освобождении.</i></b></p><p><b>Восприятие:</b> Готовность отпустить прошлое, облегчение либо тревога.</p><p><b>Поведение:</b> Примирение, отказ от непродуктивной борьбы.</p><p><b>События:</b> Прекращение ограничений, смена обстоятельств.</p>"}, "29": {"name": "29. Чатурдаши", "group": "Рикта — «Пустая»", "groupdesc": "Освобождение, устранение лишнего; не для накопления.", "score": 1, "interpretation": "<p><b><i>Последние связи с прошлым могут быть разорваны.</i></b></p><p><b>Восприятие:</b> Истощение, непримиримость, крайняя сосредоточенность.</p><p><b>Поведение:</b> Отчуждение, резкие решения, конфликтность.</p><p><b>События:</b> Демонтаж прежних структур, болезненное освобождение.</p><div class=\"warning\"><strong>Предупреждение</strong>Сильные иллюзии, искушения и обман; необходимость сохранять ясность суждений и избегать вовлечения в сомнительные дела. [Глоба]</div>"}, "30": {"name": "30. Амавасья", "group": "Пурна — «Полнота»", "groupdesc": "Созревание, завершение и проявление результатов.", "score": 1, "interpretation": "<p><b><i>Исчерпанный цикл растворяется в тишине.</i></b></p><p><b>Восприятие:</b> Утомление, отрешённость, потребность в уединении.</p><p><b>Поведение:</b> Сдержанность, дистанцирование, обращение к памяти.</p><p><b>События:</b> Завершение, прекращение, подготовка нового цикла.</p>"}, "1": {"name": "1. Пратипада", "group": "Нанда — «Радость»", "groupdesc": "Удовлетворение, оживление и восстановление.", "score": 2, "interpretation": "<p><b><i>Новое ещё не обрело силу.</i></b></p><p><b>Восприятие:</b> Неуверенность, эмоциональная уязвимость, пробуждение интереса.</p><p><b>Поведение:</b> Осторожное сближение, потребность в поддержке.</p><p><b>События:</b> Первые шаги, нестабильные начинания.</p>"}, "2": {"name": "2. Двития", "group": "Бхадра — «Благо»", "groupdesc": "Устойчивость, сотрудничество и созидание.", "score": 4, "interpretation": "<p><b><i>Первый росток находит опору.</i></b></p><p><b>Восприятие:</b> Умеренный оптимизм, чувство перспективы.</p><p><b>Поведение:</b> Готовность договариваться и помогать.</p><p><b>События:</b> Закладка основ, формирование связей.</p>"}, "3": {"name": "3. Трития", "group": "Джая — «Победа»", "groupdesc": "Усилие, преодоление препятствий и достижение цели.", "score": 4, "interpretation": "<p><b><i>Победа начинается с первого усилия.</i></b></p><p><b>Восприятие:</b> Энтузиазм, уверенность в своих силах.</p><p><b>Поведение:</b> Инициативность, стремление проявить себя.</p><p><b>События:</b> Развитие инициатив, первые достижения.</p>"}, "4": {"name": "4. Чатуртхи", "group": "Рикта — «Пустая»", "groupdesc": "Освобождение, устранение лишнего; не для накопления.", "score": 2, "interpretation": "<p><b><i>Препятствие заставляет изменить путь.</i></b></p><p><b>Восприятие:</b> Раздражение, неудовлетворённость.</p><p><b>Поведение:</b> Нетерпимость, склонность к резким решениям.</p><p><b>События:</b> Задержки, конфликты, устранение помех.</p>"}, "5": {"name": "5. Панчами", "group": "Пурна — «Полнота»", "groupdesc": "Созревание, завершение и проявление результатов.", "score": 4, "interpretation": "<p><b><i>Малое начинает приносить плоды.</i></b></p><p><b>Восприятие:</b> Удовлетворение первыми результатами.</p><p><b>Поведение:</b> Доброжелательность, желание делиться.</p><p><b>События:</b> Восстановление, накопление, укрепление.</p>"}, "6": {"name": "6. Шашти", "group": "Нанда — «Радость»", "groupdesc": "Удовлетворение, оживление и восстановление.", "score": 3, "interpretation": "<p><b><i>Радость требует участия.</i></b></p><p><b>Восприятие:</b> Подъём энергии, переменчивый энтузиазм.</p><p><b>Поведение:</b> Объединение вокруг общей цели, возможная поспешность.</p><p><b>События:</b> Мобилизация ресурсов, развитие начинаний.</p>"}, "7": {"name": "7. Саптами", "group": "Бхадра — «Благо»", "groupdesc": "Устойчивость, сотрудничество и созидание.", "score": 5, "interpretation": "<p><b><i>Усилия обретают созидательную форму.</i></b></p><p><b>Восприятие:</b> Вдохновение, конструктивный настрой.</p><p><b>Поведение:</b> Сотрудничество, взаимная помощь, находчивость.</p><p><b>События:</b> Развитие проектов, продуктивные решения.</p>"}, "8": {"name": "8. Аштами", "group": "Джая — «Победа»", "groupdesc": "Усилие, преодоление препятствий и достижение цели.", "score": 2, "interpretation": "<p><b><i>Право на победу приходится отстаивать.</i></b></p><p><b>Восприятие:</b> Возбуждение, решимость, раздражительность.</p><p><b>Поведение:</b> Соперничество, конфронтация, защита интересов.</p><p><b>События:</b> Испытания, борьба за позиции, прорывы.</p>"}, "9": {"name": "9. Навами", "group": "Рикта — «Пустая»", "groupdesc": "Освобождение, устранение лишнего; не для накопления.", "score": 2, "interpretation": "<p><b><i>Сопротивление требует собранности.</i></b></p><p><b>Восприятие:</b> Внутреннее напряжение, неудовлетворённость.</p><p><b>Поведение:</b> Сдержанность либо агрессивное отстаивание своего.</p><p><b>События:</b> Кризисы, устранение препятствий, тяжёлый труд.</p><div class=\"warning\"><strong>Предупреждение</strong>Обольщения, заблуждения и обман; опасность принять иллюзию за действительность. Необходима осторожность в оценке происходящего. [Глоба]</div>"}, "10": {"name": "10. Дашами", "group": "Пурна — «Полнота»", "groupdesc": "Созревание, завершение и проявление результатов.", "score": 5, "interpretation": "<p><b><i>Труд складывается в устойчивый результат.</i></b></p><p><b>Восприятие:</b> Уверенность, удовлетворение, чувство порядка.</p><p><b>Поведение:</b> Ответственность, справедливость, конструктивность.</p><p><b>События:</b> Укрепление положения, успешное развитие.</p>"}, "11": {"name": "11. Экадаши", "group": "Нанда — «Радость»", "groupdesc": "Удовлетворение, оживление и восстановление.", "score": 4, "interpretation": "<p><b><i>Радость освобождается от излишеств.</i></b></p><p><b>Восприятие:</b> Воодушевление, ясность, возвышенные устремления.</p><p><b>Поведение:</b> Самоограничение, великодушие, поддержка.</p><p><b>События:</b> Очищение, духовные и созидательные достижения.</p>"}, "12": {"name": "12. Двадаши", "group": "Бхадра — «Благо»", "groupdesc": "Устойчивость, сотрудничество и созидание.", "score": 3, "interpretation": "<p><b><i>Достигнутое необходимо усовершенствовать.</i></b></p><p><b>Восприятие:</b> Требовательность, чувство долга.</p><p><b>Поведение:</b> Предметное сотрудничество, критика недостатков.</p><p><b>События:</b> Исправление ошибок, доведение дела до результата.</p>"}, "13": {"name": "13. Трайодаши", "group": "Джая — «Победа»", "groupdesc": "Усилие, преодоление препятствий и достижение цели.", "score": 5, "interpretation": "<p><b><i>Победа открывает дверь в новую жизнь.</i></b></p><p><b>Восприятие:</b> Оживление, предвкушение перемен, влечение к новому.</p><p><b>Поведение:</b> Примирение, сближение, решительное изменение отношений.</p><p><b>События:</b> Освобождение от ограничений, переход на новый этап.</p>"}, "14": {"name": "14. Чатурдаши", "group": "Рикта — «Пустая»", "groupdesc": "Освобождение, устранение лишнего; не для накопления.", "score": 1, "interpretation": "<p><b><i>То, что больше невозможно терпеть, должно уйти.</i></b></p><p><b>Восприятие:</b> Острое напряжение, непримиримость, чувство предела.</p><p><b>Поведение:</b> Резкие решения, конфликты, решительность.</p><p><b>События:</b> Разрывы, потрясения, устранение препятствий.</p><div class=\"warning\"><strong>Предупреждение</strong>Искушения, усиление чувственных желаний и подверженность соблазнам; испытание самоконтроля. (Трактовка 15-х лунных суток перенесена сюда по принятому правилу.) [Глоба]</div>"}, "15": {"name": "15. Пурнима", "group": "Пурна — «Полнота»", "groupdesc": "Созревание, завершение и проявление результатов.", "score": 3, "interpretation": "<p><b><i>Всё достигшее полноты становится явным.</i></b></p><p><b>Восприятие:</b> Эмоциональная насыщенность, чувство кульминации.</p><p><b>Поведение:</b> Щедрость, открытость, возможная поляризация.</p><p><b>События:</b> Раскрытие результатов, завершение, кульминация.</p>"}, "16": {"name": "16. Пратипада", "group": "Нанда — «Радость»", "groupdesc": "Удовлетворение, оживление и восстановление.", "score": 4, "interpretation": "<p><b><i>Полнота пережитого становится внутренним достоянием.</i></b></p><p><b>Восприятие:</b> Удовлетворение, осмысление результатов.</p><p><b>Поведение:</b> Благодарность, желание поделиться приобретённым.</p><p><b>События:</b> Использование достигнутого, переориентация.</p>"}}, NAK={"4": {"name": "4. Рохини", "score": 5, "interpretation": "<p><b>Праджапати, творение.</b> Рост, плодородие, притяжение к красоте и материальному благополучию. Поддерживает созидание, укрепление отношений и накопление; теневая сторона — ревность и привязанность.</p>"}, "5": {"name": "5. Мригашира", "score": 4, "interpretation": "<p><b>Сома, поиск.</b> Любопытство и стремление найти недостающее. Благоприятствует исследованиям, переговорам, путешествиям и поиску альтернатив; беспокойство мешает остановиться на достигнутом.</p>"}, "6": {"name": "6. Ардра", "score": 1, "interpretation": "<p><b>Рудра, буря.</b> Сильное эмоциональное напряжение, разрушение иллюзий, столкновение с последствиями накопленных противоречий. Возможны конфликты и потрясения; после бури открывается возможность обновления.</p>"}, "7": {"name": "7. Пунарвасу", "score": 5, "interpretation": "<p><b>Адити, возвращение света.</b> Возвращение надежды после испытаний, восстановление связей и ресурсов. Поддерживает повторные попытки, примирение и возвращение к плодотворному пути.</p>"}, "8": {"name": "8. Пушья", "score": 5, "interpretation": "<p><b>Брихаспати, питание и наставничество.</b> Укрепление опоры, получение помощи и знаний, забота о других. Благоприятствует обучению, организации и развитию устойчивых структур; не обещает успеха без усилий.</p>"}, "9": {"name": "9. Ашлеша", "score": 2, "interpretation": "<p><b>Наги, змеи.</b> Скрытые мотивы, психологическая напряжённость и переплетение интересов. Полезно распознавать зависимости и распутывать сложные ситуации; возможны манипуляции и интриги.</p>"}, "10": {"name": "10. Магха", "score": 3, "interpretation": "<p><b>Питары, предки.</b> Тема наследия, власти, статуса и принадлежности к традиции. Возникает необходимость уважать прошлое и принимать ответственность; гордыня может обострять отношения.</p>"}, "11": {"name": "11. Пурва Пхалгуни", "score": 4, "interpretation": "<p><b>Бхага, доля благ.</b> Отдых, наслаждение, творчество и сближение. Благоприятствует дружеским и личным отношениям, но избыточная расслабленность может мешать обязательствам.</p>"}, "12": {"name": "12. Уттара Пхалгуни", "score": 5, "interpretation": "<p><b>Арьяман, союз.</b> Устойчивые договорённости, взаимные обязательства и покровительство. Поддерживает сотрудничество, закрепление результатов и формирование долговременных связей.</p>"}, "13": {"name": "13. Хаста", "score": 4, "interpretation": "<p><b>Савитар, созидающая рука.</b> Практическая находчивость, умение овладеть обстоятельствами и воплотить замысел. Благоприятствует ремеслу, организации и исправлению ошибок; опасность — чрезмерный контроль.</p>"}, "14": {"name": "14. Читра", "score": 4, "interpretation": "<p><b>Тваштар, небесный мастер.</b> Стремление придать идее выразительную и совершенную форму. Поддерживает проектирование, творчество и преобразование среды; тщеславие и погоня за внешним эффектом могут исказить цель.</p>"}, "15": {"name": "15. Свати", "score": 4, "interpretation": "<p><b>Ваю, ветер.</b> Свобода движения, самостоятельность и гибкость. Поддерживает обмен, торговлю и адаптацию; непостоянство и рассеянность могут препятствовать закреплению результата.</p>"}, "16": {"name": "16. Вишакха", "score": 3, "interpretation": "<p><b>Индра и Агни, достижение цели.</b> Концентрация на результате, борьба за признание, настойчивое движение к цели. Возможен прорыв, но соперничество и одержимость успехом создают напряжение.</p>"}, "17": {"name": "17. Анурадха", "score": 5, "interpretation": "<p><b>Митра, дружба.</b> Создание прочных связей, верность и совместное преодоление трудностей. Поддерживает кооперацию и доверие, в том числе после конфликтов; требует взаимности.</p>"}, "18": {"name": "18. Джйештха", "score": 2, "interpretation": "<p><b>Индра, старшинство.</b> Испытание власти, ответственности и способности защитить достигнутое. Возможно обострение борьбы за положение, ревности и подозрительности; зрелость требует сдержанности.</p>"}, "19": {"name": "19. Мула", "score": 1, "interpretation": "<p><b>Ниррити, распад.</b> Движение к корню проблемы, разрушение прежних оснований, освобождение от того, что утратило жизнеспособность. Возможны резкие перемены и утраты; полезны диагностика и очищение.</p>"}, "20": {"name": "20. Пурва Ашадха", "score": 3, "interpretation": "<p><b>Апас, воды.</b> Напор, убеждённость и стремление отстоять правоту. Поддерживает обновление и мобилизацию, но непримиримость может привести к конфликту и переоценке собственных возможностей.</p>"}, "21": {"name": "21. Уттара Ашадха", "score": 5, "interpretation": "<p><b>Вишведевы, все боги.</b> Победа, достигаемая согласованностью усилий и верностью принципам. Поддерживает долговременные решения, признание заслуг и закрепление результатов.</p>"}, "22": {"name": "22. Шравана", "score": 4, "interpretation": "<p><b>Вишну, три шага.</b> Восприятие знаний, умение слышать и учиться. Благоприятствует обучению, коммуникации, восстановлению порядка и связей; важно различать достоверную информацию и слухи.</p>"}, "23": {"name": "23. Дхаништха", "score": 4, "interpretation": "<p><b>Васу, богатства.</b> Ритм совместной деятельности, мобилизация ресурсов, достижение материальных результатов. Поддерживает коллективную работу; конкуренция и неравномерное распределение могут нарушать согласие.</p>"}, "24": {"name": "24. Шатабхиша", "score": 3, "interpretation": "<p><b>Варуна, небесный порядок.</b> Уединение, исследование скрытых причин, восстановление границ и лечение. Возможны отчуждение и разоблачение; полезны независимый анализ и исправление системных нарушений.</p>"}, "25": {"name": "25. Пурва Бхадрапада", "score": 1, "interpretation": "<p><b>Аджа Экапада, одноногий козёл.</b> Радикализация настроений, столкновение идеала с реальностью, напряжённый переход. Возможны кризисы и разрывы с привычным укладом; важны самообладание и ясность цели.</p>"}, "26": {"name": "26. Уттара Бхадрапада", "score": 4, "interpretation": "<p><b>Ахир Будхнья, змей глубин.</b> Углубление понимания, выдержка и стабилизация после потрясений. Поддерживает завершение внутренних преобразований, принятие ответственности и обретение устойчивости.</p>"}, "27": {"name": "27. Ревати", "score": 5, "interpretation": "<p><b>Пушан, проводник.</b> Безопасное завершение пути, забота, сопровождение и переход к новому циклу. Поддерживает примирение, помощь, завершение дел и подготовку к следующему этапу.</p>"}, "1": {"name": "1. Ашвини", "score": 4, "interpretation": "<p><b>Ашвины, небесные целители.</b> Быстрое пробуждение инициативы, желание действовать и восстановить утраченное. Благоприятствует первым шагам, помощи и поиску решения; поспешность может привести к ошибкам.</p>"}, "2": {"name": "2. Бхарани", "score": 2, "interpretation": "<p><b>Яма, хранитель закона смерти.</b> Время вынашивания и тяжёлой ответственности. Ограничения требуют терпения; попытка избежать последствий усиливает давление. Возможны завершения и болезненные, но необходимые решения.</p>"}, "3": {"name": "3. Криттика", "score": 2, "interpretation": "<p><b>Агни, огонь.</b> Различение истинного и ложного, очищение через отсечение лишнего. Возрастает критичность и резкость; полезны исправление недостатков и решительная защита принципов.</p>"}};
+const CATALOG=JSON.parse(document.getElementById('calendar-data').textContent);
+const lookup=rows=>Object.fromEntries(rows.map(d=>[d.id,{...d,name:d.id+'. '+d.name}]));
+const TITHI=lookup(CATALOG.tithi),NAK=lookup(CATALOG.nakshatra);
 // Calendar state, date arithmetic and timezone conversion.
 const $=id=>document.getElementById(id), localZone=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';
 const bounds={min:'1901-01-01',max:'2049-12-31'}, state={live:true,rows:[],anchor:null,start:null,end:null,zone:localZone,renderKey:null};
@@ -325,15 +833,13 @@ function fmt(ms,html=false){let p=zparts(Math.round(ms/60000)*60000,state.zone),
 function dayText(d){let [y,m,dd]=parts(d);return `${pad(dd)}.${pad(m)}.${y}`}
 function duration(ms){const minutes=Math.max(0,Math.round(ms/60000));return `${Math.floor(minutes/60)} ч ${pad(minutes%60)} мин`}
 function getParams(){const past=Number($('past').value),future=Number($('future').value),unit=$('unit').value;if($('past').value===''||$('future').value===''||!Number.isInteger(past)||!Number.isInteger(future)||past<0||past>366||future<0||future>(unit==='months'?12:366))throw Error('Допустимы целые значения: 0–366 дней назад; 0–12 месяцев или 0–366 дней вперёд.');return {past,future,unit,zone:$('zone').value==='auto'?localZone:$('zone').value}}
-function getRange(anchor,p){let start=shiftDays(anchor,-p.past),end=p.unit==='months'?shiftMonths(anchor,p.future):shiftDays(anchor,p.future);if(start<bounds.min||end>bounds.max)throw Error('Расчётный период выходит за пределы 1901–2049. Измените дату или горизонт.');return {start,end,lo:midnight(start,p.zone),hi:midnight(shiftDays(end,1),p.zone)}}
+function getRange(anchor,p){let start=shiftDays(anchor,-p.past),end=p.unit==='months'?shiftMonths(anchor,p.future):shiftDays(anchor,p.future);if(start<bounds.min)start=bounds.min;if(end>bounds.max)end=bounds.max;return {start,end,lo:midnight(start,p.zone),hi:midnight(shiftDays(end,1),p.zone)}}
 function setZoneOptions(){const zones=new Set([localZone,'UTC','Europe/Moscow','Europe/London','Europe/Paris','Asia/Kolkata','Asia/Irkutsk','Asia/Dubai','America/New_York','America/Los_Angeles','Pacific/Auckland']);try{for(const z of Intl.supportedValuesOf('timeZone'))zones.add(z)}catch(e){};const sel=$('zone');sel.add(new Option(`Авто · ${localZone}`,'auto'));for(const z of [...zones].sort())sel.add(new Option(z,z));let old=store.get('zone');if(old&&[...sel.options].some(o=>o.value===old))sel.value=old;}
 
-const language={"headlines": ["Инициатива и восстановление", "Ответственность и терпение", "Отказ от лишнего", "Рост и созидание", "Любознательность и поиск", "Потрясения и обновление", "Надежда и вторая попытка", "Забота и наставничество", "Скрытые мотивы", "Наследие и авторитет", "Отдых и сближение", "Прочные договорённости", "Находчивость и мастерство", "Воплощение замысла", "Свобода и гибкость", "Упорство и соперничество", "Дружба и взаимовыручка", "Борьба за положение", "Поиск корня проблемы", "Напор и убеждённость", "Общий успех", "Умение слушать и учиться", "Совместный труд и достаток", "Уединение и поиск причин", "Напряжение и перемены", "Выдержка и стабилизация", "Завершение и поддержка"], "guides": ["Начните с небольшого шага и заручитесь поддержкой близких.", "Обсудите общий замысел и договоритесь, кто за что возьмётся.", "Проявите инициативу там, где давно хотелось попробовать свои силы.", "Если дело застопорилось, выясните причину задержки, прежде чем менять планы.", "Отметьте первые успехи и поделитесь тем, что уже получилось.", "Соберите единомышленников и вместе оцените, хватит ли сил на задуманное.", "Вместе с коллегами легче найти удачное решение сложной задачи.", "Отстаивая свои интересы, следите, чтобы раздражение не переросло в ссору.", "Прежде чем вступать в спор, проверьте, верно ли вы поняли ситуацию.", "Наведите порядок в делах и закрепите то, чего удалось достичь.", "Отложите второстепенные дела, чтобы помочь тем, кому нужна поддержка.", "Вместе разберите недочёты и договоритесь, как их исправить.", "Откровенный разговор поможет помириться и по-новому выстроить отношения.", "Если терпение на исходе, возьмите паузу перед трудным решением.", "Результаты становятся заметнее, а реакция на них может быть бурной.", "Вспомните, что помогло вам добиться результата, и поделитесь опытом.", "Обсудите с партнёрами, как сохранить то, чего вы вместе достигли.", "Защитите свои интересы и устраните последние препятствия.", "Пересмотрите договорённости, которые стали для вас обременительными.", "Поделитесь с близкими тем, что у вас есть в достатке.", "Оставьте время для отдыха и общения с единомышленниками.", "Покажите другим, как проще справиться с уже знакомой задачей.", "Обозначьте свои границы спокойно, даже если чувствуете давление.", "Решите, какие обязательства вам по силам, а какие пора пересмотреть.", "Завершая общее дело, учтите вклад каждого участника.", "Сократите число необязательных встреч и оставьте время для себя.", "Проверьте, все ли обещания выполнены и недочёты исправлены.", "Затянувшийся спор можно закончить, даже если каждый остался при своём.", "На фоне усталости легко принять поспешное решение о разрыве отношений.", "Завершите оставшиеся дела и дайте себе время побыть в тишине."]};
-// Near-side photograph from the supplied prototype, used offline. Phase and colour scales are independent.
 const texture=new Image(), side=360, planes=new Map();
 let albedo=null, tint=store.get('tint')!=='off';
 const pin=(a,b,c)=>Math.max(b,Math.min(a,c));
-const silver=[.975,.991,1.012],tones=[silver,[1.43,.555,.635],[1.31,.812,.63],[.988,.993,1.002],[.765,1.017,1.282],[.923,1.047,1.18]];
+const silver=[.975,.991,1.012],tones=[silver,[1.39,.53,.615],[1.32,.817,.584],[.988,.993,1.002],[.68,1.015,1.34],[.87,1.054,1.235]];
 function prepareTexture(){
  const s=side, c=document.createElement('canvas');c.width=c.height=s;
  const ctx=c.getContext('2d',{willReadFrequently:true});
@@ -392,77 +898,292 @@ function phasePlane(n){
    base[j]=pin(diffuse*exposure+Math.max(0,cosA)**5*59+(n>15&&n<30?8*(1+cosA):0),35,271);
   }
  }
- const p={lit,opacity,base};planes.set(n,p);return p;
+ const p={lit,opacity,base};if(planes.size>=10)planes.delete(planes.keys().next().value);planes.set(n,p);return p;
 }
 function shade(value){
  // Continuous shoulder avoids clipped white highlands in all channels.
  return value<208?value:208+46*(1-Math.exp(-(value-208)/46));
 }
-function paintMoon(canvas,r,colored=tint){
- if(!albedo || !canvas)return;
- const s=side,{lit,opacity,base}=phasePlane(r.n),ctx=canvas.getContext('2d'),im=ctx.createImageData(s,s),pix=im.data;
- const strongest=colored&&r.parts.some(p=>p.score===5)&&r.n!==30;
- canvas.style.boxShadow=strongest?'0 0 22px #9dceff4d, 0 0 5px #c2deff4d':'';
- let i=0;
- for(let x=0;x<s;x++){
-  const u=(x+.5)/s;
-  while(i<r.parts.length-1 && u>=r.parts[i].until)i++;
-  const index=colored?r.parts[i].score:0;
-  let rgb=tones[index];
-  // Resolve narrow time intervals by exact horizontal coverage within their boundary pixels.
-  if(colored && r.parts.length>1 && (r.parts[i].from*s>x || r.parts[i].until*s<x+1)){
-   rgb=[0,0,0];
-   for(const p of r.parts){
-    const weight=Math.max(0,Math.min(x+1,p.until*s)-Math.max(x,p.from*s));
-    for(let k=0;k<3;k++)rgb[k]+=weight*tones[p.score][k];
-   }
+// Each tithi has ten positions, including both endpoints. Time is measured from
+// a common start on the monotonic clock, never from the most recent timer tick.
+const stepCount=9, speed=1.5, stepTime=2500/speed, fadeTime=1250/speed, endHold=750/speed;
+const cycleTime=(stepCount+1)*stepTime+endHold, motionQuery=matchMedia('(prefers-reduced-motion: reduce)');
+const nearMoons=new Set(), activeMoons=new Set(), initialMasks=new Map();
+const shadeTip='Пунктир отмечает границу тени в начале суток. Выделенная полоса показывает, какая часть Луны с тех пор вышла из тени или погрузилась в неё.';
+const fadeCurve='cubic-bezier(.36,0,.23,1)';
+function framesFor(r){
+ if(r.frames)return r.frames;
+ const frames=[],quarter=r.events.find(q=>q.index===1||q.index===3);
+ const points=r.parts.map(p=>p.begin);
+ if(quarter&&quarter.time>r.start&&quarter.time<r.end&&!points.includes(quarter.time))points.push(quarter.time);
+ points.sort((a,b)=>a-b);points.push(r.end);
+ let first=0;
+ for(let j=0;j<points.length-1;j++){
+  // The exact quarter and every nakshatra boundary have their own frame.
+  const begin=points[j],end=points[j+1],until=(end-r.start)/(r.end-r.start);
+  const last=pin(Math.round(stepCount*until),first+1,stepCount-(points.length-2-j));
+  const part=r.parts.findIndex(p=>p.begin<=begin&&begin<p.finish);
+  for(let i=first;i<last;i++){
+   const t=begin+(end-begin)*(i-first)/(last-first);
+   const angle=i===0?(r.n-1)*12:t===quarter?.time?quarter.index*90:positions(t)[0];
+   frames.push({t,angle,score:r.parts[part].score,part});
   }
-  for(let j=x;j<s*s;j+=s){
-   if(!opacity[j])continue;
-   const light=lit[j], raw=base[j],dark=7+.137*albedo[3*j], hi=pin((raw-155)/130,0,.88);
-   for(let k=0;k<3;k++){
-    let tone=rgb[k];
-    // The brightest crater rims reflect near-white light even in coloured mode.
-    const high=shade(raw*(tone+(1-tone)*hi*(index===1?.44:.61))+(index===5?9:index===1?8:0));
-    const low=dark*(.42+.58*tone)*(k===2?1.17:k===1?1.02:.93);
-    pix[4*j+k]=low+(high-low)*light;
-   }
-   pix[4*j+3]=opacity[j];
-  }
+  first=last;
  }
- ctx.putImageData(im,0,0);canvas.dataset.painted=colored?'color':'silver';
+ frames.push({t:r.end,angle:r.n*12,score:r.parts.at(-1).score,part:r.parts.length-1});
+ return r.frames=frames;
 }
-const nearMoons=new Set();
+function moonState(r){
+ return r.anim??={step:0,paused:motionQuery.matches,origin:null};
+}
+function moonFrame(r){return framesFor(r)[moonState(r).step]}
+function shadowLine(n){
+ // The arc lies on the original terminator. At full moon the side of the next
+ // shadow changes, so day 16, like day 1, starts on the right-hand limb.
+ const x=(n<=15?1:-1)*Math.cos((n-1)*12*RAD);
+ const d='M180 0 A'+(180*Math.abs(x)).toFixed(6)+' 180 0 0 '+(x>0?1:0)+' 180 360';
+ return '<svg class="initial-shadow" viewBox="0 0 360 360" aria-hidden="true" fill="none">'+
+  '<path d="'+d+'" vector-effect="non-scaling-stroke" stroke="#050e1b" stroke-opacity=".62" stroke-width="2.55"/>'+
+  '<path d="'+d+'" vector-effect="non-scaling-stroke" stroke="#f3f7ff" stroke-opacity=".97" stroke-width="1.05"/></svg>';
+}
+function initialLight(r){
+ // The 30 exact initial geometries repeat unchanged from month to month.
+ if(!initialMasks.has(r.n))initialMasks.set(r.n,phasePlane(r.n-1).lit);
+ return initialMasks.get(r.n);
+}
+function drawSurface(canvas,frame,r){
+ const s=side,start=initialLight(r),{lit,opacity,base}=phasePlane(frame.angle/12);
+ const ctx=canvas.getContext('2d'),im=ctx.createImageData(s,s),pix=im.data;
+ const index=tint?frame.score:0,rgb=tones[index],wax=r.n<=15;
+ const amount=wax?.16:.22,overlay=wax?[17,23,31]:[222,229,238];
+ for(let j=0;j<s*s;j++){
+  if(!opacity[j])continue;
+  const light=lit[j],raw=base[j],dark=11+.155*albedo[3*j],hi=pin((raw-155)/130,0,.88);
+  const alpha=amount*Math.abs(light-start[j]);
+  for(let k=0;k<3;k++){
+   const tone=rgb[k];
+   const high=shade(raw*(tone+(1-tone)*hi*(index===1?.34:.47))+(index===5?12:index===1?8:2));
+   const low=dark*(.16+.84*tone)*(k===2?1.06:k===1?1.02:.97);
+   const channel=low+(high-low)*light;
+   pix[4*j+k]=channel+(overlay[k]-channel)*alpha;
+  }
+  pix[4*j+3]=opacity[j];
+ }
+ ctx.putImageData(im,0,0);
+ canvas.dataset.painted=tint?'color':'silver';
+ canvas.dataset.angle=String(frame.angle);
+ canvas.dataset.score=String(frame.score);
+ canvas.dataset.time=String(frame.t);
+ canvas.dataset.frame=frame.t+'/'+tint;
+}
+function playback(i,large=false){
+ return '<div class="player'+(large?' big-player':'')+'" role="group" aria-label="Движение Луны за сутки">'+
+ '<button class="playpause" data-move="play" data-i="'+i+'" aria-label="Пауза"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="pause-icon" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="play-icon" d="M6 3.5 20 12 6 20.5Z"/></svg></button>'+
+ '<div class="play-info"><span class="anim-when"></span><span class="anim-lit"></span><span class="anim-score"></span></div>'+
+ '<button class="step-one" data-move="back" data-i="'+i+'" aria-label="Предыдущий шаг"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>'+
+ '<button class="step-one" data-move="next" data-i="'+i+'" aria-label="Следующий шаг"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>';
+}
+function stopTween(el){
+ if(el?._phaseAnimation){el._phaseAnimation.cancel();el._phaseAnimation=null}
+}
+function stopBlend(canvas){
+ const ghost=canvas.nextElementSibling;
+ stopTween(ghost);
+ stopTween(canvas.closest('.entry,#bigview')?.querySelector('.frame-point'));
+ delete canvas.dataset.blend;
+}
+function copyDisc(dest,src){
+ const c=dest.getContext('2d');
+ c.clearRect(0,0,side,side);c.drawImage(src,0,0);
+ for(const k of ['painted','angle','score','time','frame'])dest.dataset[k]=src.dataset[k];
+}
+function paintMoon(canvas,r){
+ if(!r||!canvas)return;
+ const frame=moonFrame(r),a=moonState(r),root=canvas.closest('.entry,#bigview');
+ if(!root)return;
+ const key=frame.t+'/'+tint;
+ const ghost=canvas.nextElementSibling;
+ if(albedo&&canvas.dataset.frame!==key){
+  if(ghost.dataset.frame===key)copyDisc(canvas,ghost);
+  else drawSurface(canvas,frame,r);
+ }
+ stopBlend(canvas);
+ // A manual step or loop reset changes the geometry immediately. Fade only the
+ // previous colour on the new mask, never carry the old shadow across the reset.
+ if(tint&&!motionQuery.matches&&albedo&&ghost.animate&&a.toneUntil>performance.now()&&a.toneFrom!==frame.score){
+  drawSurface(ghost,{...frame,score:a.toneFrom},r);
+  delete ghost.dataset.frame;
+  ghost._phaseAnimation=ghost.animate([{opacity:1},{opacity:0}],{duration:fadeTime,easing:fadeCurve,fill:'both'});
+  ghost._phaseAnimation.currentTime=pin(performance.now()-a.toneUntil+fadeTime,0,fadeTime);
+ }
+ const b=root.querySelector('.playpause');
+ if(!b)return;
+ const time=stamp(frame.t),pc=percent(frame.angle/12);
+ root.dataset.step=String(a.step);
+ b.setAttribute('aria-label',a.paused?'Продолжить анимацию':'Приостановить анимацию');
+ b.classList.toggle('paused',a.paused);
+ root.querySelector('.anim-when').textContent=time.word+' · '+time.time;
+ root.querySelector('.anim-lit').textContent='Освещено '+pc;
+ const scoreText=root.querySelector('.anim-score');
+ scoreText.textContent='Итог периода · '+frame.score+'/5';
+ scoreText.dataset.score=frame.score;
+ const phase=frame.angle===180?'Полнолуние':frame.angle===0||frame.angle===360?'Новолуние':waxing(r.n);
+ root.querySelector('.phase-name').textContent=phase;
+ const big=root.querySelector('.disc-btn');
+ if(big)big.setAttribute('aria-label','Увеличить изображение Луны. '+phase+', '+time.word+', '+time.time+', освещено '+pc);
+ const mark=root.querySelector('.frame-point');
+ if(mark){
+  mark.style.left=100*(frame.t-r.start)/(r.end-r.start)+'%';
+  mark.dataset.score=frame.score;
+ }
+ root.querySelectorAll('.period-row,.moon-part').forEach((el,j)=>el.classList.toggle('frame-current',j===frame.part));
+ const info=root.querySelector('.frame-meta');
+ if(info)info.textContent=a.step?'Шаг '+a.step+' из 9':'Начало суток';
+ const aim=root.querySelector('input[data-step]');
+ if(aim){
+  aim.value=a.step;
+  aim.setAttribute('aria-valuetext',a.step+' из 9, '+time.word+', '+time.time+', освещено '+pc);
+ }
+}
+function pair(i){
+ const r=state.rows[i];if(!r)return [];
+ const list=[$('t-'+r.start)?.querySelector('canvas.moon')];
+ if($('enlarged').open&&+$('enlarged').dataset.row===i)list.push($('bigview').querySelector('canvas.primary-disc'));
+ return list.filter(Boolean);
+}
+function paintPair(i){
+ const r=state.rows[i];
+ for(const c of pair(i))paintMoon(c,r);
+}
+// Blend the two geometrically correct pictures during the final 833 ms before
+// a timestamp. At the timestamp, commit the destination, including its metadata.
+function startBlend(canvas,r,frame,deadline){
+ const ghost=canvas.nextElementSibling;
+ if(!ghost?.animate||motionQuery.matches||canvas.dataset.blend===String(deadline))return;
+ stopBlend(canvas);
+ const root=canvas.closest('.entry,#bigview'),mark=root.querySelector('.frame-point');
+ if(ghost.dataset.frame!==frame.t+'/'+tint)drawSurface(ghost,frame,r);
+ const progress=pin(performance.now()-(deadline-fadeTime),0,fadeTime);
+ const opts={duration:fadeTime,easing:fadeCurve,fill:'both'};
+ ghost._phaseAnimation=ghost.animate([{opacity:0},{opacity:1}],opts);
+ ghost._phaseAnimation.currentTime=progress;
+ if(mark){
+  mark._phaseAnimation=mark.animate([{left:mark.style.left},{left:(100*(frame.t-r.start)/(r.end-r.start))+'%'}],opts);
+  mark._phaseAnimation.currentTime=progress;
+ }
+ canvas.dataset.blend=String(deadline);
+}
+let moonTimer=0;
+function advanceMoons(){
+ clearTimeout(moonTimer);moonTimer=0;
+ const visible=new Set();
+ if(!document.hidden&&!apOnly&&!$('guide').open&&!$('settings').open&&albedo){
+  if($('enlarged').open)visible.add(+$('enlarged').dataset.row);
+  else for(const c of nearMoons)if(c.isConnected)visible.add(+c.dataset.row);
+ }
+ for(const i of activeMoons){
+  if(visible.has(i))continue;
+  const r=state.rows[i];if(r?.anim){r.anim.origin=null;for(const c of pair(i))stopBlend(c)}
+  activeMoons.delete(i);
+ }
+ let deadline=Infinity;
+ const now=performance.now();
+ for(const i of visible){
+  const r=state.rows[i];if(!r)continue;
+  const a=moonState(r);
+  activeMoons.add(i);
+  if(a.paused)continue;
+  if(a.origin===null)a.origin=now-a.step*stepTime;
+  const elapsed=Math.max(0,now-a.origin);
+  const origin=a.origin+Math.floor(elapsed/cycleTime)*cycleTime;
+  const step=pin(Math.floor((now-origin+.00001)/stepTime),0,stepCount);
+  if(step!==a.step){
+   a.toneFrom=moonFrame(r).score;
+   a.toneUntil=step===0?origin+fadeTime:0;
+   a.step=step;paintPair(i);
+  }
+  if(step===stepCount){deadline=Math.min(deadline,origin+cycleTime);continue}
+  const at=origin+(step+1)*stepTime;
+  if(!motionQuery.matches&&now>=at-fadeTime){
+   for(const c of pair(i))startBlend(c,r,framesFor(r)[step+1],at);
+  }
+  deadline=Math.min(deadline,motionQuery.matches||now>=at-fadeTime?at:at-fadeTime);
+ }
+ if(Number.isFinite(deadline))moonTimer=setTimeout(advanceMoons,Math.max(1,Math.ceil(deadline-performance.now())));
+}
+function changeStep(i,k){
+ const a=moonState(state.rows[i]);
+ a.toneFrom=moonFrame(state.rows[i]).score;a.toneUntil=tint?performance.now()+fadeTime:0;
+ a.paused=true;a.step=(k+stepCount+1)%(stepCount+1);a.origin=null;
+ paintPair(i);advanceMoons();
+}
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('[data-move]');if(!btn)return;
+ const i=+btn.dataset.i,a=moonState(state.rows[i]);
+ if(btn.dataset.move==='play'){
+  a.paused=!a.paused;a.origin=null;paintPair(i);advanceMoons();
+ }else changeStep(i,a.step+(btn.dataset.move==='next'?1:-1));
+});
+document.addEventListener('input',e=>{
+ if(e.target.matches('input[data-step]'))changeStep(+e.target.dataset.step,+e.target.value);
+});
 const lunarObserver=typeof IntersectionObserver==='undefined'?null:new IntersectionObserver(entries=>{
  for(const e of entries){
-  if(!e.target.isConnected)continue;
+  const c=e.target,r=state.rows[+c.dataset.row];
+  if(!c.isConnected||!r)continue;
   if(e.isIntersecting){
-   nearMoons.add(e.target);
-   if(e.target.dataset.painted!==(tint?'color':'silver'))paintMoon(e.target,state.rows[+e.target.dataset.row]);
+   nearMoons.add(c);paintMoon(c,r);
   }else{
-   nearMoons.delete(e.target);
-   if(state.rows.length>80 && e.target.dataset.painted){e.target.width=side;delete e.target.dataset.painted}
+   nearMoons.delete(c);
+   if(!$('enlarged').open&&state.rows.length>60&&c.dataset.painted){
+    stopBlend(c);
+    for(const surface of [c,c.nextElementSibling]){
+     surface.width=side;delete surface.dataset.painted;delete surface.dataset.frame;
+    }
+   }
   }
  }
-},{rootMargin:'750px 0px'});
+ advanceMoons();
+},{rootMargin:'65px 0px'});
 function observeMoons(){
- nearMoons.clear();lunarObserver?.disconnect();
- const canvases=document.querySelectorAll('#calendar canvas.moon');
- for(const c of canvases){
+ clearTimeout(moonTimer);activeMoons.clear();nearMoons.clear();lunarObserver?.disconnect();
+ for(const c of document.querySelectorAll('#calendar canvas.moon')){
   if(lunarObserver)lunarObserver.observe(c);
-  if(!lunarObserver)paintMoon(c,state.rows[+c.dataset.row]);
+  else{nearMoons.add(c);paintMoon(c,state.rows[+c.dataset.row])}
  }
+ if(!lunarObserver)advanceMoons();
 }
 function updateMoons(){
- const canvases=!lunarObserver?document.querySelectorAll('#calendar canvas.moon'):nearMoons;
- for(const c of canvases)paintMoon(c,state.rows[+c.dataset.row]);
+ for(const c of nearMoons)paintMoon(c,state.rows[+c.dataset.row]);
+ if($('enlarged').open)paintPair(+$('enlarged').dataset.row);
+ advanceMoons();
 }
+function resetMotion(){
+ for(const r of state.rows)if(r.anim){r.anim.paused=motionQuery.matches;r.anim.origin=null}
+ updateMoons();
+}
+motionQuery.addEventListener?.('change',resetMotion);
+document.addEventListener('visibilitychange',advanceMoons);
+for(const id of ['enlarged','guide'])$(id).addEventListener('close',advanceMoons);
+$('settings').addEventListener('toggle',advanceMoons);
+function showMoon(i){
+ const r=state.rows[i];if(!r)return;
+ const d=$('enlarged');d.dataset.row=i;
+ $('moonTitle').textContent=ordinal(r.n);
+ $('bigview').innerHTML='<div class="disc-stack"><canvas class="primary-disc" width="'+side+'" height="'+side+'" aria-hidden="true"></canvas><canvas class="previous-disc" width="'+side+'" height="'+side+'" aria-hidden="true"></canvas>'+shadowLine(r.n)+'</div>'+
+ '<div class="moonheading"><h3 class="phase-name">'+waxing(r.n)+'</h3><span class="frame-meta"></span></div>'+playback(i,true)+
+ '<input type="range" min="0" max="9" step="1" value="0" data-step="'+i+'" aria-label="Шаг анимации Луны">'+axis(r)+r.parts.map(p=>'<div class="leg moon-part">'+dot(p.score)+'<span>'+NAK[p.n].name+' · итог '+p.score+'/5</span></div>').join('')+
+ '<p class="shadow-tip">'+shadeTip+'</p>';
+ if(!d.open)d.showModal();
+ paintMoon($('bigview').querySelector('.primary-disc'),r);placeTicks(d);d.scrollTop=0;advanceMoons();
+}
+
 texture.onload=()=>{prepareTexture();updateMoons();if($('enlarged').open)showMoon(+$('enlarged').dataset.row)};
 texture.onerror=()=>{ $('error').textContent='Не удалось загрузить фотографию Луны из файла.';$('error').hidden=false; };
 texture.src='data:image/jpeg;base64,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';
 
-const dailyWords=['','Очень неблагоприятные','Неблагоприятные','Нейтральные','Благоприятные','Очень благоприятные'];
-const periodWords=['','Очень неблагоприятный','Неблагоприятный','Нейтральный / переходный','Благоприятный','Очень благоприятный'];
+const dailyWords=['','Очень напряжённые','Напряжённые','Нейтральные','Благоприятные','Очень благоприятные'];
+const periodWords=['','Очень напряжённый','Напряжённый','Нейтральный','Благоприятный','Очень благоприятный'];
 const monthNames=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
 const groupNames=['Радость','Благо','Победа','Освобождение','Полнота'];
 const phaseNames=['Новолуние','Первая четверть','Полнолуние','Последняя четверть'];
@@ -493,7 +1214,7 @@ function axis(r){
   const p=stamp(t);
   return '<time class="tick" datetime="'+new Date(t).toISOString()+'" data-time="'+t+'" data-x="'+x+'" aria-label="'+fmt(t)+'" style="left:'+100*x+'%"><b>'+p.time+'</b><small>'+p.word+'</small></time>';
  }).join('');
- return '<div class="axis"><div class="timeline" aria-hidden="true">'+blocks+'</div>'+points.slice(1,-1).map(p=>'<i class="cut" style="left:'+100*p.x+'%"></i>').join('')+'<div class="markers" aria-label="Время и дата границ периодов">'+ticks+'</div></div>';
+ return '<div class="axis"><div class="timeline" aria-hidden="true">'+blocks+'</div>'+points.slice(1,-1).map(p=>'<i class="cut" style="left:'+100*p.x+'%"></i>').join('')+'<i aria-hidden="true" class="frame-point"></i><div class="markers" aria-label="Время и дата границ периодов">'+ticks+'</div></div>';
 }
 // Keep every marker anchored to its true x coordinate. Labels near either end get a second baseline.
 function placeTicks(scope=document){
@@ -520,41 +1241,251 @@ function placeTicks(scope=document){
   el.style.height=(13+step*lanes.length)+'px';
  }
 }
+const safeText=str=>String(str).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+function reading(text,author){
+ return '<div class="reading"><div class="credit">'+author+'</div><h4>'+safeText(text.title)+'</h4><p>'+safeText(text.text)+'</p></div>';
+}
+function nakLabel(n){
+ return '<div class="p-trad"><span class="nak-name">'+safeText(n.name)+'</span> <span class="nak-score" aria-label="Оценка накшатры '+n.score+' из 5">· '+n.score+'/5</span></div>';
+}
+function periodLabel(p,detail=false){
+ return '<div class="p-quality" data-score="'+p.score+'">'+dot(p.score)+periodWords[p.score]+' период'+(detail?' · '+p.score+'/5':'')+'</div>';
+}
 function detailsRow(p){
- const n=NAK[p.n],name=language.headlines[p.n-1];
- return '<section class="topic"><h4>'+name+'</h4><div class="trad">'+n.name+'</div><p class="small">Оценка накшатры '+n.score+'/5 · '+periodWords[n.score].toLowerCase()+' период</p><p class="small">Итог за этот отрезок '+p.score+'/5 · '+periodWords[p.score].toLowerCase()+' период</p><p class="small">Полный проход Луны<br>'+fmt(p.fullStart)+' — '+fmt(p.fullEnd)+'</p>'+n.interpretation+'</section>';
+ const n=NAK[p.n],a=stamp(p.begin),b=stamp(p.finish);
+ return '<section class="topic"><div class="timing"><time>'+a.date+' '+a.time+'</time> – <time>'+b.date+' '+b.time+'</time></div>'+
+ '<h4>'+safeText(n.legacy.title)+'</h4>'+nakLabel(n)+periodLabel(p,true)+
+ '<p class="small">Полный проход Луны · '+fmt(p.fullStart)+' — '+fmt(p.fullEnd)+'</p>'+
+ '<p>'+safeText(n.legacy.text)+'</p>'+reading(n.calendar,'Характер деятельности · Э. Вильгельм')+'</section>';
+}
+function detailPanel(r,d,paksha){
+ const v=d.legacy;
+ const intro='<div class="principles"><p><b>Титхи</b> '+safeText(CATALOG.principles.tithi.split(' ').slice(1).join(' '))+'</p><p><b>Накшатра</b> '+safeText(CATALOG.principles.nakshatra_calendar.split(' ').slice(1).join(' '))+'</p></div>';
+ const before=[['Восприятие',v.perception],['Поведение',v.behavior],['События',v.events]].map(([k,x])=>'<div><dt>'+k+'</dt><dd>'+safeText(x)+'</dd></div>').join('');
+ const warning=v.warning?'<div class="warning"><strong>Предупреждение</strong>'+safeText(v.warning)+'</div>':'';
+ return '<details class="extra">'+dayHeader('notes')+intro+'<div class="more"><section><h3>Природа лунных суток</h3>'+
+ '<div class="trad">'+d.name+' · '+paksha+'</div><p>'+waxing(r.n)+' · к концу суток освещено '+percent(r.n)+' диска</p>'+
+ '<p><b>'+d.group.label+'</b> <span class="trad">('+d.group.name+')</span></p><p>'+safeText(d.group.description)+'</p>'+
+ '<p class="phrase"><b>'+safeText(v.theme)+'</b></p><dl class="perception">'+before+'</dl>'+
+ reading(d.calendar,'Состояние психики · Freedom Vidya')+warning+
+ '</section><section><h3>Периоды накшатр</h3>'+r.parts.map(detailsRow).join('')+'</section></div></details>';
 }
 function intervalRow(p){
  const n=NAK[p.n],a=stamp(p.begin),b=stamp(p.finish);
- return '<div class="period-row" data-start="'+p.begin+'" data-end="'+p.finish+'">'+
+ return '<div class="period-row" data-score="'+p.score+'" data-start="'+p.begin+'" data-end="'+p.finish+'">'+
  '<div class="p-time"><div><span>'+a.date+'</span> '+a.time+'</div><div><span>'+b.date+'</span> '+b.time+'</div></div>'+
- '<div class="p-info"><div class="p-title">'+language.headlines[p.n-1]+'</div><div class="p-trad trad">'+n.name+' · '+n.score+'/5</div></div>'+
+ '<div class="p-info"><div class="p-title">'+safeText(n.legacy.title)+'</div>'+nakLabel(n)+periodLabel(p)+'</div>'+
  '<div class="combined" data-score="'+p.score+'" aria-label="Итог периода '+p.score+' из 5. '+periodWords[p.score]+'"><small>Итог</small>'+val(p.score)+'</div></div>';
 }
+
+// Angles in each half of a cycle, with the original names and interpretations.
+const apList=[
+ [0,'Соединение','n'],[7.5,'¼ полусекстиля','g'],[11.25,'¼ полуквадрата','b'],
+ [15,'½ полусекстиля','g'],[22.5,'½ полуквадрата','b'],
+ [30,'Полусекстиль','g'],[45,'Полуквадрат','b'],[60,'Секстиль','g'],
+ [75,'Сквайл','g'],[90,'Квадрат','b'],[105,'Сквайн','m'],
+ [120,'Трин','g'],[135,'Полутороквадрат','b'],[150,'Квиконс','m'],
+ [165,'Квиндециль','b'],[180,'Оппозиция','b']
+];
+const apByAngle=new Map(apList.map(a=>[a[0],a]));
+const apQuality={n:'Нейтральный',g:'Благоприятный',b:'Напряжённый',m:'Смешанный'};
+const apNotes={"0": "Зарождение цикла, концентрация потенциала.", "7.5": "Гипотеза — тонкое зарождение гармонического взаимодействия.", "11.25": "По Кокрейну, внутренние побуждения и способности. Оценка напряжённости предположительна.", "15": "По Кокрейну, доступные способности и возможности. Оценка благоприятности предположительна.", "22.5": "Гипотеза — внутреннее сопротивление, скрытое побуждение к действию.", "30": "Постепенное развитие, реализация возможностей в существующих условиях.", "45": "По Радьяру, семейство преобразующего напряжения, сопротивление, необходимость изменения.", "60": "Конструктивное взаимодействие, развитие возможностей, сотрудничество.", "75": "По Кокрейну, творческое и тонкое использование имеющихся ресурсов.", "90": "Противоречие, необходимость действия, преодоление сопротивления.", "105": "По Кокрейну, скованность, обращённость внутрь, сосредоточенность. Дисциплина — дополнительная синтетическая трактовка.", "120": "Согласованность, естественное развитие, свободная реализация потенциала.", "135": "По Радьяру, семейство преобразующего напряжения. Гипотеза — совершенствование результата через сопротивление.", "150": "По Брэди, освобождение, расставание, смена жизненной ситуации независимо от готовности человека. Итог может быть благоприятным или болезненным.", "165": "По Тилю, Ривзу и Кокрейну, чрезвычайная мотивация, фиксация на цели, потрясения.", "180": "Поляризация, кульминация, осознание противоречия, противостояние."};
+const apSymbols={0:'☌',30:'⚺',45:'∠',60:'⚹',90:'□',120:'△',135:'⚼',150:'⚻',180:'☍'};
+function apDeg(value){
+ const total=Math.round(Math.abs(value)*3600),d=Math.floor(total/3600),m=Math.floor(total%3600/60),sec=total%60;
+ return d+'°'+(m||sec?pad(m)+'′':'')+(sec?pad(sec)+'″':'');
+}
+function apGlyph(angle){
+ const mark=apSymbols[angle];
+ return mark?'<span class="ap-glyph" data-symbol="'+angle+'" aria-hidden="true">'+mark+'</span>':'<span class="ap-gap" aria-hidden="true"></span>';
+}
+
+function apAt(row,degrees){
+ const q=row.events?.find(e=>e.index*90===degrees);if(q)return q.time;
+ if(degrees===12*(row.n-1))return row.start;
+ if(degrees===12*row.n)return row.end;
+ let lo=row.start,hi=row.end;
+ // Over this 12° interval the signed angular residual crosses zero exactly once.
+ for(let j=0;j<40 && hi-lo>0.25;j++){
+  const mid=(lo+hi)/2;
+  if(signed(positions(mid)[0]-degrees)<0)lo=mid;else hi=mid;
+ }
+ return Math.round((lo+hi)/2);
+}
+function aspectsOf(row){
+ const n=row.n,low=12*(n-1),high=12*n,base=n<=15?0:180;
+ return apList.map(([a])=>base+a).filter(d=>d>=low&&d<=high).map(delta=>{
+   // Event names follow the original table, including the two shared boundaries.
+   const angle=phaseReadings(n,delta).find(reading=>reading.main).degrees;
+   const [,name,kind]=apByAngle.get(angle);
+   const t=apAt(row,delta),p=stamp(t);
+   const boundary=delta===low?'Начало суток':delta===high?'Конец суток':'';
+   return {n,delta,angle,name,kind,t,p,boundary};
+ });
+}
+function phaseReadings(n,delta){
+ const growing=n<=15;
+ const offset=growing?delta:delta-180;
+ const primary=growing||(delta!==180&&delta!==360);
+ return [{label:growing?'От новолуния':'От полнолуния',degrees:offset,main:primary},
+         {label:growing?'До полнолуния':'До новолуния',degrees:180-offset,main:!primary}];
+}
+function phaseMarkup(n,delta){
+ const items=phaseReadings(n,delta);
+ return '<span class="ap-readings'+(items.length>1?' pair-angles':'')+'">'+items.map(item=>{
+   const tag=item.main?'b':'span';
+   return `<span class="ap-bearing${item.main?' primary-angle':''}"><small>${item.label}</small><${tag} class="ap-value">${apDeg(item.degrees)}</${tag}></span>`;
+ }).join('')+'</span>';
+}
+// Display the share of the named aspect, including when its position is measured from full moon.
+function circleFraction(angle){
+ const minutes=Math.round(angle*60),whole=360*60;
+ let a=minutes,b=whole;
+ while(b){[a,b]=[b,a%b]}
+ return (minutes/a)+'/'+(whole/a);
+}
+function dayHeader(kind,count=0){
+ const aspects=kind==='aspects';
+ const label=aspects?'Точные аспекты Луны и Солнца':'Подробная трактовка и накшатры';
+ const sign=aspects?
+  '<circle cx="8.2" cy="12" r="6.5"/><circle cx="15.8" cy="12" r="6.5"/>':
+  '<path d="M12 6C8.5 3.8 5 3.8 2 5v14c3-1.3 6.5-1.3 10 1 3.5-2.3 7-2.3 10-1V5c-3-1.2-6.5-1.2-10 1Zm0 0v14"/>';
+ const aux=aspects?'<span class="ap-counter">'+count+'</span>':'';
+ return `<summary class="day-heading">
+  <svg class="day-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${sign}</svg>
+  <span class="day-main"><span class="day-label">${label}</span>${aux}</span>
+  <span class="day-end"><svg class="day-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+ </summary>`;
+}
+const apChev='<span class="ap-chevron" aria-hidden="true"></span>';
+function apEvent(e){
+ const {n,delta,angle,name,kind,t,p,boundary}=e;
+ const caption=delta===180?'Полнолуние':angle===0?'Новолуние':'';
+ const edge=[caption,boundary].filter(Boolean).join(' · ');
+ return `<details class="ap-item" data-qual="${kind}" data-at="${t}" data-deg="${delta}" data-day="${n}">
+ <summary>
+ <time class="ap-date" datetime="${new Date(t).toISOString()}" aria-label="${fmt(t)}"><b>${p.time}</b><span>${p.date}.${p.year}</span></time>
+ <span class="ap-name"><span class="ap-heading">${apGlyph(angle)}<b>${name}</b></span>${edge?'<small>'+edge+'</small>':''}</span>
+ ${phaseMarkup(n,delta)}
+ <span class="ap-quality">${apQuality[kind]}</span>${apChev}</summary>
+ <div class="ap-body"><span class="ap-share"><span>Доля круга</span><b>${circleFraction(angle)}</b></span><p>${apNotes[String(angle)]}</p></div></details>`;
+}
+function aspectPanel(r){
+ const list=r.aspects;
+ return '<details class="ap-section" data-id="'+r.start+'">'+dayHeader('aspects',list.length)+'<div class="ap-stack">'+(list.length?list.map(apEvent).join(''):'<p class="ap-empty-card">В эти сутки точных аспектов из выбранного списка нет.</p>')+'</div></details>';
+}
+
+// Calendar cards are complete lunar days. The agenda has its own half-open range of civil dates.
+let apOnly=false,apReturn=null,agendaEvents=[];
+function collectAspects(rows,lo,hi){
+ const selected=new Map();
+ for(const r of rows){
+  for(const e of r.aspects){
+   if(e.t<lo||e.t>=hi)continue;
+   // Both neighbouring cards share the very same timestamp. Prefer the new day at a syzygy.
+   if(!selected.has(e.t)||e.delta===0||(e.delta===180&&e.n===16))selected.set(e.t,e);
+  }
+ }
+ return [...selected.values()].sort((a,b)=>a.t-b.t);
+}
+function rememberFolds(){
+ const opened=[];
+ for(const card of $('calendar').querySelectorAll('article.entry')){
+  const main=card.querySelector('.ap-section'),notes=card.querySelector('.extra');
+  const at=[...main.querySelectorAll('.ap-item[open]')].map(e=>+e.dataset.at);
+  if(notes.open||main.open||at.length)opened.push({t:+card.dataset.start,main:main.open,notes:notes.open,at});
+ }
+ return opened;
+}
+function restoreFolds(opened){
+ if(!opened.length)return;
+ for(const r of state.rows){
+  const save=opened.find(o=>Math.abs(o.t-r.start)<1000);
+  if(!save)continue;
+  const card=$('t-'+r.start);
+  card.querySelector('.ap-section').open=save.main;
+  card.querySelector('.extra').open=save.notes;
+  for(const item of card.querySelectorAll('.ap-item'))item.open=save.at.some(t=>Math.abs(t-Number(item.dataset.at))<1000);
+ }
+}
+function fillAgenda(){
+ const area=$('apAgenda');
+ if(area.dataset.key===state.renderKey)return;
+ const wasOpen=[...area.querySelectorAll('.ap-item[open]')].map(item=>Number(item.dataset.at));
+ const groups=[];
+ for(const e of agendaEvents){
+  const prev=groups.at(-1);
+  if(!prev||e.n!==prev.n||e.t-prev.from>2*DAY)groups.push({n:e.n,from:e.t,events:[e]});
+  else prev.events.push(e);
+ }
+ area.innerHTML=groups.length?groups.map(g=>
+  '<section class="agenda-group ap-section" data-n="'+g.n+'" data-from="'+g.from+'">'+
+  '<div class="agenda-title"><h3>'+ordinal(g.n)+'</h3><span class="trad">'+TITHI[g.n].name.replace(/^\d+\. /,'')+' · '+waxing(g.n)+'</span></div>'+
+  '<div class="ap-stack">'+g.events.map(apEvent).join('')+'</div></section>'
+ ).join(''):'<p class="ap-empty">За выбранный период точных аспектов нет. Расширьте период в настройках или выберите другую дату.</p>';
+ for(const item of area.querySelectorAll('.ap-item'))if(wasOpen.some(t=>Math.abs(t-Number(item.dataset.at))<1000))item.open=true;
+ area.dataset.key=state.renderKey;
+ $('agendaCount').textContent=String(agendaEvents.length);
+}
+function seekEvent(t,byDay=false){
+ const all=agendaEvents;
+ if(!all.length){window.scrollTo(0,0);return}
+ let i=all.findIndex(e=>e.t>=t);
+ if(i<0)i=all.length-1;
+ const item=$('apAgenda').querySelector('[data-at="'+all[i].t+'"]');
+ const group=item.closest('.agenda-group');
+ const topOfGroup=byDay&&dateAt(+group.dataset.from)===dateAt(t);
+ (topOfGroup||!item.previousElementSibling?group:item).scrollIntoView({block:'start',behavior:'instant'});
+}
+function apSelect(only){
+ if(only===apOnly)return;
+ const startY=window.scrollY;
+ if(only){
+  apReturn={pos:capturePosition(),opened:rememberFolds(),key:state.renderKey,y:startY,width:innerWidth,choice:$('jump').value};
+  fillAgenda();
+ }
+ apOnly=only;if(only)advanceMoons();
+ $('calendar').hidden=only;$('apAgenda').hidden=!only;
+ document.body.classList.toggle('aspects-only',only);
+ $('apView').setAttribute('aria-pressed',String(only));
+ $('apView').title=only?'Вернуться к карточкам':'Показать точные аспекты за выбранный период';
+ mastPadding();
+ if(only){
+  if(startY<3||!apReturn.pos)window.scrollTo(0,0);
+  else seekEvent(apReturn.pos.t);
+ }else{
+  if(apReturn?.opened)restoreFolds(apReturn.opened);
+  placeTicks($('calendar'));
+  if(apReturn&&state.renderKey===apReturn.key&&innerWidth===apReturn.width){
+   window.scrollTo({top:apReturn.y,behavior:'instant'});
+  }else if(apReturn?.pos&&state.rows.some(r=>Math.abs(r.start-apReturn.pos.t)<1000))restorePosition(apReturn.pos);
+  else if(apReturn?.y<3)window.scrollTo(0,0);
+  else scrollToRow(rowAt(state.live?Date.now():midnight(state.anchor)));
+  if(apReturn?.key===state.renderKey&&apReturn.choice){
+   $('jump').value=apReturn.choice;
+   $('jumpFace').textContent=dayText(apReturn.choice);
+  }
+  updateMoons();
+ }
+}
+function apControls(){
+ $('aspectKey').innerHTML=apList.map(([a,n,q])=>
+  '<div data-qual="'+q+'">'+apGlyph(a)+'<span class="ak-name">'+n+'</span><b>'+apDeg(a)+'</b><span class="ap-quality">'+apQuality[q]+'</span></div>').join('');
+ $('apView').onclick=()=>apSelect(!apOnly);
+}
+
 function makeRow(r,i){
- const d=TITHI[r.n],n=r.n,item=d.name.replace(/^\d+\. /,''),group=groupNames[(n-1)%5],traditional=d.group.split(' — ')[0],paksha=n<=15?'Шукла-пакша':'Кришна-пакша';
- const warning=d.interpretation.match(/<div class="warning">[\s\S]*?<\/div>/)?.[0]||'';
- const interpretation=d.interpretation.replace(warning,'').replace('<p><b><i>','<p class="phrase"><b><i>');
- const tags=r.events.map(p=>'<span class="event"><svg viewBox="0 0 24 24" aria-hidden="true" class="ic phase-ic" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 1 0 18Z"/></svg><span>'+phaseNames[p.index]+' · '+fmt(p.time)+'</span></span>').join('');
+ const d=TITHI[r.n],n=r.n,item=d.name.replace(/^\d+\. /,''),paksha=n<=15?'Шукла-пакша':'Кришна-пакша';
+ const tags=r.events.map(p=>'<span class="event"><svg viewBox="0 0 24 24" aria-hidden="true" class="ic phase-ic" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/>'+(['','<path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 1 0 18Z"/>','<circle fill="currentColor" cx="12" cy="12" r="9"/>','<path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/>'][p.index])+'</svg><span>'+phaseNames[p.index]+' · '+fmt(p.time)+'</span></span>').join('');
  return '<article class="entry" id="t-'+r.start+'" data-start="'+r.start+'" data-n="'+n+'" aria-labelledby="day-'+i+'">'+
  '<div class="card-top"><div class="identity"><div class="status"><span class="livedot"></span>Текущие лунные сутки</div><h2 id="day-'+i+'">'+ordinal(n)+'</h2><div class="trad">'+item+' · '+paksha+'</div></div>'+
  '<div class="dates">'+datebox(r.start,'Начало')+'<svg viewBox="0 0 24 24" aria-hidden="true" class="ic arrow-ic" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-6-6 6 6-6 6"/></svg>'+datebox(r.end,'Окончание')+'</div></div>'+
- '<div class="main"><section class="overview"><figure class="moonpanel"><button class="disc-btn" data-big="'+i+'" aria-label="Увеличить изображение Луны. '+phaseLabel(n)+', к концу суток освещено '+percent(n)+'"><canvas class="moon" width="'+side+'" height="'+side+'" data-row="'+i+'" aria-hidden="true"></canvas><svg viewBox="0 0 24 24" aria-hidden="true" class="ic zoom-ic" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6.5"/><path d="M10 7v6m-3-3h6m2 5 5.7 5.7"/></svg></button>'+
- '<figcaption>'+phaseLabel(n)+'<small>К концу суток · '+percent(n)+'</small></figcaption></figure>'+
+ '<div class="main"><section class="overview"><figure class="moonpanel"><button class="disc-btn" data-big="'+i+'" aria-label="Увеличить изображение Луны. '+phaseLabel(n)+', к концу суток освещено '+percent(n)+'"><canvas class="moon primary-disc" width="'+side+'" height="'+side+'" data-row="'+i+'" aria-hidden="true"></canvas><canvas class="previous-disc" width="'+side+'" height="'+side+'" aria-hidden="true"></canvas>'+shadowLine(n)+'<svg viewBox="0 0 24 24" aria-hidden="true" class="ic zoom-ic" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6.5"/><path d="M10 7v6m-3-3h6m2 5 5.7 5.7"/></svg></button>'+
+ '<figcaption class="phase-name">'+waxing(n)+'</figcaption></figure>'+
  '<div class="overview-copy"><div class="assessment">Оценка лунных суток</div><div class="scoreline" data-score="'+d.score+'">'+val(d.score)+'<span>'+dailyWords[d.score]+'</span></div>'+
- '<h3>'+group+'<span class="trad">('+traditional+')</span></h3><p class="summary">'+language.guides[n-1]+'</p>'+
- '<div class="meta"><span><svg viewBox="0 0 24 24" aria-hidden="true" class="ic clock-ic" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'+duration(r.end-r.start)+'</span>'+tags+'</div></div></section>'+
+ '<div class="meta"><span><svg viewBox="0 0 24 24" aria-hidden="true" class="ic clock-ic" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'+duration(r.end-r.start)+'</span>'+tags+'</div>'+playback(i)+'</div></section>'+
  '<section class="periods"><div class="period-head"><h3>Как меняется характер суток</h3><button data-help aria-label="Как определяются оценки периодов"><svg viewBox="0 0 24 24" aria-hidden="true" class="ic info-ic" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5m0-3.4v-.15" stroke-width="2.3"/></svg></button></div>'+axis(r)+r.parts.map(intervalRow).join('')+'</section></div>'+
- warning.replace('<strong>','<strong><svg viewBox="0 0 24 24" aria-hidden="true" class="ic warning-ic" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 4 2.5 18A2 2 0 0 0 4.2 21h15.6a2 2 0 0 0 1.7-3L13.7 4a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4m0 3.6V17"/></svg>')+
- '<details class="extra"><summary><svg viewBox="0 0 24 24" aria-hidden="true" class="ic book-ic" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C8 3 5 4 2 5v14c3-1 6-2 10 1 4-3 7-2 10-1V5c-3-1-6-2-10 1Zm0 0v14"/></svg>Подробная трактовка и накшатры<svg viewBox="0 0 24 24" aria-hidden="true" class="ic chev-ic" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="more"><section><h3>Природа лунных суток</h3><div class="trad">'+d.name+' · '+paksha+'</div><p>'+waxing(n)+' · '+n*12+'° к концу суток</p><p><b>'+group+'</b> <span class="trad">('+(traditional==='Рикта'?d.group:traditional)+')</span></p><p>'+d.groupdesc+'</p>'+interpretation+'</section><section><h3>Периоды накшатр</h3>'+r.parts.map(detailsRow).join('')+'</section></div></details></article>';
-}
-function showMoon(i){
- const r=state.rows[i];if(!r)return;
- const d=$('enlarged');d.dataset.row=i;
- $('moonTitle').textContent=ordinal(r.n);
- $('bigview').innerHTML='<canvas width="'+side+'" height="'+side+'" aria-label="'+phaseLabel(r.n)+'"></canvas><h3>'+phaseLabel(r.n)+'</h3><p>К концу суток · '+fmt(r.end)+'</p><p>Угол '+r.n*12+'° · освещено '+percent(r.n)+' диска</p>'+axis(r)+r.parts.map(p=>'<div class="leg">'+dot(p.score)+'<span>'+language.headlines[p.n-1]+' · '+p.score+'/5</span></div>').join('');
- if(!d.open)d.showModal();
- paintMoon($('bigview').querySelector('canvas'),r);placeTicks(d);
+ aspectPanel(r)+detailPanel(r,d,paksha)+'</article>';
 }
 function setTheme(theme){
  document.documentElement.dataset.theme=theme;
@@ -573,19 +1504,30 @@ function error(message=''){
 function rowAt(ms){return state.rows.find(r=>r.start<=ms&&ms<r.end)}
 function scrollToRow(r){
  if(!r)return;
+ if(apOnly){seekEvent(r.start);return}
  const el=$('t-'+r.start);
- if(el){el.scrollIntoView({block:'start',behavior:'instant'});if(el.querySelector('canvas').dataset.painted!==(tint?'color':'silver'))paintMoon(el.querySelector('canvas'),r)}
+ if(el){el.scrollIntoView({block:'start',behavior:'instant'});if(el.querySelector('canvas').dataset.painted!==(tint?'color':'silver'))paintMoon(el.querySelector('canvas'),state.rows[+el.querySelector('canvas').dataset.row])}
 }
 function jumpDate(d){
  if(!d)return;
- const ms=midnight(d);scrollToRow(rowAt(ms)||state.rows.find(x=>x.start>=ms));
+ const ms=midnight(d);if(apOnly)seekEvent(ms,true);else scrollToRow(rowAt(ms)||state.rows.find(x=>x.start>=ms));
 }
 function capturePosition(){
+ if(apOnly){
+  const ev=[...$('apAgenda').querySelectorAll('.ap-item')].find(x=>x.getBoundingClientRect().bottom>$('mast').getBoundingClientRect().bottom);
+  return ev&&scrollY>1?{at:+ev.dataset.at,top:ev.getBoundingClientRect().top}:null
+ }
  const e=[...document.querySelectorAll('.entry')].find(el=>el.getBoundingClientRect().bottom>Math.max($('mast').getBoundingClientRect().bottom,0));
  return e&&scrollY>1?{t:+e.dataset.start,top:e.getBoundingClientRect().top}:null;
 }
 function restorePosition(pos){
  if(!pos)return;
+ if(apOnly){
+  const ev=[...$('apAgenda').querySelectorAll('.ap-item')].find(e=>Math.abs(+e.dataset.at-pos.at)<1000);
+  if(ev)scrollBy(0,ev.getBoundingClientRect().top-pos.top);
+  else seekEvent(pos.at??pos.t);
+  return
+ }
  const r=state.rows.find(x=>Math.abs(x.start-pos.t)<1000);
  if(r)scrollBy(0,$('t-'+r.start).getBoundingClientRect().top-pos.top);
  else scrollToRow(rowAt(midnight(state.anchor)));
@@ -611,7 +1553,7 @@ function refreshNow(){
  let output='Текущая дата вне диапазона';
  if(nowRow){
   const remaining=Math.ceil((nowRow.end-now)/60000),text=duration(remaining*60000),end=stamp(nowRow.end);
-  output='<b><span class="present">Сейчас · </span>'+ordinal(nowRow.n)+'</b><span class="long"> · оценка суток '+TITHI[nowRow.n].score+'/5</span> · до конца '+text+'<span class="long"> ('+end.word+', '+end.time+')</span>'+(r?'':'<span class="long"> · вне выбранного периода</span>');
+  output='<b><span class="present">Сейчас · </span>'+ordinal(nowRow.n)+'</b><span class="long"> · оценка суток '+TITHI[nowRow.n].score+'/5</span> <span class="time-dot">· </span><span class="left-time">до конца '+text+'</span><span class="long"> ('+end.word+', '+end.time+')</span>'+(r?'':'<span class="long"> · вне выбранного периода</span>');
   $('liveLink').setAttribute('aria-label','Сегодня, '+ordinal(nowRow.n)+', '+TITHI[nowRow.n].score+' из 5, до '+fmt(nowRow.end));
  }
  if(output!==lastSummary){$('now').innerHTML=output;lastSummary=output;$('liveLink').title=nowRow?'Оценка суток '+TITHI[nowRow.n].score+'/5 · до '+fmt(nowRow.end):''}
@@ -630,8 +1572,8 @@ function render({jump=false,preserve=false}={}){
   const range=getRange(anchor,p),key=JSON.stringify([anchor,p]),old=preserve?capturePosition():null;
   if(key!==state.renderKey){
    const rows=intervals(range.lo,range.hi,0,12),naks=intervals(rows[0].start,rows.at(-1).end,1,360/27);
-   const quarters=crossings(rows[0].start,rows.at(-1).end,0,90).filter(p=>p.index%2===1);
-   const openRows=state.rows.filter(r=>$('t-'+r.start)?.querySelector('details')?.open).map(r=>r.start);
+   const quarters=rows.filter(r=>r.n===8||r.n===23).map(r=>({time:apAt(r,r.n===8?90:270),index:r.n===8?1:3}));
+   const opened=rememberFolds();
    for(const r of rows){
     r.parts=makeParts(r,naks);
     r.events=quarters.filter(p=>p.time>=r.start&&p.time<r.end);
@@ -639,13 +1581,16 @@ function render({jump=false,preserve=false}={}){
    }
    state.rows=rows;state.zone=p.zone;state.start=range.start;state.end=range.end;
    state.anchor=anchor;state.renderKey=key;
+   for(const r of rows)r.aspects=aspectsOf(r);
+   agendaEvents=collectAspects(rows,range.lo,range.hi);
    $('calendar').innerHTML=rows.map(makeRow).join('');
-   for(const r of rows)if(openRows.some(t=>Math.abs(t-r.start)<1000))$('t-'+r.start).querySelector('details').open=true;
+   restoreFolds(opened);
+   if(apOnly)fillAgenda();
    $('jump').value=anchor;$('jumpFace').textContent=dayText(anchor);
    $('period').textContent=dayText(range.start)+' — '+dayText(range.end)+' · '+p.zone;
    $('settingRange').textContent=dayText(range.start)+' — '+dayText(range.end);
    for(const id of ['past','future','unit','zone'])store.set(id,$(id).value);
-   observeMoons();placeTicks($('calendar'));
+   observeMoons();if(!apOnly)placeTicks($('calendar'));
    if($('enlarged').open)$('enlarged').close();
   }
   $('anchor').value=anchor;$('anchorFace').textContent=dayText(anchor);
@@ -653,7 +1598,7 @@ function render({jump=false,preserve=false}={}){
   state.lastLive=state.live;error();refreshNow();mastPadding();
   if(jump){
    $('jump').value=anchor;$('jumpFace').textContent=dayText(anchor);
-   if(state.live)scrollToRow(rowAt(Date.now()));else jumpDate(anchor);
+   if(apOnly)seekEvent(state.live?Date.now():midnight(anchor),!state.live);else if(state.live)scrollToRow(rowAt(Date.now()));else jumpDate(anchor);
   }else if(old)restorePosition(old);
   return true;
  }catch(e){error(e.message);return false}
@@ -691,7 +1636,7 @@ function toDate(d){
  if(!render({jump:true})){state.live=old;$('settings').open=true}
 }
 function updateMax(){$('future').max=$('unit').value==='months'?12:366}
-function showHelp(){$('settings').open=false;$('guide').showModal()}
+function showHelp(){$('settings').open=false;$('guide').showModal();advanceMoons()}
 $('theme').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
 $('tint').onclick=()=>setTint(!tint);
 $('today').onclick=$('returnToday').onclick=$('liveLink').onclick=today;
@@ -730,7 +1675,7 @@ for(const id of ['past','unit','future']){const v=store.get(id);if(v!==null)$(id
 updateMax();setTheme(document.documentElement.dataset.theme);setTint(tint);
 let resizeFrame;
 function reflow(){
- cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(()=>{mastPadding();placeTicks($('calendar'));if($('enlarged').open)placeTicks($('enlarged'))});
+ cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(()=>{mastPadding();if(!apOnly)placeTicks($('calendar'));if($('enlarged').open)placeTicks($('enlarged'))});
 }
 window.addEventListener('resize',reflow);
 if(typeof ResizeObserver!=='undefined'){
@@ -740,6 +1685,7 @@ if(typeof ResizeObserver!=='undefined'){
 }
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 function init(){
+ apControls();
  if(!render({jump:true})){
   $('past').value=3;$('unit').value='months';$('future').value=1;updateMax();
   if(!render({jump:true}))$('settings').open=true;
