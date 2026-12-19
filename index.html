@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ru" data-theme="dark">
+<html lang="ru" data-theme="dark" data-palette="color">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark light"><meta name="theme-color" content="#0b1422" id="themeColor">
 <title>Лунный календарь · Титхи, накшатры и аспекты</title>
-<script>try{if(localStorage.getItem('tithi.theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
+<script>try{if(localStorage.getItem('tithi.palette')==='mono')document.documentElement.dataset.palette='mono';if(localStorage.getItem('tithi.theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
 <!-- Embedded Noto subsets for the aspect list under the SIL Open Font License, Version 1.1, copied below.
 NotoSansSymbols-Regular — Copyright 2016 Google LLC. All Rights Reserved.
 NotoSansSymbols2-Regular — Copyright 2017 Google Inc. All Rights Reserved.
@@ -627,9 +627,9 @@ b.ap-value{color:var(--accent);background:var(--glint);font-weight:700}
 
 /* Static starting terminator, always above both frame canvases. */
 .initial-shadow{position:absolute;inset:6%;width:88%;height:88%;overflow:visible;pointer-events:none;display:block;z-index:1}
-.initial-shadow path{stroke-linecap:round;stroke-dasharray:3.4 3.2}
+.initial-shadow path{stroke-linecap:round;stroke-dasharray:0 4.25}
 #bigview .initial-shadow{inset:0;width:100%;height:100%}
-#bigview .initial-shadow path{stroke-dasharray:4.5 3.7}
+#bigview .initial-shadow path{stroke-dasharray:0 5}
 #bigview .shadow-tip{border-top:1px solid var(--rule);margin:13px 0 0;padding-top:12px;line-height:1.52;text-align:left;color:var(--sub)}
 #bigview .big-player .anim-score{display:block}
 #bigview .frame-meta{color:var(--muted)}
@@ -711,6 +711,76 @@ b.ap-value{color:var(--accent);background:var(--glint);font-weight:700}
 }
 .entry .dates .date time{letter-spacing:-.01em}
 .entry .more h3 + .phrase{margin-top:0}
+/* Independent of theme and of the colour of the Moon. */
+.palette-setting{border:0;margin:0;padding:0;min-width:0}
+.palette-setting legend{padding:0;margin:0 0 6px}
+.palette-choices{display:grid;grid-template-columns:1fr 1.15fr;gap:4px;background:var(--faint);padding:4px;border:1px solid var(--border);border-radius:12px}
+.palette-choices label{position:relative;cursor:pointer}
+.palette-choices input[type=radio]{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer;height:100%;width:100%}
+.palette-choices span{display:flex;align-items:center;justify-content:center;gap:7px;border-radius:8px;padding:9px 2px;line-height:1.3;font-size:13px;white-space:nowrap;color:var(--sub)}
+.palette-choices span:before{content:"";width:14px;height:14px;flex:none;border-radius:50%;background:linear-gradient(120deg,#95d9e6 30%,#c2b8ed 31% 65%,#f9bdab 66%);box-shadow:inset 0 0 0 1px #34537025}
+.palette-choices label+label span:before{background:linear-gradient(120deg,#c9d2de 49%,#73849c 50%)}
+.palette-choices input:checked+span{color:var(--ink);background:var(--paper);box-shadow:inset 0 0 0 1px var(--active);font-weight:700}
+.palette-choices input:focus-visible+span{outline:2px solid var(--focus);outline-offset:1px}
+@media(max-width:390px){.palette-choices span{font-size:12px;gap:5px}.palette-choices span:before{width:11px;height:11px}}
+@media(max-width:346px){.palette-choices span{font-size:11px}}
+/* Soft washes are deliberately confined to content areas. */
+:root[data-palette="color"]{
+ --mist:rgba(106,177,227,.115);--iris:rgba(161,147,225,.105);--sea:rgba(91,193,181,.088);
+ --day1:rgba(222,105,133,.16);--day2:rgba(234,157,113,.15);--day3:rgba(168,169,201,.12);
+ --day4:rgba(91,174,230,.175);--day5:rgba(143,202,245,.185);--glass:rgba(12,23,39,.35)
+}
+:root[data-theme="light"][data-palette="color"]{
+ --bg:#edf1f7;--mist:rgba(96,169,231,.105);--iris:rgba(164,142,221,.105);--sea:rgba(86,181,158,.10);
+ --day1:rgba(240,144,162,.21);--day2:rgba(255,187,137,.24);--day3:rgba(174,173,215,.16);
+ --day4:rgba(121,193,245,.205);--day5:rgba(141,197,255,.235);--glass:rgba(255,255,255,.54)
+}
+:is([data-day-score="1"],.period-row[data-score="1"]){--wash:var(--day1)}
+:is([data-day-score="2"],.period-row[data-score="2"]){--wash:var(--day2)}
+:is([data-day-score="3"],.period-row[data-score="3"]){--wash:var(--day3)}
+:is([data-day-score="4"],.period-row[data-score="4"]){--wash:var(--day4)}
+:is([data-day-score="5"],.period-row[data-score="5"]){--wash:var(--day5)}
+html[data-palette=color] #mast{background:linear-gradient(108deg,var(--mist),transparent 55%,var(--iris)),var(--nav)}
+html[data-palette=color] .card-top,html[data-palette=color] .agenda-title{background:linear-gradient(107deg,var(--wash),transparent 82%),linear-gradient(285deg,var(--iris),transparent 70%)}
+html[data-palette=color] .current .card-top{background:linear-gradient(100deg,var(--wash),transparent 82%),linear-gradient(280deg,var(--iris),var(--mist))}
+html[data-palette=color] .date{background:var(--glass)}
+html[data-palette=color] .overview{background:radial-gradient(ellipse at 20% 45%,var(--iris),transparent 74%)}
+html[data-palette=color] .period-row{margin-inline:-10px;padding:10px;border-radius:11px;border:1px solid transparent;background:linear-gradient(105deg,color-mix(in srgb,var(--wash) 60%,transparent),color-mix(in srgb,var(--wash) 30%,transparent))}
+html[data-palette=color] .period-row+.period-row{margin-top:7px}
+html[data-palette=color] .period-row.frame-current{background:linear-gradient(100deg,var(--wash),color-mix(in srgb,var(--wash) 60%,transparent));border-color:color-mix(in srgb,var(--fill) 31%,transparent)}
+html[data-palette=color] .ap-section>.day-heading{background:linear-gradient(90deg,var(--iris),transparent)}
+html[data-palette=color] .extra>.day-heading{background:linear-gradient(90deg,var(--sea),transparent)}
+html[data-palette=color] .entry details>.day-heading:is(:hover,:focus-visible),html[data-palette=color] .entry details[open]>.day-heading{background-color:var(--faint)}
+html[data-palette=color] .entry .principles{background:linear-gradient(115deg,var(--sea),var(--mist))}
+html[data-palette=color] .ap-item[data-qual=g]{--note-wash:var(--mist)}
+html[data-palette=color] .ap-item[data-qual=b]{--note-wash:var(--day1)}
+html[data-palette=color] .ap-item[open]>summary,html[data-palette=color] .ap-item[open]>.ap-body{background:linear-gradient(90deg,var(--note-wash,var(--iris)),transparent)}
+html[data-palette=color] .panel-head{background:linear-gradient(115deg,var(--iris),var(--mist)),var(--paper)}
+html[data-palette=color] .settings-box .panel-head{background:none}
+html[data-palette=color] #bigview{background:radial-gradient(ellipse at 50% 16%,var(--iris),transparent 64%)}
+@media(max-width:620px){
+ html[data-palette=color] .period-row{margin-inline:-6px;padding:9px 7px}
+}
+/* One thumb for the proportional track in both views. A native range retains
+   keyboard and assistive control. Pointer coordinates are mapped to real time. */
+.axis .time-slider,#bigview .axis input.time-slider[type=range]{
+ position:absolute;top:-9px;left:0;right:0;width:100%;height:30px;min-height:30px;margin:0;padding:0;border:0;opacity:0;z-index:3;cursor:ew-resize;touch-action:pan-y;direction:ltr
+}
+.axis:has(.time-slider:focus-visible) .timeline{outline:2px solid var(--focus);outline-offset:4px}
+.axis .frame-point{top:-4px;height:20px;width:8px;background:var(--ink);border:2px solid var(--paper);border-radius:6px;box-shadow:0 0 0 1px var(--ink),0 1px 5px #09101b30}
+.axis .frame-point:after{content:"";position:absolute;left:50%;top:calc(100% + 4px);transform:translateX(-50%);border:3px solid transparent;border-top-color:var(--ink)}
+.markers .tick{font-variant-numeric:tabular-nums}
+.markers .at-frame,.markers .frame-stamp{
+ background:var(--soft);border-radius:6px;box-shadow:0 0 0 3px var(--soft);
+ font-variant-numeric:tabular-nums;letter-spacing:-.01em;color:var(--ink);z-index:1
+}
+.markers .tick.at-frame small,.markers .frame-stamp small{font-size:11px;color:var(--accent)}
+.markers .frame-stamp{display:grid;text-align:center;gap:1px;font-size:13px;line-height:1.3;white-space:nowrap;position:absolute;pointer-events:none}
+.markers .frame-stamp[hidden]{display:none}
+#bigview .axis{margin-top:21px}
+.markers .leader{height:8px!important}
+@media(max-width:620px){.axis .time-slider{top:-10px}}
+
 </style>
 </head>
 <body data-version="5.1">
@@ -727,14 +797,18 @@ b.ap-value{color:var(--accent);background:var(--glint);font-weight:700}
  <div class="tools">
  <button id="help" aria-label="Как читать календарь" title="Как читать календарь"><svg viewBox="0 0 24 24" aria-hidden="true" class="ic info-ic" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5m0-3.4v-.15" stroke-width="2.3"/></svg></button>
  <details id="settings">
- <summary aria-label="Настройки расчёта" title="Настройки расчёта"><svg viewBox="0 0 24 24" aria-hidden="true" class="ic settings-ic" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></summary>
+ <summary aria-label="Настройки календаря" title="Настройки календаря"><svg viewBox="0 0 24 24" aria-hidden="true" class="ic settings-ic" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></summary>
  <div class="settings-box">
- <div class="panel-head"><h2>Настройки расчёта</h2><button id="closeSettings" aria-label="Закрыть настройки"><svg viewBox="0 0 24 24" aria-hidden="true" class="ic close-ic" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg></button></div>
+ <div class="panel-head"><h2>Настройки календаря</h2><button id="closeSettings" aria-label="Закрыть настройки"><svg viewBox="0 0 24 24" aria-hidden="true" class="ic close-ic" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg></button></div>
  <div class="formgrid">
  <label>Опорная дата<span class="anchor-wrap"><span class="dateface" id="anchorFace" aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true" class="ic calendar-ic" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M7 14h1m3 0h1m3 0h1M7 17h1m3 0h1"/></svg><input id="anchor" type="date" min="1901-01-01" max="2049-12-31"></span></label>
  <label>Дней назад<input id="past" type="number" min="0" max="366" step="1" value="3"></label>
  <div class="span"><label for="future">Период вперёд</label><div class="pair"><input id="future" type="number" min="0" max="12" value="1" step="1"><select id="unit" aria-label="Единица периода"><option value="months">месяцев</option><option value="days">дней</option></select></div></div>
  <label class="span">Часовой пояс<select id="zone"></select></label>
+ <fieldset class="span palette-setting"><legend>Оформление</legend><div class="palette-choices">
+  <label><input type="radio" name="palette" value="color" checked><span>Цветное</span></label>
+  <label><input type="radio" name="palette" value="mono"><span>Монохромное</span></label>
+ </div></fieldset>
  </div>
  <p id="mode"></p><p id="settingRange"></p><div id="settingError" role="alert" hidden></div>
  <div class="rowbuttons"><button id="reset">Сбросить настройки</button><button class="primary" id="done">Готово</button></div>
@@ -782,11 +856,15 @@ b.ap-value{color:var(--accent);background:var(--glint);font-weight:700}
  <div id="scaleHelp"></div>
  <p>Шкала относится к созидательным начинаниям. Период с низкой оценкой может подходить для завершения дел и освобождения от лишнего. Русские заголовки накшатр передают смысл трактовок. Их формулировки могут отличаться от буквального перевода. Трактовки отражают астрологическую традицию и не имеют научного подтверждения как прогнозы.</p>
  <h3>Изображение Луны</h3>
+ <p>При открытии календаря и по кнопке «Сегодня» выбирается ближайший по времени кадр текущих лунных суток. Освещённость и итог периода соответствуют этому кадру. Затем показ продолжается с выбранного шага.</p>
  <p>За 12,5 секунды Луна проходит девять шагов от начала до конца лунных суток. После короткой остановки показ повторяется. Каждая смена накшатры входит в последовательность, даже если на неё приходится короткий период. В момент первой и последней четверти освещено ровно 50% диска. Для каждой четверти предусмотрен отдельный кадр. Время кадра указано рядом с кнопкой воспроизведения. Отметка на шкале следует за показанным моментом.</p>
- <p>Пунктир отмечает границу тени в начале суток. Выделенная полоса показывает, какая часть Луны с тех пор вышла из тени или погрузилась в неё.</p>
+ <p>Серебристые точки отмечают границу тени в начале суток. Выделенная полоса показывает, какая часть Луны с тех пор вышла из тени или погрузилась в неё.</p>
  <p>При включённом цвете весь диск окрашен по итоговой оценке текущего кадра. В конце суток используется последний период этих суток. Цвет плавно меняется при смене оценки. В серебристом режиме меняется только фаза.</p>
- <p>Нажмите на Луну, чтобы увеличить текущий кадр. Кнопка паузы останавливает показ, а стрелки позволяют выбирать шаги вручную. В увеличенном виде можно передвигать ползунок. При системном ограничении движения анимация запускается кнопкой. На растущей Луне свет падает справа, на убывающей — слева. Поворот диска относительно горизонта, либрация и затмения не моделируются.</p>
+ <p>Нажмите на Луну, чтобы увеличить текущий кадр. Кнопка паузы останавливает показ, а стрелки позволяют выбирать шаги вручную. На карточке и в увеличенном виде можно перемещать ползунок по цветной шкале. Под ним показаны время и дата кадра. На границах периодов подсвечивается соответствующая подпись. При системном ограничении движения анимация запускается кнопкой. На растущей Луне свет падает справа, на убывающей — слева. Поворот диска относительно горизонта, либрация и затмения не моделируются.</p>
+ <h3>Оформление</h3>
+ <p>В настройках можно выбрать цветное оформление с мягкими пастельными заливками или монохромное с однотонным фоном. Шкала и оценки сохраняют свои цвета. Режим «Цвет Луны» и дневная или ночная тема переключаются независимо.</p>
  <h3>Даты и время</h3>
+ <p>В режиме «Авто» календарь использует часовой пояс устройства при открытии файла. Выбранный вручную пояс сохраняется, пока вы не вернёте режим «Авто».</p>
  <p>По умолчанию показаны трое суток назад и один календарный месяц вперёд. Вверху можно выбрать дату. Календарь перейдёт к лунным суткам, действующим в полночь выбранного дня. «Сегодня» вернёт вас к текущему моменту. В настройках можно изменить часовой пояс и границы периода.</p>
  <p>Границы округлены до ближайшей минуты в выбранном часовом поясе. Расчёт ведётся по точному времени. Крайние сутки показаны целиком. Доступны даты с 1901 по 2049 год. У края диапазона период ограничивается доступными датами. Браузер сохраняет оформление и параметры расчёта, если доступно локальное хранилище.</p>
  <h3>Как устроен расчёт</h3>
@@ -920,7 +998,7 @@ function shade(value){
 const stepCount=9, speed=1.8, stepTime=2500/speed, fadeTime=1250/speed, endHold=750/speed;
 const cycleTime=(stepCount+1)*stepTime+endHold, motionQuery=matchMedia('(prefers-reduced-motion: reduce)');
 const nearMoons=new Set(), activeMoons=new Set(), initialMasks=new Map();
-const shadeTip='Пунктир отмечает границу тени в начале суток. Выделенная полоса показывает, какая часть Луны с тех пор вышла из тени или погрузилась в неё.';
+const shadeTip='Серебристые точки отмечают границу тени в начале суток. Выделенная полоса показывает, какая часть Луны с тех пор вышла из тени или погрузилась в неё.';
 const fadeCurve='cubic-bezier(.36,0,.23,1)';
 function framesFor(r){
  if(r.frames)return r.frames;
@@ -944,6 +1022,98 @@ function framesFor(r){
  frames.push({t:r.end,angle:r.n*12,score:r.parts.at(-1).score,part:r.parts.length-1});
  return r.frames=frames;
 }
+// A step is a physical timestamp. The intervals can differ around a change of
+// nakshatra or an exact quarter, so we compare times rather than step numbers.
+function nearestStep(r,t){
+ const frames=framesFor(r);
+ let nearest=0;
+ for(let j=1;j<frames.length;j++)
+  if(Math.abs(frames[j].t-t)<Math.abs(frames[nearest].t-t))nearest=j;
+ return nearest;
+}
+function positionAtInstant(instant){
+ const r=rowAt(instant);if(!r)return;
+ const a=moonState(r);
+ a.step=nearestStep(r,instant);a.origin=null;a.toneUntil=0;
+ paintPair(state.rows.indexOf(r));
+ advanceMoons();
+}
+function scrubber(i){
+ return '<input type="range" min="0" max="9" step="1" value="0" data-step="'+i+'" class="time-slider" aria-label="Шаг анимации Луны">';
+}
+function trackPosition(target,x){
+ const i=+target.dataset.step,r=state.rows[i];if(!r)return;
+ const bounds=target.closest('.axis').querySelector('.timeline').getBoundingClientRect();
+ const t=r.start+pin((x-bounds.left)/bounds.width,0,1)*(r.end-r.start);
+ const k=nearestStep(r,t);
+ if(!moonState(r).paused||moonState(r).step!==k)changeStep(i,k);
+}
+let heldPointer=null;
+document.addEventListener('pointerdown',e=>{
+ const ctrl=e.target;
+ if(!ctrl.matches('input.time-slider')||e.button!==0||!e.isPrimary)return;
+ e.preventDefault();ctrl.focus({preventScroll:true});ctrl.setPointerCapture(e.pointerId);
+ heldPointer={ctrl,id:e.pointerId,startX:e.clientX,startY:e.clientY,moved:false,delayed:e.pointerType==='touch'};
+ if(!heldPointer.delayed)trackPosition(ctrl,e.clientX);
+});
+document.addEventListener('pointermove',e=>{
+ const h=heldPointer;if(!h||h.id!==e.pointerId)return;
+ if(h.delayed&&!h.moved&&Math.abs(e.clientX-h.startX)<5)return;
+ h.moved=true;trackPosition(h.ctrl,e.clientX);
+});
+document.addEventListener('pointerup',e=>{
+ const h=heldPointer;if(!h||h.id!==e.pointerId)return;
+ if(!h.delayed||h.moved||Math.abs(e.clientY-h.startY)<9)trackPosition(h.ctrl,e.clientX);
+ heldPointer=null;
+});
+document.addEventListener('pointercancel',()=>{heldPointer=null});
+document.addEventListener('lostpointercapture',e=>{if(heldPointer?.id===e.pointerId)heldPointer=null});
+// Keep permanent labels fixed. Only one transient time element exists per
+// track, and at a boundary the fixed label itself becomes the readout.
+function positionFrameLabel(root,r,frame){
+ const markers=root.querySelector('.markers'),layout=markers?._tickLayout;
+ if(!layout)return;
+ const {width,step,lanes,fixed,live}=layout;
+ const p=(frame.t-r.start)/(r.end-r.start);
+ const x=p*width;
+ const matching=fixed.find(t=>Math.abs(+t.dataset.time-frame.t)<1);
+ for(const t of fixed)t.classList.toggle('at-frame',matching===t);
+ if(matching){
+  live.hidden=true;live.replaceChildren();
+  for(const a of ['data-time','data-x','datetime','aria-label'])live.removeAttribute(a);
+  return;
+ }
+ const text=stamp(frame.t);
+ const w=layout.labelWidth,l=pin(x-w/2,0,width-w),right=l+w;
+ let row=0;
+ while(lanes[row]?.some(b=>l<b.right+6&&right>b.l-6))row++;
+ live.hidden=false;
+ if(!live.firstElementChild)live.innerHTML='<b></b><small></small>';
+ live.firstElementChild.textContent=text.time;live.lastElementChild.textContent=text.date;
+ live.dataset.time=frame.t;live.dataset.x=p;
+ live.dateTime=new Date(frame.t).toISOString();live.setAttribute('aria-label','Кадр Луны · '+fmt(frame.t));
+ live.style.left=l+'px';live.style.top=(13+row*step)+'px';
+}
+function followPointer(root,r,canvas,frame){
+ const mark=root.querySelector('.frame-point'),motion=mark?._phaseAnimation;
+ if(!motion)return;
+ const from=moonFrame(r);
+ let previous=-Infinity;
+ function follow(now){
+  if(!canvas.isConnected||mark._phaseAnimation!==motion)return;
+  const p=motion.effect.getComputedTiming().progress;
+  if(p!=null&&now-previous>=30&&p>0&&p<1){
+   previous=now;
+   const t=from.t+p*(frame.t-from.t),time=stamp(t);
+   positionFrameLabel(root,r,{t});
+   root.querySelector('.anim-when').textContent=time.date+' · '+time.time;
+   root.querySelector('.anim-lit').textContent='Освещено '+percent(positions(t)[0]/12);
+  }
+  if(p!==null&&p<1)requestAnimationFrame(follow);
+ }
+ requestAnimationFrame(follow);
+}
+
 function moonState(r){
  return r.anim??={step:0,paused:motionQuery.matches,origin:null};
 }
@@ -954,8 +1124,8 @@ function shadowLine(n){
  const x=(n<=15?1:-1)*Math.cos((n-1)*12*RAD);
  const d='M180 0 A'+(180*Math.abs(x)).toFixed(6)+' 180 0 0 '+(x>0?1:0)+' 180 360';
  return '<svg class="initial-shadow" viewBox="0 0 360 360" aria-hidden="true" fill="none">'+
-  '<path d="'+d+'" vector-effect="non-scaling-stroke" stroke="#050e1b" stroke-opacity=".62" stroke-width="2.55"/>'+
-  '<path d="'+d+'" vector-effect="non-scaling-stroke" stroke="#f3f7ff" stroke-opacity=".97" stroke-width="1.05"/></svg>';
+  '<path d="'+d+'" vector-effect="non-scaling-stroke" stroke="#050e1b" stroke-opacity=".65" stroke-width="3.1"/>'+
+  '<path d="'+d+'" vector-effect="non-scaling-stroke" stroke="#f3f7ff" stroke-opacity=".99" stroke-width="1.8"/></svg>';
 }
 function initialLight(r){
  // The 30 exact initial geometries repeat unchanged from month to month.
@@ -1046,6 +1216,7 @@ function paintMoon(canvas,r){
  if(mark){
   mark.style.left=100*(frame.t-r.start)/(r.end-r.start)+'%';
   mark.dataset.score=frame.score;
+  positionFrameLabel(root,r,frame);
  }
  root.querySelectorAll('.period-row,.moon-part').forEach((el,j)=>el.classList.toggle('frame-current',j===frame.part));
  const info=root.querySelector('.frame-meta');
@@ -1081,6 +1252,7 @@ function startBlend(canvas,r,frame,deadline){
  if(mark){
   mark._phaseAnimation=mark.animate([{left:mark.style.left},{left:(100*(frame.t-r.start)/(r.end-r.start))+'%'}],opts);
   mark._phaseAnimation.currentTime=progress;
+  followPointer(root,r,canvas,frame);
  }
  canvas.dataset.blend=String(deadline);
 }
@@ -1094,7 +1266,7 @@ function advanceMoons(){
  }
  for(const i of activeMoons){
   if(visible.has(i))continue;
-  const r=state.rows[i];if(r?.anim){r.anim.origin=null;for(const c of pair(i))stopBlend(c)}
+  const r=state.rows[i];if(r?.anim){r.anim.origin=null;for(const c of pair(i)){if(c.dataset.blend)paintMoon(c,r);else stopBlend(c)}}
   activeMoons.delete(i);
  }
  let deadline=Infinity;
@@ -1183,7 +1355,7 @@ function showMoon(i){
  $('moonTitle').textContent=ordinal(r.n);
  $('bigview').innerHTML='<div class="disc-stack"><canvas class="primary-disc" width="'+side+'" height="'+side+'" aria-hidden="true"></canvas><canvas class="previous-disc" width="'+side+'" height="'+side+'" aria-hidden="true"></canvas>'+shadowLine(r.n)+'</div>'+
  '<div class="moonheading"><h3 class="phase-name">'+waxing(r.n)+'</h3><span class="frame-meta"></span></div>'+playback(i,true)+
- '<input type="range" min="0" max="9" step="1" value="0" data-step="'+i+'" aria-label="Шаг анимации Луны">'+axis(r)+r.parts.map(p=>'<div class="leg moon-part">'+dot(p.score)+'<span>'+NAK[p.n].name+' · итог '+p.score+'/5</span></div>').join('')+
+ axis(r,i)+r.parts.map(p=>'<div class="leg moon-part">'+dot(p.score)+'<span>'+NAK[p.n].name+' · итог '+p.score+'/5</span></div>').join('')+
  '<p class="shadow-tip">'+shadeTip+'</p>';
  if(!d.open)d.showModal();
  paintMoon($('bigview').querySelector('.primary-disc'),r);placeTicks(d);d.scrollTop=0;advanceMoons();
@@ -1217,14 +1389,14 @@ function datebox(t,kind){
  const p=stamp(t);
  return '<div class="date"><small>'+kind+' · '+p.week+'</small><b>'+p.time+'</b><time datetime="'+new Date(t).toISOString()+'">'+p.fullDate+'</time></div>';
 }
-function axis(r){
+function axis(r,i){
  const points=[{t:r.start,x:0},...r.parts.map(p=>({t:p.finish,x:p.until}))];
  const blocks=r.parts.map(p=>'<span class="seg" data-score="'+p.score+'" style="left:'+100*p.from+'%;width:'+100*(p.until-p.from)+'%"></span>').join('');
  const ticks=points.map(({t,x},i)=>{
   const p=stamp(t);
   return '<time class="tick" datetime="'+new Date(t).toISOString()+'" data-time="'+t+'" data-x="'+x+'" aria-label="'+fmt(t)+'" style="left:'+100*x+'%"><b>'+p.time+'</b><small>'+p.date+'</small></time>';
  }).join('');
- return '<div class="axis"><div class="timeline" aria-hidden="true">'+blocks+'</div>'+points.slice(1,-1).map(p=>'<i class="cut" style="left:'+100*p.x+'%"></i>').join('')+'<i aria-hidden="true" class="frame-point"></i><div class="markers" aria-label="Время и дата границ периодов">'+ticks+'</div></div>';
+ return '<div class="axis"><div class="timeline" aria-hidden="true">'+blocks+'</div>'+points.slice(1,-1).map(p=>'<i class="cut" style="left:'+100*p.x+'%"></i>').join('')+'<i aria-hidden="true" class="frame-point"></i>'+scrubber(i)+'<div class="markers" aria-label="Время и дата границ периодов">'+ticks+'<time class="frame-stamp" hidden></time></div></div>';
 }
 // Keep every marker anchored to its true x coordinate. Labels near either end get a second baseline.
 function placeTicks(scope=document){
@@ -1233,7 +1405,7 @@ function placeTicks(scope=document){
  const sizes=markers.map(el=>({el,w:el.getBoundingClientRect().width,ticks:[...el.querySelectorAll('.tick')].map(t=>({t,x:+t.dataset.x,w:t.offsetWidth+1,h:t.offsetHeight}))}));
  for(const {el,w,ticks} of sizes){
   if(!w)continue;
-  const step=Math.max(...ticks.map(t=>t.h))+7,lanes=[];
+  const step=Math.max(...ticks.map(t=>t.h))+8,lanes=[];
   el.querySelectorAll('.leader').forEach(e=>e.remove());
   const order=[ticks[0],ticks[ticks.length-1],...ticks.slice(1,-1)];
   for(const p of order){
@@ -1241,14 +1413,19 @@ function placeTicks(scope=document){
    let k=0;
    while(lanes[k]?.some(box=>l<box.right+10&&right>box.l-10))k++;
    (lanes[k]??=[]).push({l,right});
-   p.t.style.left=l+'px';p.t.style.top=(9+k*step)+'px';
+   p.t.style.left=l+'px';p.t.style.top=(13+k*step)+'px';
    if(k){
     p.t.style.textAlign=l===0?'left':right>=w-1?'right':'center';
     const lead=document.createElement('i');lead.className='leader';
     lead.style.left=x+'px';lead.style.height='6px';el.appendChild(lead);
    }else p.t.style.textAlign=p.x===0?'left':p.x===1?'right':'center';
   }
-  el.style.height=(13+step*lanes.length)+'px';
+  const live=el.querySelector('.frame-stamp'),fixed=ticks.map(p=>p.t),labelWidth=Math.max(44,...ticks.map(t=>t.w+2));
+  live.style.width=labelWidth+'px';
+  el._tickLayout={width:w,step,lanes,fixed,live,labelWidth};
+  el.style.height=(14+step*(lanes.length+1))+'px';
+  const root=el.closest('.entry,#bigview'),i=+root.querySelector('[data-step].time-slider').dataset.step;
+  const r=state.rows[i];if(r?.anim)positionFrameLabel(root,r,moonFrame(r));
  }
 }
 const safeText=str=>String(str).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
@@ -1427,7 +1604,7 @@ function fillAgenda(){
   else prev.events.push(e);
  }
  area.innerHTML=groups.length?groups.map(g=>
-  '<section class="agenda-group ap-section" data-n="'+g.n+'" data-from="'+g.from+'">'+
+  '<section class="agenda-group ap-section" data-day-score="'+TITHI[g.n].score+'" data-n="'+g.n+'" data-from="'+g.from+'">'+
   '<div class="agenda-title"><h3>'+ordinal(g.n)+'</h3><span class="trad">'+TITHI[g.n].name.replace(/^\d+\. /,'')+' · '+waxing(g.n)+'</span></div>'+
   '<div class="ap-stack">'+g.events.map(apEvent).join('')+'</div></section>'
  ).join(''):'<p class="ap-empty">За выбранный период точных аспектов нет. Расширьте период в настройках или выберите другую дату.</p>';
@@ -1485,16 +1662,25 @@ function apControls(){
 function makeRow(r,i){
  const d=TITHI[r.n],n=r.n,item=d.name.replace(/^\d+\. /,''),paksha=n<=15?'Шукла-пакша':'Кришна-пакша';
  const tags=r.events.map(p=>'<span class="event"><svg viewBox="0 0 24 24" aria-hidden="true" class="ic phase-ic" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/>'+(['','<path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 1 0 18Z"/>','<circle fill="currentColor" cx="12" cy="12" r="9"/>','<path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/>'][p.index])+'</svg><span>'+phaseNames[p.index]+' · '+fmt(p.time)+'</span></span>').join('');
- return '<article class="entry" id="t-'+r.start+'" data-start="'+r.start+'" data-n="'+n+'" aria-labelledby="day-'+i+'">'+
+ return '<article class="entry" data-day-score="'+d.score+'" id="t-'+r.start+'" data-start="'+r.start+'" data-n="'+n+'" aria-labelledby="day-'+i+'">'+
  '<div class="card-top"><div class="identity"><div class="status"><span class="livedot"></span>Текущие лунные сутки</div><h2 id="day-'+i+'">'+ordinal(n)+'</h2><div class="trad">'+item+' · '+paksha+'</div></div>'+
  '<div class="dates">'+datebox(r.start,'Начало')+'<svg viewBox="0 0 24 24" aria-hidden="true" class="ic arrow-ic" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-6-6 6 6-6 6"/></svg>'+datebox(r.end,'Окончание')+'</div></div>'+
  '<div class="main"><section class="overview"><figure class="moonpanel"><button class="disc-btn" data-big="'+i+'" aria-label="Увеличить изображение Луны. '+phaseLabel(n)+', к концу суток освещено '+percent(n)+'"><canvas class="moon primary-disc" width="'+side+'" height="'+side+'" data-row="'+i+'" aria-hidden="true"></canvas><canvas class="previous-disc" width="'+side+'" height="'+side+'" aria-hidden="true"></canvas>'+shadowLine(n)+'<svg viewBox="0 0 24 24" aria-hidden="true" class="ic zoom-ic" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6.5"/><path d="M10 7v6m-3-3h6m2 5 5.7 5.7"/></svg></button>'+
  '<figcaption class="phase-name">'+waxing(n)+'</figcaption></figure>'+
  '<div class="overview-copy"><div class="assessment">Оценка лунных суток</div><div class="scoreline" data-score="'+d.score+'">'+val(d.score)+'<span>'+dailyWords[d.score]+'</span></div>'+
  '<div class="meta"><span><svg viewBox="0 0 24 24" aria-hidden="true" class="ic clock-ic" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'+duration(r.end-r.start)+'</span>'+tags+'</div>'+playback(i)+'</div></section>'+
- '<section class="periods"><div class="period-head"><h3>Как меняется характер суток</h3><button data-help aria-label="Как определяются оценки периодов"><svg viewBox="0 0 24 24" aria-hidden="true" class="ic info-ic" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5m0-3.4v-.15" stroke-width="2.3"/></svg></button></div>'+axis(r)+r.parts.map(intervalRow).join('')+'</section></div>'+
+ '<section class="periods"><div class="period-head"><h3>Как меняется характер суток</h3><button data-help aria-label="Как определяются оценки периодов"><svg viewBox="0 0 24 24" aria-hidden="true" class="ic info-ic" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5m0-3.4v-.15" stroke-width="2.3"/></svg></button></div>'+axis(r,i)+r.parts.map(intervalRow).join('')+'</section></div>'+
  aspectPanel(r)+detailPanel(r,d)+'</article>';
 }
+function setPalette(mode){
+ const palette=mode==='mono'?'mono':'color';
+ document.documentElement.dataset.palette=palette;
+ document.querySelectorAll('input[name=palette]').forEach(input=>{input.checked=input.value===palette});
+ store.set('palette',palette);
+}
+document.querySelectorAll('input[name=palette]').forEach(input=>{
+ input.addEventListener('change',()=>{if(input.checked)setPalette(input.value)});
+});
 function setTheme(theme){
  document.documentElement.dataset.theme=theme;
  $('themeColor').content=theme==='dark'?'#0b1421':'#edf1f6';
@@ -1573,12 +1759,13 @@ function mastPadding(){
  const h=getComputedStyle($('mast')).position==='sticky'?$('mast').offsetHeight:0;
  document.documentElement.style.setProperty('--mast-height',h+'px');
 }
-function render({jump=false,preserve=false}={}){
+function render({jump=false,preserve=false,instant=Date.now()}={}){
  try{
-  const p=getParams(),anchor=state.live?dateAt(Date.now(),p.zone):$('anchor').value;
+  const p=getParams(),anchor=state.live?dateAt(instant,p.zone):$('anchor').value;
   if(!anchor||anchor<bounds.min||anchor>bounds.max)throw Error('Выберите опорную дату с 1901 по 2049 год.');
   const range=getRange(anchor,p),key=JSON.stringify([anchor,p]),old=preserve?capturePosition():null;
-  if(key!==state.renderKey){
+  const rebuilt=key!==state.renderKey;
+  if(rebuilt){
    const rows=intervals(range.lo,range.hi,0,12),naks=intervals(rows[0].start,rows.at(-1).end,1,360/27);
    const quarters=rows.filter(r=>r.n===8||r.n===23).map(r=>({time:apAt(r,r.n===8?90:270),index:r.n===8?1:3}));
    const opened=rememberFolds();
@@ -1604,9 +1791,10 @@ function render({jump=false,preserve=false}={}){
   $('anchor').value=anchor;$('anchorFace').textContent=dayText(anchor);
   $('mode').textContent=state.live?'Период обновляется ежедневно.':'Дата закреплена. Кнопка «Сегодня» вернёт автоматическое обновление.';
   state.lastLive=state.live;error();refreshNow();mastPadding();
+  if(state.live&&(jump||rebuilt))positionAtInstant(instant);
   if(jump){
    $('jump').value=anchor;$('jumpFace').textContent=dayText(anchor);
-   if(apOnly)seekEvent(state.live?Date.now():midnight(anchor),!state.live);else if(state.live)scrollToRow(rowAt(Date.now()));else jumpDate(anchor);
+   if(apOnly)seekEvent(state.live?instant:midnight(anchor),!state.live);else if(state.live)scrollToRow(rowAt(instant));else jumpDate(anchor);
   }else if(old)restorePosition(old);
   return true;
  }catch(e){error(e.message);return false}
@@ -1628,8 +1816,9 @@ function tick(){
  else refreshNow();
 }
 function today(){
+ const instant=Date.now();
  $('settings').open=false;state.live=true;
- if(!render({jump:true})){
+ if(!render({jump:true,instant})){
   for(const key of ['past','unit','future','zone'])$(key).value=store.get(key)??$(key).value;
   updateMax();if(!render({jump:true}))$('settings').open=true;
  }
@@ -1662,7 +1851,7 @@ for(const id of ['jump','anchor']){
 }
 $('anchor').onchange=()=>{if(!$('anchor').value||!$('anchor').validity.valid)return;state.live=false;render({jump:true})};
 for(const key of ['past','unit','future','zone'])$(key).onchange=()=>{updateMax();render({preserve:true})};
-$('reset').onclick=()=>{$('past').value='3';$('future').value='1';$('unit').value='months';$('zone').value='auto';updateMax();today()};
+$('reset').onclick=()=>{setPalette('color');$('past').value='3';$('future').value='1';$('unit').value='months';$('zone').value='auto';updateMax();today()};
 $('done').onclick=()=>{if(render({jump:true}))$('settings').open=false};
 $('closeSettings').onclick=()=>{$('settings').open=false};
 $('zoneBtn').onclick=()=>{$('settings').open=true;$('zone').focus({preventScroll:true})};
@@ -1680,7 +1869,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('settings').open){$('settings').open=false;$('settings').querySelector('summary').focus()}});
 setZoneOptions();
 for(const id of ['past','unit','future']){const v=store.get(id);if(v!==null)$(id).value=v}
-updateMax();setTheme(document.documentElement.dataset.theme);setTint(tint);
+updateMax();setPalette(document.documentElement.dataset.palette);setTheme(document.documentElement.dataset.theme);setTint(tint);
 let resizeFrame;
 function reflow(){
  cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(()=>{mastPadding();if(!apOnly)placeTicks($('calendar'));if($('enlarged').open)placeTicks($('enlarged'))});
