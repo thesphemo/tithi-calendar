@@ -778,7 +778,12 @@ html[data-palette=color] #bigview{background:radial-gradient(ellipse at 50% 16%,
 .markers .frame-stamp{display:grid;text-align:center;gap:1px;font-size:13px;line-height:1.3;white-space:nowrap;position:absolute;pointer-events:none}
 .markers .frame-stamp[hidden]{display:none}
 #bigview .axis{margin-top:21px}
-.markers .leader{height:8px!important}
+
+.markers .leader{pointer-events:none;width:1px;opacity:.72;background:var(--muted)}
+.entry .phase-event{grid-column:1/-1;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:3px 6px;padding:8px 6px;border-radius:10px;font-size:13px;font-weight:600;line-height:1.45;color:var(--accent);background:rgba(120,180,245,.13);font-variant-numeric:tabular-nums}
+.phase-event .phase-ic{width:15px;height:15px;flex:none}
+.phase-event time{white-space:nowrap}
+
 @media(max-width:620px){.axis .time-slider{top:-10px}}
 
 #brand:empty,.frame-value,.frame-quality,.lang span:before{display:none}
@@ -871,9 +876,22 @@ html[data-palette=color] #bigview{background:radial-gradient(ellipse at 50% 16%,
 }
 .entry .frame-value .value,.entry .frame-quality{transition:color .694444s}
 @media(prefers-reduced-motion:reduce){.entry .frame-value .value,.entry .frame-quality{transition:none}}
+
+@media(max-width:830px){
+ .entry .overview{grid-template-rows:auto;align-content:normal}
+ .entry .overview .moonpanel{grid-area:1/1}
+ .entry .overview .overview-copy{grid-area:1/2}
+ .entry .overview .player{grid-area:3/1/4/-1}
+ .entry .overview .meta{display:none}
+ .entry .overview .phase-event{grid-row:2;margin-top:12px}
+ .entry .overview .frame-quality{line-height:1.35;align-self:start}
+ .entry .overview .player:after{content:attr(data-longest);grid-area:2/1/3/4;visibility:hidden;font-size:13px;line-height:1.35;font-weight:bold;justify-self:start}
+}
+@media(max-width:389px){.entry .phase-event{font-size:12px;gap:3px 4px}}
+@media(max-width:350px){.entry .overview .player:after{font-size:12px}.entry .phase-event{font-size:11.5px}}
 </style>
 </head>
-<body data-version="5.2">
+<body data-version="5.3">
 <noscript>Для работы календаря откройте файл в браузере с поддержкой JavaScript.</noscript>
 <div id="brand"></div><header id="mast">
  <div class="wrap">
@@ -1263,7 +1281,7 @@ function paintMoon(canvas,r,labelsOnly=false){
  scoreText.textContent=(en?"Period rating · ":'Итог периода · ')+frame.score+'/5';
  scoreText.dataset.score=frame.score;
  const infoScore=root.querySelector('.frame-value');
- if(infoScore){infoScore.innerHTML=val(frame.score);root.querySelector('.frame-quality').textContent=U.card.dayRatings[frame.score];root.querySelector('.frame-quality').dataset.score=frame.score}
+ if(infoScore){infoScore.innerHTML=val(frame.score);root.querySelector('.frame-quality').textContent=U.card.periodRatings[frame.score];root.querySelector('.frame-quality').dataset.score=frame.score}
  const phase=frame.angle===180?(en?"Full Moon":'Полнолуние'):frame.angle===0||frame.angle===360?(en?"New Moon":'Новолуние'):waxing(r.n);
  root.querySelector('.phase-name').textContent=phase;
  const big=root.querySelector('.disc-btn');
@@ -1468,7 +1486,15 @@ function placeTicks(scope=document){
    if(k){
     p.t.style.textAlign=l===0?'left':right>=w-1?'right':'center';
     const lead=document.createElement('i');lead.className='leader';
-    lead.style.left=x+'px';lead.style.height='6px';el.appendChild(lead);
+    lead.setAttribute('aria-hidden','true');
+    const above=lanes.slice(0,k).flat(),free=v=>v>=1&&v<=w-1&&!above.some(b=>v>b.l-4&&v<b.right+4);
+    const lineX=[x,...above.flatMap(b=>[b.l-5,b.right+5])].filter(free).sort((a,b)=>Math.abs(a-x)-Math.abs(b-x))[0]??x;
+    lead.style.left=lineX+'px';lead.style.height=(9+k*step)+'px';el.appendChild(lead);
+    if(lineX!==x){
+     const join=lead.cloneNode();join.style.cssText='left:'+Math.min(x,lineX)+'px;width:'+Math.abs(lineX-x)+'px;height:1px;top:3px';el.appendChild(join);
+     const stub=lead.cloneNode();stub.style.cssText='left:'+x+'px;height:4px';el.appendChild(stub);
+    }
+    for(let j=0;j<k;j++)lanes[j].push({l:lineX-1,right:lineX+1});
    }else p.t.style.textAlign=p.x===0?'left':p.x===1?'right':'center';
   }
   const live=el.querySelector('.frame-stamp'),fixed=ticks.map(p=>p.t),labelWidth=Math.max(44,...ticks.map(t=>t.w+2));
@@ -1630,14 +1656,14 @@ function apControls(){
 
 function makeRow(r,i){
  const d=TITHI[r.n],n=r.n,item=d.name.replace(/^\d+\. /,''),paksha=n<=15?(en?"Shukla Paksha":'Шукла-пакша'):(en?"Krishna Paksha":'Кришна-пакша');
- const tags=r.events.map(p=>'<span class="event"><svg viewBox="0 0 24 24" aria-hidden="true" class="ic phase-ic" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/>'+(['','<path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 1 0 18Z"/>','<circle fill="currentColor" cx="12" cy="12" r="9"/>','<path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/>'][p.index])+'</svg><span>'+phaseNames[p.index]+' · '+fmt(p.time)+'</span></span>').join('');
+ const tags=r.events.map(p=>'<div class="phase-event"><svg viewBox="0 0 24 24" aria-hidden="true" class="ic phase-ic" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/>'+(['','<path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 1 0 18Z"/>','<circle fill="currentColor" cx="12" cy="12" r="9"/>','<path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/>'][p.index])+'</svg><span>'+phaseNames[p.index]+'</span><span>·</span><time datetime="'+new Date(p.time).toISOString()+'">'+stamp(p.time).fullDate+(en?' at ':' в ')+stamp(p.time).time+'</time></div>').join('');
  return '<article class="entry" data-day-score="'+d.score+'" id="t-'+r.start+'" data-start="'+r.start+'" data-n="'+n+'" aria-labelledby="day-'+i+'">'+
  (en?"<div class=\"card-top\"><div class=\"identity\"><div class=\"status\"><span class=\"livedot\"><\/span>Now<\/div><h2 id=\"day-":'<div class="card-top"><div class="identity"><div class="status"><span class="livedot"></span>Сейчас</div><h2 id="day-')+i+'">'+ordinal(n)+'</h2><div class="trad">'+item+' · '+paksha+'</div></div>'+
  '<div class="dates">'+datebox(r.start,(en?"Start":'Начало'))+'<svg viewBox="0 0 24 24" aria-hidden="true" class="ic arrow-ic" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-6-6 6 6-6 6"/></svg>'+datebox(r.end,(en?"End":'Окончание'))+'</div></div>'+
  '<div class="main"><section class="overview"><figure class="moonpanel"><button class="disc-btn" data-big="'+i+(en?"\" aria-label=\"Enlarge the Moon. ":'" aria-label="Увеличить изображение Луны. ')+phaseLabel(n)+(en?", illumination at the end ":', к концу суток освещено ')+percent(n)+'"><canvas class="moon primary-disc" width="'+side+'" height="'+side+'" data-row="'+i+'" aria-hidden="true"></canvas><canvas class="previous-disc" width="'+side+'" height="'+side+'" aria-hidden="true"></canvas>'+shadowLine(n)+'<svg viewBox="0 0 24 24" aria-hidden="true" class="ic zoom-ic" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6.5"/><path d="M10 7v6m-3-3h6m2 5 5.7 5.7"/></svg></button>'+
  '<figcaption class="phase-name">'+waxing(n)+'</figcaption></figure>'+
  (en?"<div class=\"overview-copy\"><div class=\"assessment\">Lunar day overall<\/div><div class=\"scoreline\" data-score=\"":'<div class="overview-copy"><div class="assessment">Сутки в целом</div><div class="scoreline" data-score="')+d.score+'">'+val(d.score)+'<span>'+dailyWords[d.score]+'</span></div>'+
- '<div class="meta"><span><svg viewBox="0 0 24 24" aria-hidden="true" class="ic clock-ic" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'+duration(r.end-r.start)+'</span>'+tags+'</div>'+playback(i)+'</div></section>'+
+ '<div class="meta"><span><svg viewBox="0 0 24 24" aria-hidden="true" class="ic clock-ic" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'+duration(r.end-r.start)+'</span></div>'+playback(i)+'</div>'+tags+'</section>'+
  (en?"<section class=\"periods\"><div class=\"period-head\"><h3>How the lunar day changes<\/h3><button data-help aria-label=\"How period ratings are calculated\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" class=\"ic info-ic\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 16v-5m0-3.4v-.15\" stroke-width=\"2.3\"/><\/svg><\/button><\/div>":'<section class="periods"><div class="period-head"><h3>Как меняется характер суток</h3><button data-help aria-label="Как определяются оценки периодов"><svg viewBox="0 0 24 24" aria-hidden="true" class="ic info-ic" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5m0-3.4v-.15" stroke-width="2.3"/></svg></button></div>')+axis(r,i)+r.parts.map(intervalRow).join('')+'</section></div>'+
  aspectPanel(r)+detailPanel(r,d)+'</article>';
 }
@@ -1854,8 +1880,10 @@ function compact(){
  const q=s=>c.querySelector(s);
  if(small){
  q('.identity').append(q('.meta>span:first-child'));
+ const row=state.rows[+q('.time-slider').dataset.step];
+ q('.player').dataset.longest=row.parts.map(p=>U.card.periodRatings[p.score]).sort((a,b)=>b.length-a.length)[0];
  q('.moonpanel').append(q('.anim-lit'));
- q('.overview').append(q('.meta'));
+
  }else if(q('.identity span:has(.clock-ic)')){
  q('.meta').prepend(q('.identity span:has(.clock-ic)'));
  q('.play-info').insertBefore(q('.anim-lit'),q('.anim-score'));
